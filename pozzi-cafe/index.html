@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>포찌 카페 입니다! — 나만의 디저트 만들기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Mystical Portal Transition Overlay -->
+  <div id="magic-portal" class="magic-portal hidden" aria-hidden="true">
+    <canvas id="portal-canvas"></canvas>
+    <div class="portal-rings">
+      <div class="portal-ring ring-1"></div>
+      <div class="portal-ring ring-2"></div>
+      <div class="portal-ring ring-3"></div>
+    </div>
+    <div class="portal-text-wrap">
+      <div class="portal-sparkle">✨ 🌟 ✨</div>
+      <div class="portal-text">신비로운 포찌 카페로 들어가는 중...</div>
+    </div>
+  </div>
+
+  <!-- Level-Up Celebration Toast -->
+  <div id="levelup-toast" class="levelup-toast hidden" role="status" aria-live="polite">
+    <span class="toast-icon">🎉</span>
+    <div>
+      <div class="toast-title">레벨 업!</div>
+      <div id="levelup-toast-text" class="toast-desc">Lv.2 반짝 바리스타가 되었어요!</div>
+    </div>
+  </div>
+
+  <!-- Top Cafe HUD (Visible inside cafe screens) -->
+  <header id="cafe-hud" class="cafe-hud hidden">
+    <div class="hud-left">
+      <div class="hud-brand">🐾 포찌 카페</div>
+      <div class="hud-level-group">
+        <span id="hud-level" class="hud-level-badge">Lv.1 견습 파티시에</span>
+        <div class="hud-xp-bar" title="다음 레벨까지 경험치">
+          <div id="hud-xp-fill" class="hud-xp-fill" style="width: 0%;"></div>
+          <span id="hud-xp-text" class="hud-xp-text">0 / 150 P</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-points-pill">
+        <span>⭐</span>
+        <span id="hud-points">0 P</span>
+      </div>
+      <button type="button" id="btn-open-ranking" class="hud-btn">🏆 기록/랭킹</button>
+      <button type="button" id="btn-sound" class="hud-btn icon-only" aria-label="소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+      <button type="button" id="btn-home" class="hud-btn" title="처음 화면으로">🏠 처음</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- ==================== SCREEN 1: START ==================== -->
+    <section id="screen-start" class="screen active">
+      <div class="start-topbar">
+        <span class="credit-badge">🎨 4학년 4반 12번 김서은 기획</span>
+        <div class="start-actions">
+          <button type="button" id="btn-open-ranking-start" class="pill-btn">🏆 기록/랭킹</button>
+          <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+      </div>
+
+      <div class="start-hero">
+        <div class="floating-stars" aria-hidden="true">
+          <span class="fstar s1">✦</span>
+          <span class="fstar s2">○</span>
+          <span class="fstar s3">✧</span>
+          <span class="fstar s4">○</span>
+          <span class="fstar s5">✦</span>
+          <span class="fstar s6">✧</span>
+        </div>
+
+        <div class="bubble-title-wrap">
+          <h1 class="bubble-title">포찌</h1>
+          <p class="bubble-subtitle">카페 입니다!</p>
+        </div>
+        <p class="hero-desc">레시피를 따라 나만의 귀엽고 신비로운 디저트를 직접 만들고 체험해 봐요!</p>
+
+        <button type="button" id="btn-start" class="btn-start">
+          <span>start</span>
+        </button>
+      </div>
+
+      <div class="snow-hill">
+        <svg class="hill-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,48 C180,95 360,5 560,42 C760,80 960,12 1200,52 L1200,120 L0,120 Z" fill="#FFFDF4" stroke="#4A3321" stroke-width="5"/>
+        </svg>
+        <div class="mascot-stage">
+          <div id="mascot-start" class="mascot-bob"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MENU SELECT ==================== -->
+    <section id="screen-menu" class="screen hidden">
+      <div id="order-banner" class="order-banner">
+        <div id="order-customer-svg" class="order-customer-art"></div>
+        <div class="order-bubble-wrap">
+          <div id="order-customer-name" class="order-customer-name">달빛 토끼 손님</div>
+          <div id="order-speech" class="order-speech">
+            "강아지 레몬 에이드를 만들어 주세요! 주문 메뉴를 만들면 +20 P 보너스!"
+          </div>
+          <div class="order-note">💡 손님 주문 메뉴를 만들어도 되고, 아래 6가지 중 원하는 메뉴를 자유롭게 골라도 돼요!</div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">✨ 오늘 만들 디저트를 골라 보세요!</h2>
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <!-- ==================== SCREEN 3: MAKE DESSERT ==================== -->
+    <section id="screen-make" class="screen hidden">
+      <div class="make-layout">
+        <!-- Left: Recipe Card -->
+        <aside id="recipe-card" class="recipe-card">
+          <div class="recipe-header">
+            <span class="recipe-badge">📖 레시피</span>
+            <h2 id="recipe-menu-name" class="recipe-menu-name">강아지 레몬 에이드</h2>
+          </div>
+          <p id="recipe-summary" class="recipe-summary"></p>
+          <ol id="recipe-steps" class="recipe-steps"></ol>
+        </aside>
+
+        <!-- Right: Dessert Stage & Controls -->
+        <div class="make-main">
+          <div id="dessert-stage" class="dessert-stage">
+            <div class="stage-status-bar">
+              <span class="making-tag">그 만드는 중-- ✨</span>
+              <span id="helper-msg" class="helper-msg">레시피 순서대로 재료를 클릭해 봐요!</span>
+            </div>
+
+            <div class="preview-wrap">
+              <div id="dessert-preview" class="dessert-preview"></div>
+              <div id="stage-fx" class="stage-fx" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div id="make-controls" class="make-controls">
+            <div id="ingredient-tray" class="ingredient-tray"></div>
+
+            <div id="shake-panel" class="shake-panel hidden">
+              <button type="button" id="btn-shake" class="btn-action shake-btn">흔들어 섞기! 🫧</button>
+              <div class="progress-track">
+                <div id="shake-fill" class="progress-fill" style="width: 0%;"></div>
+                <span id="shake-percent" class="progress-label">0%</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-serve" class="btn-serve hidden">
+              <span>손님에게 내기 🍽️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: RESULT & SCORE ==================== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="result-card">
+        <div class="result-scene">
+          <div id="result-customer-svg" class="result-customer-art"></div>
+          <div class="result-arrow">💝</div>
+          <div id="result-dessert-svg" class="result-dessert-art"></div>
+        </div>
+
+        <div class="score-panel">
+          <div class="score-headline">
+            10점 중에 <span id="result-score-num" class="score-num">10</span>점!
+            <span class="score-ratio">(<span id="result-score-ratio">10/10</span>)</span>
+          </div>
+          <div id="result-stars" class="result-stars">⭐⭐⭐⭐⭐</div>
+          <p id="result-comment" class="result-comment">와! 레시피 그대로 완벽하게 만들었어요!</p>
+          <div id="result-points-earned" class="points-earned">+100 P 획득!</div>
+          <div id="result-levelup-banner" class="result-levelup hidden">
+            🎉 축하해요! 레벨 업 달성!
+          </div>
+        </div>
+
+        <div class="thankyou-box">&lt; 감사합니다 &gt;</div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-service" class="btn-service">서비스 주기 🍪</button>
+          <button type="button" id="btn-next-menu" class="btn-secondary">다른 디저트 만들기 ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: SERVICE COOKIE MINI-GAME ==================== -->
+    <section id="screen-cookie" class="screen hidden">
+      <div class="cookie-card">
+        <div class="cookie-header">
+          <span class="cookie-badge">🍪 특별 서비스 타임!</span>
+          <h2>포찌 강아지 쿠키 만들기</h2>
+          <p class="cookie-sub">손님께 드릴 서비스 쿠키를 직접 반죽하고 오븐에 구워 봐요!</p>
+        </div>
+
+        <!-- Phase 1: Knead -->
+        <div id="cookie-phase-knead" class="cookie-phase">
+          <div id="cookie-dough-svg" class="cookie-visual"></div>
+          <p class="phase-guide">반죽을 톡톡 눌러서 동글동글 강아지 모양 쿠키를 빚어 주세요!</p>
+          <div class="progress-track wide">
+            <div id="knead-fill" class="progress-fill warm" style="width: 0%;"></div>
+            <span id="knead-percent" class="progress-label">0%</span>
+          </div>
+          <button type="button" id="btn-knead" class="btn-action">톡톡 반죽하기! 🥣</button>
+        </div>
+
+        <!-- Phase 2: Bake -->
+        <div id="cookie-phase-bake" class="cookie-phase hidden">
+          <div id="cookie-oven-svg" class="cookie-visual"></div>
+          <p class="phase-guide">오븐에 굽기를 누르고 <strong>황금 구간</strong>에 다다르면 쿠키를 꺼내세요!</p>
+          <div class="progress-track wide bake-track">
+            <div class="golden-zone" title="황금 노릇노릇 구간"></div>
+            <div id="bake-fill" class="progress-fill oven" style="width: 0%;"></div>
+            <span id="bake-percent" class="progress-label">0%</span>
+          </div>
+          <div class="bake-buttons">
+            <button type="button" id="btn-bake-start" class="btn-action">오븐에 굽기 시작! 🔥</button>
+            <button type="button" id="btn-bake-take" class="btn-serve hidden">쿠키 꺼내기! 🍪</button>
+          </div>
+        </div>
+
+        <!-- Phase 3: Done -->
+        <div id="cookie-phase-done" class="cookie-phase hidden">
+          <div class="cookie-done-scene">
+            <div id="cookie-done-customer" class="result-customer-art"></div>
+            <div id="cookie-done-svg" class="cookie-visual"></div>
+          </div>
+          <div id="cookie-done-msg" class="cookie-done-msg">노릇노릇 달콤한 강아지 쿠키 완성!</div>
+          <div class="thankyou-box small">&lt; 서비스까지 정말 감사합니다! &gt;</div>
+          <div id="cookie-points-earned" class="points-earned">+50 P 보너스!</div>
+          <button type="button" id="btn-cookie-done" class="btn-action">메뉴판으로 돌아가기 ✨</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: RECORDS & RANKING ==================== -->
+  <div id="modal-ranking" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">🏆 포찌 카페 기록 &amp; 랭킹</h2>
+        <button type="button" id="btn-close-ranking" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" id="tab-records" class="tab-btn active">📖 내 디저트 도감 &amp; 기록</button>
+        <button type="button" id="tab-leaderboard" class="tab-btn">🏆 카페 랭킹</button>
+      </div>
+
+      <!-- Panel: Records -->
+      <div id="panel-records" class="modal-panel">
+        <div class="stats-summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">현재 레벨</div>
+            <div id="record-level" class="stat-val">Lv.1</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">모은 포인트</div>
+            <div id="record-points" class="stat-val">0 P</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">만든 디저트</div>
+            <div id="record-made" class="stat-val">0개</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">서비스 쿠키</div>
+            <div id="record-cookies" class="stat-val">0번</div>
+          </div>
+        </div>
+        <h3 class="collection-heading">내가 만든 디저트 도감</h3>
+        <div id="record-collection" class="collection-grid"></div>
+      </div>
+
+      <!-- Panel: Leaderboard -->
+      <div id="panel-leaderboard" class="modal-panel hidden">
+        <div class="rank-register-box">
+          <input type="text" id="rank-name-input" class="rank-input" maxlength="12" value="김서은" placeholder="이름을 입력하세요">
+          <button type="button" id="btn-save-rank" class="btn-action small">내 기록 랭킹에 올리기</button>
+        </div>
+        <ul id="ranking-list" class="ranking-list"></ul>
+        <div class="modal-footer-actions">
+          <button type="button" id="btn-reset-data" class="btn-text-danger">내 기록 초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
