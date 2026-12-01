@@ -224,6 +224,22 @@
       line-height: 1;
     }
 
+    .gallery-art-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-art-pair img {
+      max-height: 112px;
+      max-width: 110px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 5px rgba(61, 43, 31, 0.2));
+    }
+
     .card-body {
       padding: 16px;
       display: flex;
@@ -452,6 +468,17 @@
           accentColor: '#E67700',
           emoji: '🐾',
           tags: ['디저트 만들기', '6가지 메뉴', '쿠키 미니게임', '레벨업']
+        },
+        {
+          title: '매직!',
+          author: '4학년 4반 16번 박지현',
+          category: '키우기/시뮬레이션',
+          description: '신비의 숲에서 이아호에게 사과와 고기를 먹여 20미호까지 진화시키고, 환상의 동물 친구들을 도우며 엔젤스타 보스를 물리치는 판타지 모험 웹 앱!',
+          url: './magic-fox/index.html',
+          themeColor: '#F3E8FF',
+          accentColor: '#7C3AED',
+          emoji: '🦊',
+          tags: ['20미호 진화', '환상의 친구 5명', '몬스터 배틀', '보스전']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -497,34 +524,19 @@
 
       function getPozziPreviewSvg() {
         return (
-          '<svg viewBox="0 0 220 120" width="190" height="104" aria-hidden="true">' +
-            // Cute Pozzi character on left
-            '<g transform="translate(66, 62)">' +
-              '<path d="M-26,18 L-42,10 M26,18 L42,10" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>' +
-              '<ellipse cx="0" cy="28" rx="26" ry="20" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="3"/>' +
-              '<circle cx="-18" cy="-18" r="7" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
-              '<circle cx="18" cy="-18" r="7" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
-              '<ellipse cx="0" cy="-6" rx="23" ry="20" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="3"/>' +
-              '<circle cx="-7" cy="-8" r="2.5" fill="#3D2B1F"/>' +
-              '<circle cx="7" cy="-8" r="2.5" fill="#3D2B1F"/>' +
-              '<ellipse cx="0" cy="-3" rx="3" ry="2" fill="#3D2B1F"/>' +
-              '<ellipse cx="-12" cy="-2" rx="4" ry="2.2" fill="#FFA8A8"/>' +
-              '<ellipse cx="12" cy="-2" rx="4" ry="2.2" fill="#FFA8A8"/>' +
-              '<path d="M-16,13 Q0,20 16,13" fill="none" stroke="#FCC419" stroke-width="6" stroke-linecap="round"/>' +
-            '</g>' +
-            // Cute Lemonade on right
-            '<g transform="translate(154, 60)">' +
-              '<line x1="12" y1="-10" x2="22" y2="-32" stroke="#3D2B1F" stroke-width="2.5"/>' +
-              '<path d="M10,-35 Q24,-42 34,-28 Z" fill="#FF6B6B" stroke="#3D2B1F" stroke-width="2"/>' +
-              '<path d="M-22,-16 L22,-16 L16,38 L-16,38 Z" fill="#FFF176" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round"/>' +
-              '<circle cx="-6" cy="18" r="7" fill="#FFD43B" stroke="#3D2B1F" stroke-width="1.8"/>' +
-              '<circle cx="8" cy="24" r="6" fill="#FFD43B" stroke="#3D2B1F" stroke-width="1.8"/>' +
-              '<circle cx="-8" cy="-22" r="10" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
-              '<circle cx="-11" cy="-23" r="1.5" fill="#3D2B1F"/>' +
-              '<circle cx="-5" cy="-23" r="1.5" fill="#3D2B1F"/>' +
-            '</g>' +
-            '<text x="104" y="26" font-size="18">✨</text>' +
-          '</svg>'
+          '<div class="gallery-art-pair">' +
+            '<img src="./pozzi-cafe/assets/mascot_pozzi.png" alt="포찌">' +
+            '<img src="./pozzi-cafe/assets/menu_lemonade.png" alt="강아지 레몬 에이드">' +
+          '</div>'
+        );
+      }
+
+      function getMagicFoxPreviewSvg() {
+        return (
+          '<div class="gallery-art-pair">' +
+            '<img src="./magic-fox/assets/fox_stand.png" alt="이아호">' +
+            '<img src="./magic-fox/assets/monster_star.png" alt="스타 몬스터">' +
+          '</div>'
         );
       }
 
@@ -630,7 +642,9 @@
 
           var visualContent = app.url === './pozzi-cafe/index.html'
             ? getPozziPreviewSvg()
-            : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>';
+            : (app.url === './magic-fox/index.html'
+              ? getMagicFoxPreviewSvg()
+              : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>');
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';
