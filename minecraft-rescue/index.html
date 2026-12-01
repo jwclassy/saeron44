@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마인크래프트 — 광물을 캐서 동물들을 구하자!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: START ==================== -->
+  <section id="screen-start" class="screen active">
+    <div class="voxel-sun" aria-hidden="true">☀️</div>
+    <div class="voxel-clouds" aria-hidden="true">
+      <span class="cloud c1"></span>
+      <span class="cloud c2"></span>
+    </div>
+
+    <header class="start-topbar">
+      <button type="button" id="btn-start-ranking" class="mc-btn btn-rank-gold">🏆 랭킹</button>
+
+      <div class="start-top-right">
+        <span class="credit-badge">🎨 4학년 4반 8번 장유준 기획</span>
+        <button type="button" id="btn-start-settings" class="mc-btn btn-settings">⚙️ 설정</button>
+        <button type="button" id="btn-sound-start" class="mc-btn icon-btn" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <main class="start-hero">
+      <div class="start-title-box">
+        <h1 class="start-title">마인크래프트</h1>
+        <p class="start-sub">광물을 캐서 다치고 줄에 걸린 동물들을 구하는 <strong>1인칭 모험</strong>!</p>
+        <div id="start-diff-badge" class="start-diff-badge">난이도: 중간 (10마리 구출 · 5분 제한)</div>
+
+        <div class="start-btn-stack">
+          <button type="button" id="btn-start-exit" class="mc-btn btn-exit-green">나가기</button>
+          <button type="button" id="btn-start" class="mc-btn btn-start-coral">시작</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Voxel Cave Hill Preview matching Page 1 -->
+    <div class="start-ground" aria-hidden="true">
+      <div class="grass-strip"></div>
+      <div id="start-animals-row" class="start-animals-row"></div>
+      <div class="earth-pit">
+        <span>⛏️ 땅을 파고 제작대에서 곡괭이를 업그레이드해서 거북이·니모·게를 구해요!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COUNTDOWN OVERLAY (1 -> 2 -> 3) ==================== -->
+  <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">
+    <div class="countdown-box">
+      <div id="countdown-number" class="countdown-number">1</div>
+      <p id="countdown-sub" class="countdown-sub">1인칭 광산으로 들어가는 중...</p>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: 1ST-PERSON MINE ==================== -->
+  <section id="screen-game" class="screen hidden">
+    <canvas id="mc-canvas" class="mc-canvas" aria-label="1인칭 마인크래프트 채굴 화면"></canvas>
+    <div id="fp-crosshair" class="fp-crosshair" aria-hidden="true">+</div>
+
+    <!-- HUD Overlay -->
+    <div class="hud-overlay">
+
+      <!-- Top-Left: [메뉴] + 5-Minute Timer + Rescued + Level + Pickaxe + Ores -->
+      <div class="hud-left-col">
+        <button type="button" id="btn-open-menu" class="mc-btn btn-hud-menu">메뉴</button>
+
+        <div class="left-timer-panel">
+          <div class="timer-row">
+            <span>⏱️ 남은 시간</span>
+            <strong id="hud-timer" class="hud-timer">05:00</strong>
+          </div>
+          <div class="rescued-row">
+            <span>🐾 구한 동물</span>
+            <strong id="hud-rescued">0 / 10</strong>
+          </div>
+          <div class="level-row">
+            <strong id="hud-level" class="hud-level">Lv.1</strong>
+            <div class="xp-track">
+              <div id="hud-xp-fill" class="xp-fill" style="width: 0%;"></div>
+              <span id="hud-xp-text" class="xp-text">0 / 60 XP</span>
+            </div>
+          </div>
+          <div class="pickaxe-row">
+            <strong id="hud-pickaxe">🪵 나무 곡괭이 (힘 1)</strong>
+          </div>
+          <div class="ores-strip">
+            <span>🪨 <strong id="ore-stone">0</strong></span>
+            <span>⛓️ <strong id="ore-iron">0</strong></span>
+            <span>🪙 <strong id="ore-gold">0</strong></span>
+            <span>💎 <strong id="ore-diamond">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Center: Dynamic 1-Line Mine Tip -->
+      <div class="hud-top-center">
+        <div id="game-guide" class="game-guide">
+          ⛏️ 앞의 블록을 클릭해서 땅을 파고 광물과 갇힌 동물을 찾으세요!
+        </div>
+      </div>
+
+      <!-- Top-Right: [나가기] + Sound -->
+      <div class="hud-top-right">
+        <button type="button" id="btn-game-exit" class="mc-btn btn-hud-exit">나가기</button>
+        <button type="button" id="btn-sound" class="mc-btn icon-btn" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+
+      <!-- Bottom-Center Action Bar -->
+      <div class="hud-bottom-bar">
+        <button type="button" id="btn-open-craft" class="mc-btn btn-craft">🪵 제작대 (곡괭이 구매)</button>
+        <button type="button" id="btn-next-chamber" class="mc-btn btn-advance">⬇️ 다음 동굴로 전진</button>
+        <span id="hud-depth" class="depth-badge">지하 1층</span>
+      </div>
+
+    </div>
+
+    <div id="game-toast" class="game-toast hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ==================== MODAL: SETTINGS (DIFFICULTY) ==================== -->
+  <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card modal-settings-card">
+      <div class="modal-header">
+        <h2 id="settings-title">⚙️ 게임 설정 (난이도 조정)</h2>
+        <button type="button" id="btn-settings-close" class="mc-btn btn-small">닫기 ✕</button>
+      </div>
+      <p class="modal-sub">목표로 구출해야 하는 동물 마리수를 골라 보세요! 제한 시간은 모두 <strong>5분</strong>이에요.</p>
+
+      <div class="diff-grid">
+        <button type="button" class="diff-card" data-diff="easy">
+          <span class="diff-emoji">🌱</span>
+          <strong>쉬움</strong>
+          <span>동물 5마리 구하기</span>
+        </button>
+        <button type="button" class="diff-card active" data-diff="medium">
+          <span class="diff-emoji">⛏️</span>
+          <strong>중간 (추천)</strong>
+          <span>동물 10마리 구하기</span>
+        </button>
+        <button type="button" class="diff-card" data-diff="hard">
+          <span class="diff-emoji">🔥</span>
+          <strong>어려움</strong>
+          <span>동물 15마리 구하기</span>
+        </button>
+      </div>
+
+      <div class="settings-sound-row">
+        <span>🔊 배경음악 및 채굴 효과음</span>
+        <button type="button" id="btn-settings-sound" class="mc-btn btn-small">켜짐 🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAUSE MENU (PAUSES TIMER) ==================== -->
+  <div id="modal-menu" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="modal-card modal-menu-card">
+      <div class="modal-header">
+        <h2 id="menu-title">⏸️ 일시정지 메뉴</h2>
+      </div>
+      <p class="pause-notice">⏱️ 메뉴를 열어 둔 동안에는 5분 타이머가 잠시 중지됩니다!</p>
+
+      <div class="menu-summary">
+        <div>구한 동물: <strong id="menu-rescued-summary">0 / 10</strong></div>
+        <div>현재 상태: <strong id="menu-level-summary">Lv.1 · 중간</strong></div>
+      </div>
+
+      <div class="menu-action-stack">
+        <button type="button" id="btn-menu-resume" class="mc-btn btn-resume">▶ 메뉴 나가기 (게임 계속)</button>
+        <button type="button" id="btn-menu-craft" class="mc-btn btn-craft-menu">🪵 제작대 열기</button>
+        <button type="button" id="btn-menu-exit" class="mc-btn btn-exit-red">🏠 시작 화면으로 나가기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CRAFTING TABLE ==================== -->
+  <div id="modal-craft" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="craft-title">
+    <div class="modal-card modal-craft-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="craft-title">🪵 제작대 — 곡괭이 업그레이드</h2>
+          <p class="modal-sub">동물을 구하고 광물을 캐서 레벨을 올리면 더 강력한 곡괭이를 구매할 수 있어요!</p>
+        </div>
+        <button type="button" id="btn-craft-close" class="mc-btn btn-small">닫기 ✕</button>
+      </div>
+      <div id="craft-list" class="craft-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING (8 TIERS x 3 = 24 RANKS) ==================== -->
+  <div id="modal-ranking" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-card modal-ranking-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="ranking-title">🏆 마인크래프트 랭킹판</h2>
+          <p class="modal-sub">브론즈 1-2-3 → 실버 → 골드 → 플레티넘 → 다이아 → 오닉스 → 네메시스 → 아크네메시스 1-2-3!</p>
+        </div>
+        <button type="button" id="btn-ranking-close" class="mc-btn btn-small">닫기 ✕</button>
+      </div>
+
+      <div id="rank-ladder" class="rank-ladder"></div>
+
+      <h3 class="ranking-subhead">🎖️ 명예의 전당 기록</h3>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESULT ==================== -->
+  <div id="modal-result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card modal-result-card">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 id="result-title">동물 구출 대성공!</h2>
+      <p id="result-desc" class="result-desc">제한 시간 안에 동물들을 모두 구했어요!</p>
+
+      <div id="result-rank-badge" class="result-rank-badge"></div>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span>구한 동물 수</span>
+          <strong id="result-animals">10 / 10마리</strong>
+        </div>
+        <div class="rstat">
+          <span>걸린 시간</span>
+          <strong id="result-time">02:10</strong>
+        </div>
+        <div class="rstat">
+          <span>달성 레벨</span>
+          <strong id="result-level">Lv.5</strong>
+        </div>
+        <div class="rstat">
+          <span>최종 점수</span>
+          <strong id="result-score">2,450점</strong>
+        </div>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-player-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 장유준)">
+        <button type="button" id="btn-save-rank" class="mc-btn btn-save-rank">🏆 랭킹 등록</button>
+      </div>
+
+      <div class="result-btn-row">
+        <button type="button" id="btn-result-restart" class="mc-btn btn-start-coral">🔄 다시 하기</button>
+        <button type="button" id="btn-result-home" class="mc-btn btn-exit-green">🏠 처음 화면</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
