@@ -198,13 +198,13 @@
     }
 
     .card-visual {
-      height: 150px;
+      height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-bottom: 3px solid var(--ink);
       position: relative;
-      padding: 12px;
+      padding: 34px 14px 12px;
     }
 
     .card-category-badge {
@@ -217,6 +217,7 @@
       padding: 3px 10px;
       font-family: 'Jua', sans-serif;
       font-size: 12.5px;
+      z-index: 2;
     }
 
     .card-emoji {
@@ -235,8 +236,11 @@
 
     .gallery-art-pair img {
       max-height: 112px;
-      max-width: 110px;
+      max-width: 118px;
+      width: auto;
+      height: auto;
       object-fit: contain;
+      display: block;
       filter: drop-shadow(0 3px 5px rgba(61, 43, 31, 0.2));
     }
 
@@ -544,40 +548,50 @@
           .replace(/"/g, '&quot;');
       }
 
-      function getPozziPreviewSvg() {
+      window.__onGalleryImgErr = function (img) {
+        var pair = img && img.parentElement;
+        if (!img) return;
+        img.style.display = 'none';
+        if (!pair) return;
+        var allImgs = pair.querySelectorAll('img');
+        var anyVisible = false;
+        for (var i = 0; i < allImgs.length; i++) {
+          if (allImgs[i].style.display !== 'none') {
+            anyVisible = true;
+            break;
+          }
+        }
+        if (!anyVisible && !pair.querySelector('.card-emoji')) {
+          var span = document.createElement('span');
+          span.className = 'card-emoji';
+          span.textContent = pair.getAttribute('data-fallback') || '✨';
+          pair.appendChild(span);
+        }
+      };
+
+      function buildArtPair(src1, alt1, src2, alt2, fallbackEmoji) {
         return (
-          '<div class="gallery-art-pair">' +
-            '<img src="./pozzi-cafe/assets/mascot_pozzi.png" alt="포찌">' +
-            '<img src="./pozzi-cafe/assets/menu_lemonade.png" alt="강아지 레몬 에이드">' +
+          '<div class="gallery-art-pair" data-fallback="' + escapeHtml(fallbackEmoji || '✨') + '">' +
+            '<img src="' + escapeHtml(src1) + '" alt="' + escapeHtml(alt1) + '" onerror="window.__onGalleryImgErr && window.__onGalleryImgErr(this)">' +
+            '<img src="' + escapeHtml(src2) + '" alt="' + escapeHtml(alt2) + '" onerror="window.__onGalleryImgErr && window.__onGalleryImgErr(this)">' +
           '</div>'
         );
+      }
+
+      function getPozziPreviewSvg() {
+        return buildArtPair('./pozzi-cafe/assets/mascot_pozzi.png', '포찌', './pozzi-cafe/assets/menu_lemonade.png', '강아지 레몬 에이드', '🐾');
       }
 
       function getMagicFoxPreviewSvg() {
-        return (
-          '<div class="gallery-art-pair">' +
-            '<img src="./magic-fox/assets/fox_stand.png" alt="이아호">' +
-            '<img src="./magic-fox/assets/monster_star.png" alt="스타 몬스터">' +
-          '</div>'
-        );
+        return buildArtPair('./magic-fox/assets/fox_stand.png', '이아호', './magic-fox/assets/monster_star.png', '스타 몬스터', '🦊');
       }
 
       function getTreasurePreviewSvg() {
-        return (
-          '<div class="gallery-art-pair">' +
-            '<img src="./treasure-hunt/assets/hero_crown.png" alt="보물 왕관 주인공">' +
-            '<img src="./treasure-hunt/assets/char_dragon.png" alt="드레곤">' +
-          '</div>'
-        );
+        return buildArtPair('./treasure-hunt/assets/hero_crown.png', '보물 왕관 주인공', './treasure-hunt/assets/char_dragon.png', '드레곤', '👑');
       }
 
       function getLemonPreviewSvg() {
-        return (
-          '<div class="gallery-art-pair">' +
-            '<img src="./lemon-cafe/assets/customer_pipi.png" alt="피피">' +
-            '<img src="./lemon-cafe/assets/menu_ade.png" alt="레몬 에이드">' +
-          '</div>'
-        );
+        return buildArtPair('./lemon-cafe/assets/customer_pipi.png', '피피', './lemon-cafe/assets/menu_ade.png', '레몬 에이드', '🍋');
       }
 
       function showToast(message) {
