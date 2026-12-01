@@ -1326,3 +1326,237 @@ h1, h2, h3, .bubble-title, .bubble-subtitle, .btn-start, .hud-brand, .thankyou-b
     text-align: center;
   }
 }
+
+/* ==================== HAND-DRAWN ART STYLES ==================== */
+.hand-drawn-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hand-drawn-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(74, 51, 33, 0.18));
+  pointer-events: none;
+}
+
+.hand-title-wrap {
+  margin: 0 auto 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hand-title-img {
+  width: 240px;
+  max-width: 72vw;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(74, 51, 33, 0.16));
+}
+
+/* Hand-Drawn Progressive Reveal Stage */
+.hand-reveal-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hand-sketch-guide,
+.hand-reveal-color {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hand-sketch-guide {
+  opacity: 0.22;
+  filter: grayscale(1) contrast(1.35);
+}
+
+.hand-reveal-color {
+  filter: drop-shadow(0 4px 6px rgba(74, 51, 33, 0.2));
+  transition: clip-path 0.35s ease;
+}
+
+.hand-step-rim {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 253, 244, 0.92);
+  border: 2px solid #4A3321;
+  border-radius: 999px;
+  padding: 3px 8px;
+  box-shadow: 0 3px 6px rgba(74, 51, 33, 0.15);
+  z-index: 3;
+}
+
+.hand-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 14px;
+}
+
+.hand-step-pill img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.hand-ing-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* Hand-Drawn Customer Medallion */
+.hand-customer-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #4A3321;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 8px;
+}
+
+.hand-customer-card.happy {
+  animation: floatSlow 1.4s ease-in-out infinite;
+}
+
+.hand-customer-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.hand-customer-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  background: #FFFFFF;
+  border: 2px solid #4A3321;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.hand-customer-sparkle {
+  position: absolute;
+  top: -6px;
+  font-size: 16px;
+}
+
+.hand-customer-sparkle.left {
+  left: -4px;
+}
+
+.hand-customer-sparkle.right {
+  right: -4px;
+}
+
+/* Hand-Drawn Service Cookie Mini-Game */
+.hand-cookie-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cookie-bowl-ring {
+  width: 112px;
+  height: 92px;
+  background: #FFE066;
+  border: 3px solid #4A3321;
+  border-radius: 20px 20px 44px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(74, 51, 33, 0.25);
+}
+
+.cookie-raw-art {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  opacity: 0.72;
+  filter: sepia(0.25) brightness(1.05);
+}
+
+.cookie-tray-pad {
+  background: #FFF9DB;
+  border: 3px solid #4A3321;
+  border-radius: 18px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cookie-dough-art {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  filter: sepia(0.35) saturate(1.15);
+}
+
+.cookie-plate {
+  background: #FFF0F6;
+  border: 3px solid #4A3321;
+  border-radius: 999px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 5px 0 rgba(74, 51, 33, 0.22);
+}
+
+.cookie-baked-tint {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: sepia(0.65) saturate(1.7) brightness(0.95);
+}
+
+.cookie-baked-tint.golden {
+  filter: sepia(0.72) saturate(2.1) brightness(0.98) drop-shadow(0 2px 4px rgba(245, 159, 0, 0.4));
+}
+
+.cookie-stage-tag,
+.cookie-sparkle-top {
+  font-family: 'Jua', sans-serif;
+  font-size: 0.9rem;
+  color: #5C3A21;
+}

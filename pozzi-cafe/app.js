@@ -545,7 +545,7 @@
         var isUsed = !!usedIds[item.id];
         btn.className = 'ing-btn' + (isUsed ? ' used' : '');
         btn.disabled = isUsed;
-        btn.innerHTML = '<span>' + item.icon + '</span><span>' + item.label + '</span>';
+        btn.innerHTML = PozziArt.getIngredientIconHtml(item.id, item.icon) + '<span>' + item.label + '</span>';
 
         btn.addEventListener('click', function () {
           handleIngredientClick(item, btn);
