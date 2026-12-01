@@ -490,6 +490,17 @@
           accentColor: '#0CA678',
           emoji: '👑',
           tags: ['모험 이야기', '보물 상자 뽑기', '악마 소년 퀴즈', '드레곤 보스']
+        },
+        {
+          title: '레몬 카페 타이쿤',
+          author: '4학년 4반 13번 김태희',
+          category: '게임/타이쿤',
+          description: '1인칭 시점으로 상큼한 레몬 카페 안을 걸어 다니며 냉장고에서 음료를 꺼내고 휘핑크림을 올려 피피와 치치에게 대접해 10,000원을 모으는 귀여운 타이쿤 웹 앱!',
+          url: './lemon-cafe/index.html',
+          themeColor: '#FFF9C4',
+          accentColor: '#E6A700',
+          emoji: '🍋',
+          tags: ['1인칭 카페', '휘핑크림 추가', '큰 메뉴판', '10000원 도전']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -556,6 +567,15 @@
           '<div class="gallery-art-pair">' +
             '<img src="./treasure-hunt/assets/hero_crown.png" alt="보물 왕관 주인공">' +
             '<img src="./treasure-hunt/assets/char_dragon.png" alt="드레곤">' +
+          '</div>'
+        );
+      }
+
+      function getLemonPreviewSvg() {
+        return (
+          '<div class="gallery-art-pair">' +
+            '<img src="./lemon-cafe/assets/customer_pipi.png" alt="피피">' +
+            '<img src="./lemon-cafe/assets/menu_ade.png" alt="레몬 에이드">' +
           '</div>'
         );
       }
@@ -666,7 +686,9 @@
               ? getMagicFoxPreviewSvg()
               : (app.url === './treasure-hunt/index.html'
                 ? getTreasurePreviewSvg()
-                : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>'));
+                : (app.url === './lemon-cafe/index.html'
+                  ? getLemonPreviewSvg()
+                  : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>')));
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';
