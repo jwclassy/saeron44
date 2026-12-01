@@ -505,6 +505,17 @@
           accentColor: '#E6A700',
           emoji: '🍋',
           tags: ['1인칭 카페', '휘핑크림 추가', '큰 메뉴판', '10000원 도전']
+        },
+        {
+          title: '마인크래프트',
+          author: '4학년 4반 8번 장유준',
+          category: '게임/타이쿤',
+          description: '1인칭 시점으로 5분 안에 땅을 파고 광물을 캐며 제작대에서 곡괭이를 업그레이드해 다친 거북이·니모·게를 구출하고 아크네메시스 등급에 도전하는 웹 앱!',
+          url: './minecraft-rescue/index.html',
+          themeColor: '#DBEAFE',
+          accentColor: '#16A34A',
+          emoji: '⛏️',
+          tags: ['1인칭 땅파기', '동물 구출', '곡괭이 제작대', '24단계 랭킹']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -592,6 +603,10 @@
 
       function getLemonPreviewSvg() {
         return buildArtPair('./lemon-cafe/assets/customer_pipi.png', '피피', './lemon-cafe/assets/menu_ade.png', '레몬 에이드', '🍋');
+      }
+
+      function getMinecraftPreviewSvg() {
+        return buildArtPair('./minecraft-rescue/assets/animal_turtle.png', '거북이', './minecraft-rescue/assets/rank_nemesis.png', '네메시스 등급', '⛏️');
       }
 
       function showToast(message) {
@@ -702,7 +717,9 @@
                 ? getTreasurePreviewSvg()
                 : (app.url === './lemon-cafe/index.html'
                   ? getLemonPreviewSvg()
-                  : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>')));
+                  : (app.url === './minecraft-rescue/index.html'
+                    ? getMinecraftPreviewSvg()
+                    : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>'))));
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';
