@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>레몬 카페 타이쿤 — 1인칭 상큼 카페 운영</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: START ==================== -->
+  <section id="screen-start" class="screen active">
+    <div class="start-bg-dots" aria-hidden="true"></div>
+
+    <header class="start-topbar">
+      <button type="button" id="btn-start" class="sketch-btn btn-start-big">시작</button>
+
+      <div class="start-top-right">
+        <div class="start-meta-row">
+          <span class="credit-badge">🎨 4학년 4반 13번 김태희 기획</span>
+          <button type="button" id="btn-ranking-start" class="pill-btn">🏆 랭킹</button>
+          <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+        <div id="start-logo-art" class="start-logo-art"></div>
+      </div>
+    </header>
+
+    <main class="start-center">
+      <div class="start-hero-card">
+        <div id="start-pipi-art" class="start-pipi-art"></div>
+        <div id="start-sign-art" class="start-sign-art"></div>
+        <p class="start-sub">상큼, 귀엽, 웃기고, 약간 심플한 <strong>1인칭 가게 운영</strong> 게임!</p>
+        <p class="start-hint">⌨️ 스페이스바 또는 [시작] 버튼을 누르면 1인칭으로 카페 안으로 들어가요!</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== SCREEN 2: 1ST-PERSON GAME ==================== -->
+  <section id="screen-game" class="screen hidden">
+    <!-- Full-bleed 1st-Person 3D Cafe Canvas -->
+    <canvas id="fp-canvas" class="fp-canvas" aria-label="1인칭 레몬 카페 화면"></canvas>
+
+    <!-- 1st-Person Held Item Hand / Tray Overlay -->
+    <div id="held-item-view" class="held-item-view hidden">
+      <div class="held-card">
+        <div class="held-img-wrap">
+          <img id="held-item-img" src="./assets/menu_latte.png" alt="들고 있는 메뉴">
+          <span id="held-whip-badge" class="held-whip-badge hidden">🍦 휘핑크림 추가됨</span>
+        </div>
+        <div class="held-info">
+          <span class="held-tag">내 손에 든 음식</span>
+          <strong id="held-item-label">레몬 라떼</strong>
+        </div>
+        <button type="button" id="btn-drop-item" class="btn-drop-item" title="다시 고르기">🗑️ 다시 고르기</button>
+      </div>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div class="hud-overlay">
+
+      <!-- Top-Left: D-Pad + Minimap -->
+      <div class="hud-top-left">
+        <div class="dpad-wrap" aria-label="이동 화살표">
+          <button type="button" id="btn-up" class="dpad-btn dpad-up" aria-label="앞으로 가기">↑</button>
+          <button type="button" id="btn-left" class="dpad-btn dpad-left" aria-label="왼쪽으로 돌기">←</button>
+          <div class="dpad-center" aria-hidden="true">🍋</div>
+          <button type="button" id="btn-right" class="dpad-btn dpad-right" aria-label="오른쪽으로 돌기">→</button>
+          <button type="button" id="btn-down" class="dpad-btn dpad-down" aria-label="뒤로 가기">↓</button>
+        </div>
+
+        <div class="minimap-box">
+          <canvas id="minimap-canvas" width="112" height="112"></canvas>
+          <span class="minimap-caption">미니맵 (마우스 드래그 시점)</span>
+        </div>
+      </div>
+
+      <!-- Top-Center: Contextual Guide & Active Order Pill -->
+      <div class="hud-top-center">
+        <div id="guide-banner" class="guide-banner">
+          😊 손님 피피가 왔어요! [OK!]를 눌러 주문을 받으세요!
+        </div>
+        <div id="order-pill" class="order-pill hidden">
+          <img id="order-customer-img" src="./assets/customer_pipi.png" alt="손님">
+          <div class="order-pill-body">
+            <span id="order-text">주문: 레몬 라떼 (1,000원)</span>
+            <span id="order-whip-tag" class="order-whip-tag hidden">🍦 휘핑크림 추가!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right: Today's Coins + Timer + Ranking & Sound -->
+      <div class="hud-top-right">
+        <div id="coin-box" class="coin-box">
+          <div class="coin-box-title">오늘의 코인</div>
+          <strong id="hud-coins" class="hud-coins">0원</strong>
+          <div class="coin-progress-track">
+            <div id="hud-coin-fill" class="coin-progress-fill" style="width: 0%;"></div>
+          </div>
+          <span class="coin-goal-label">목표 10,000원</span>
+        </div>
+
+        <div class="top-right-tools">
+          <div class="timer-pill">⏱️ <strong id="hud-timer">03:00</strong></div>
+          <button type="button" id="btn-ranking" class="hud-icon-btn" aria-label="랭킹 보기">🏆</button>
+          <button type="button" id="btn-sound" class="hud-icon-btn" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+      </div>
+
+      <!-- Middle-Left: [완료] + 5 Hearts (Matches Page 1) -->
+      <div class="hud-mid-left">
+        <button type="button" id="btn-serve" class="sketch-btn btn-serve">완료</button>
+        <div id="hud-hearts" class="hud-hearts" aria-label="남은 하트"></div>
+      </div>
+
+      <!-- Bottom-Left: [OK!] + Menu [열기] [닫기] (Matches Page 1) -->
+      <div class="hud-bottom-left">
+        <button type="button" id="btn-ok" class="sketch-btn btn-ok">OK!</button>
+        <div class="menu-toggle-col">
+          <span class="menu-toggle-label">메뉴판</span>
+          <button type="button" id="btn-menu-open" class="sketch-btn btn-mini">열기</button>
+          <button type="button" id="btn-menu-close" class="sketch-btn btn-mini secondary">닫기</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Center: Context Action Pill -->
+      <div class="hud-bottom-center">
+        <button type="button" id="btn-interact" class="interact-btn">💬 주문 받기 [OK!] (Space)</button>
+      </div>
+
+    </div>
+
+    <!-- Floating Feedback Toast -->
+    <div id="game-toast" class="game-toast hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ==================== MODAL: BIG MENU BOARD ==================== -->
+  <div id="modal-menu" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="menu-modal-title">
+    <div class="modal-card modal-menu-card">
+      <div class="modal-header menu-modal-header">
+        <div>
+          <span class="modal-badge">🍋 레몬 카페 큰 메뉴판</span>
+          <h2 id="menu-modal-title">오늘의 상큼한 메뉴!</h2>
+        </div>
+        <button type="button" id="btn-menu-modal-close" class="sketch-btn btn-modal-close">닫기 ✕</button>
+      </div>
+      <p class="modal-sub">음료를 만드는 레시피는 없어요! 오른쪽 냉장고에서 알맞은 음식을 꺼내고, 라떼에 휘핑크림 주문이 있으면 왼쪽 휘핑크림 바를 이용해 주세요.</p>
+      <div id="menu-board-grid" class="menu-board-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FRIDGE ==================== -->
+  <div id="modal-fridge" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="fridge-modal-title">
+    <div class="modal-card modal-fridge-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge icy">🧊 시원한 레몬 카페 냉장고</span>
+          <h2 id="fridge-modal-title">어떤 음식을 꺼낼까요?</h2>
+        </div>
+        <button type="button" id="btn-fridge-close" class="pill-btn">닫기 ✕</button>
+      </div>
+      <p class="modal-sub">레시피는 없으니 알맞은 음식을 바로 꺼내세요! (휘핑크림은 왼쪽 휘핑크림 바에서 추가할 수 있어요)</p>
+      <div id="fridge-grid" class="fridge-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESULT ==================== -->
+  <div id="modal-result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card modal-result-card">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 id="result-title">레몬 카페 대성공!</h2>
+      <p id="result-desc" class="result-desc">10,000원 코인을 모두 모았어요!</p>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span>오늘의 코인</span>
+          <strong id="result-coins">10,000원</strong>
+        </div>
+        <div class="rstat">
+          <span>걸린 시간</span>
+          <strong id="result-time">01:25</strong>
+        </div>
+        <div class="rstat">
+          <span>남은 하트</span>
+          <strong id="result-hearts">5개</strong>
+        </div>
+        <div class="rstat">
+          <span>대접한 손님</span>
+          <strong id="result-served">6명</strong>
+        </div>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-player-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 김태희)">
+        <button type="button" id="btn-save-rank" class="sketch-btn btn-save-rank">🏆 랭킹 저장</button>
+      </div>
+
+      <button type="button" id="btn-restart" class="sketch-btn btn-restart">🔄 다시 하기</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-card modal-ranking-card">
+      <div class="modal-header">
+        <h2 id="ranking-title">🏆 레몬 카페 명예의 전당</h2>
+        <button type="button" id="btn-ranking-close" class="pill-btn">닫기 ✕</button>
+      </div>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
