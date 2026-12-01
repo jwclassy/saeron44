@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>매직! — 이아호와 환상의 동물 친구들</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Game HUD (Visible on main game screen) -->
+  <header id="game-hud" class="game-hud hidden">
+    <div class="hud-stats">
+      <div class="stat-pill hp-pill">
+        <span class="stat-tag">HP</span>
+        <span id="hud-hp-hearts" class="hp-hearts">❤️❤️❤️❤️❤️</span>
+        <span id="hud-hp-text" class="stat-num">5/5</span>
+      </div>
+
+      <div class="stat-pill bar-pill">
+        <span class="stat-tag">체력</span>
+        <div class="hud-bar">
+          <div id="hud-stamina-fill" class="hud-fill stamina" style="width: 100%;"></div>
+          <span id="hud-stamina-text" class="hud-bar-text">100/100</span>
+        </div>
+      </div>
+
+      <div class="stat-pill bar-pill">
+        <span class="stat-tag">진화까지</span>
+        <div class="hud-bar">
+          <div id="hud-evo-fill" class="hud-fill evo" style="width: 0%;"></div>
+          <span id="hud-evo-text" class="hud-bar-text">0%</span>
+        </div>
+      </div>
+
+      <span id="hud-level-badge" class="level-badge">Lv.1 아기 이아호 (꼬리 1개)</span>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="btn-home-teleport" class="hud-btn home-btn" title="집으로 순간이동">🏠 집</button>
+      <button type="button" id="btn-open-book" class="hud-btn">📖 도감/퀘스트</button>
+      <button type="button" id="btn-open-hint" class="hud-btn">💡 힌트</button>
+      <button type="button" id="btn-open-ranking" class="hud-btn">🏆 랭킹</button>
+      <button type="button" id="btn-sound" class="hud-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- ==================== SCREEN 1: START ==================== -->
+    <section id="screen-start" class="screen active">
+      <div class="start-topbar">
+        <span class="credit-badge">🎨 4학년 4반 16번 박지현 기획</span>
+        <div class="start-actions">
+          <button type="button" id="btn-open-ranking-start" class="pill-btn">🏆 기록/랭킹</button>
+          <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+      </div>
+
+      <div class="start-hero">
+        <div class="sky-sparkles" aria-hidden="true">
+          <span class="sp s1">✨</span>
+          <span class="sp s2">☆</span>
+          <span class="sp s3">✦</span>
+          <span class="sp s4">💫</span>
+          <span class="sp s5">☆</span>
+        </div>
+
+        <div class="title-stack">
+          <div class="mini-perch" aria-hidden="true">🦊✨</div>
+          <h1 class="magic-title">매직!</h1>
+        </div>
+        <p class="hero-sub">사과와 고기를 먹고 20미호로 진화하며 환상의 동물 친구들을 만나는 신비로운 모험!</p>
+
+        <div class="start-btn-wrap">
+          <button type="button" id="btn-start" class="btn-start">시작</button>
+          <span class="start-callout">↖ 이걸 누르세요!</span>
+        </div>
+      </div>
+
+      <div class="sunny-meadow">
+        <div class="grass-tufts" aria-hidden="true">
+          <span>M</span><span>M</span><span>M</span><span>M</span><span>M</span><span>M</span>
+        </div>
+        <div class="sleeping-stage">
+          <div class="zzz-float" aria-hidden="true">Z z z</div>
+          <div id="start-fox-svg" class="start-fox-svg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MAIN EXPLORATION ==================== -->
+    <section id="screen-game" class="screen hidden">
+      <!-- Zone Tabs -->
+      <nav id="zone-tabs" class="zone-tabs" aria-label="지역 이동">
+        <button type="button" class="zone-tab active" data-zone="home">🏠 포근한 집</button>
+        <button type="button" class="zone-tab" data-zone="meadow">🌸 햇살 초원</button>
+        <button type="button" class="zone-tab" data-zone="starforest">🔮 보라빛 별숲</button>
+        <button type="button" class="zone-tab" data-zone="moonsanctuary">🌙 달빛 성소 (보스)</button>
+      </nav>
+
+      <!-- Obtain Banner ("○○을 얻었습니닷!") -->
+      <div id="obtain-banner" class="obtain-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- 2D Interactive Field -->
+      <div id="world-stage" class="world-stage zone-home" tabindex="0" aria-label="탐험 공간 (클릭하거나 방향키로 이동)">
+        <div id="teleport-fx" class="teleport-fx hidden">✨ 순간이동! 🏠</div>
+
+        <div id="world-entities" class="world-entities"></div>
+
+        <!-- Player Character: Iaho -->
+        <div id="player-fox" class="player-fox" style="left: 50%; top: 55%;">
+          <div id="eating-bubble" class="eating-bubble hidden">
+            <span id="eating-timer-text">냠냠 먹는 중... 5초</span>
+          </div>
+          <div id="player-fox-art" class="player-fox-art"></div>
+          <div id="player-follower" class="player-follower hidden"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Controls & Bag -->
+      <div id="control-dock" class="control-dock">
+        <div class="dock-left">
+          <button type="button" id="btn-run-toggle" class="dock-btn">🚶 걷기 모드</button>
+          <button type="button" id="btn-eat" class="dock-btn eat-btn">
+            <span>🍎🍖 먹기</span>
+            <span id="food-count-badge" class="food-badge">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="btn-evolve" class="btn-evolve" disabled>
+          ✨ 진화하기!
+        </button>
+
+        <div id="bag-summary" class="bag-summary"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: MONSTER BATTLE ==================== -->
+  <div id="modal-battle" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card battle-card">
+      <div class="battle-top">
+        <div>
+          <span id="battle-monster-role" class="role-badge">야생 몬스터</span>
+          <h2 id="battle-monster-name" class="modal-title">에르비아 보석 몬스터</h2>
+        </div>
+        <div class="battle-hp-wrap">
+          <div class="hud-bar wide">
+            <div id="battle-monster-hp-fill" class="hud-fill monster" style="width: 100%;"></div>
+            <span id="battle-monster-hp-text" class="hud-bar-text">12 / 12</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="battle-minion-bar" class="minion-bar hidden">
+        ⚠️ 보스가 부하 몬스터를 소환했어요! 먼저 부하를 터치해 물리치세요!
+      </div>
+
+      <div class="attack-warning-wrap">
+        <span class="attack-warn-label">몬스터 공격 준비</span>
+        <div class="hud-bar thin">
+          <div id="battle-attack-fill" class="hud-fill warn" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button type="button" id="battle-monster-btn" class="battle-arena" title="몬스터를 마구 터치해서 공격하세요!">
+        <div id="battle-monster-art" class="battle-monster-art"></div>
+        <div id="battle-dmg-layer" class="battle-dmg-layer"></div>
+        <span class="tap-hint">👆 몬스터를 터치(클릭)해서 공격!</span>
+      </button>
+
+      <div class="battle-actions">
+        <button type="button" id="btn-skill-beam" class="dock-btn beam-btn hidden">🌟 엔젤 매직 빔!</button>
+        <button type="button" id="btn-flee" class="dock-btn flee-btn">🏃 도망가기 (체력 25)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FRIEND DIALOGUE ==================== -->
+  <div id="modal-dialog" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card dialog-card">
+      <div id="dialog-art" class="dialog-art"></div>
+      <h2 id="dialog-name" class="modal-title">친구 이름</h2>
+      <p id="dialog-text" class="dialog-text"></p>
+      <div id="dialog-req" class="dialog-req"></div>
+      <div class="dialog-actions">
+        <button type="button" id="btn-dialog-action" class="btn-primary">도와주기</button>
+        <button type="button" id="btn-dialog-close" class="hud-btn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BOOK (ENCYCLOPEDIA & QUESTS) ==================== -->
+  <div id="modal-book" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card book-card">
+      <div class="modal-header">
+        <h2 class="modal-title">📖 환상 도감 &amp; 목표</h2>
+        <button type="button" id="btn-close-book" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="book-goals" class="book-goals"></div>
+      <h3 class="book-sub">🐾 환상의 동물 친구들</h3>
+      <div id="book-friends" class="book-grid"></div>
+      <h3 class="book-sub">👾 숲의 몬스터들</h3>
+      <div id="book-monsters" class="book-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HINT ==================== -->
+  <div id="modal-hint" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card hint-card">
+      <h2 class="modal-title">💡 모험 힌트</h2>
+      <p id="hint-text" class="hint-text"></p>
+      <button type="button" id="btn-close-hint" class="btn-primary">알겠어요!</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GAME OVER / RETRY ==================== -->
+  <div id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div class="big-emoji">💫</div>
+      <h2 class="modal-title">HP가 다 닳았어요!</h2>
+      <p class="dialog-text">포근한 집에서 체력을 회복하고 다시 도전해 볼까요?</p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-retry-continue" class="btn-primary">🏠 집에서 체력 채우고 다시하기</button>
+        <button type="button" id="btn-retry-fresh" class="hud-btn">🔄 처음부터 새로 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VICTORY ==================== -->
+  <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card victory-card">
+      <div class="big-emoji">🎉🦊👑✨</div>
+      <h2 class="modal-title">완벽한 매직 모험 달성!</h2>
+      <p id="victory-summary" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-victory-ranking" class="btn-primary">🏆 랭킹에 기록 남기기</button>
+        <button type="button" id="btn-victory-keep-playing" class="hud-btn">계속 탐험하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 매직! 기록 &amp; 랭킹</h2>
+        <button type="button" id="btn-close-ranking" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="ranking-summary" class="ranking-summary"></div>
+      <div class="rank-register-box">
+        <input type="text" id="rank-name-input" class="rank-input" maxlength="12" value="박지현" placeholder="이름을 입력하세요">
+        <button type="button" id="btn-save-rank" class="btn-primary small">랭킹에 기록 올리기</button>
+      </div>
+      <ul id="ranking-list" class="ranking-list"></ul>
+      <div class="modal-footer-actions">
+        <button type="button" id="btn-reset-data" class="btn-text-danger">내 기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
