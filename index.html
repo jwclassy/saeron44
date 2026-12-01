@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 반 웹 앱 전시관</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #3d2b1f;
+      --ink-soft: #6e5443;
+      --bg-sky: #e7f5ff;
+      --bg-cream: #fff9db;
+      --card-bg: #ffffff;
+      --accent: #3b82f6;
+      --accent-soft: #dbeafe;
+      --shadow: 0 6px 0 rgba(61, 43, 31, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 224, 102, 0.45), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(192, 132, 252, 0.25), transparent 34%),
+        linear-gradient(180deg, var(--bg-sky) 0%, #f8fafc 45%, var(--bg-cream) 100%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, .display-font, .cat-pill, .btn-launch, .btn-copy, .hero-badge, .count-pill {
+      font-family: 'Jua', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 44px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #fff9db 100%);
+      border: 3.5px solid var(--ink);
+      border-radius: 26px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #ffe066;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 15px;
+      font-size: 14px;
+    }
+
+    .count-pill {
+      display: inline-block;
+      background: #e7f5ff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      color: #1d4ed8;
+    }
+
+    .hero-title {
+      margin: 4px 0 8px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      margin: 0 auto;
+      max-width: 600px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      background: #fff3bf;
+      transform: translateY(-1px);
+    }
+
+    .cat-pill.active {
+      background: #ffd43b;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 220px;
+      max-width: 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #fffdf2;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    /* Exhibition Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-visual {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--ink);
+      position: relative;
+      padding: 12px;
+    }
+
+    .card-category-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Jua', sans-serif;
+      font-size: 12.5px;
+    }
+
+    .card-emoji {
+      font-size: 62px;
+      line-height: 1;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .card-author {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .card-desc {
+      margin: 2px 0 4px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag-chip {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-launch {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      background: #ffd43b;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 16px;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-launch:hover {
+      filter: brightness(1.03);
+    }
+
+    .btn-launch:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-copy {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .btn-copy:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Placeholder Card */
+    .placeholder-card {
+      background: rgba(255, 255, 255, 0.55);
+      border: 3px dashed #94a3b8;
+      border-radius: 22px;
+      min-height: 290px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      color: #64748b;
+    }
+
+    .placeholder-icon {
+      font-size: 46px;
+    }
+
+    .placeholder-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 19px;
+      color: #475569;
+    }
+
+    .placeholder-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      max-width: 220px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+
+    /* Copy Toast */
+    .copy-toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .gallery-footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="hero-banner">
+      <div class="hero-top">
+        <span id="gallery-badge" class="hero-badge"></span>
+        <span id="app-count" class="count-pill">전시 중인 웹 앱 1개</span>
+      </div>
+      <h1 id="gallery-title" class="hero-title"></h1>
+      <p id="gallery-subtitle" class="hero-subtitle"></p>
+    </header>
+
+    <section class="controls-bar" aria-label="전시 작품 찾기">
+      <div id="category-bar" class="category-bar"></div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="search-input" class="search-input" placeholder="앱 이름, 만든이 검색...">
+      </div>
+    </section>
+
+    <main id="gallery-grid" class="gallery-grid"></main>
+
+    <footer class="gallery-footer">
+      학생들의 상상력으로 만든 우리 반 웹 앱 전시관 ✨
+    </footer>
+  </div>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">링크가 복사되었어요!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. 전시관 제목 및 안내 문구 (원하시는 대로 고쳐 쓰세요!)
+      // ============================================================
+      var GALLERY_CONFIG = {
+        badge: '✨ 우리 반 소프트웨어·AI 작품 전시관',
+        title: '우리 반 웹 앱 전시관',
+        subtitle: '학생들이 직접 기획하고 그려서 만든 반짝반짝 웹 앱들을 체험해 보세요!'
+      };
+
+      // ============================================================
+      // 2. 학생 웹 앱 목록 (새 작품이 추가될 때마다 아래 양식을 복사해 추가하세요)
+      // ============================================================
+      var APPS = [
+        {
+          title: '포찌 카페 입니다!',
+          author: '4학년 4반 12번 김서은',
+          category: '꾸미기/만들기',
+          description: '레시피를 따라 강아지 레몬 에이드, 초코 케이크, 무지무지무지개 떡 등 6가지 디저트를 만들고 서비스 쿠키까지 구워 보는 신비로운 카페 웹 앱!',
+          url: './pozzi-cafe/index.html',
+          themeColor: '#FFF3BF',
+          accentColor: '#E67700',
+          emoji: '🐾',
+          tags: ['디저트 만들기', '6가지 메뉴', '쿠키 미니게임', '레벨업']
+        }
+        /*
+        // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
+        ,{
+          title: '공룡 상식 OX 퀴즈',
+          author: '4학년 4반 00번 홍길동',
+          category: '퀴즈/공부',
+          description: '공룡 문제를 풀고 공룡 박사 등급에 도전하는 재미있는 퀴즈 앱!',
+          url: './dino-quiz/index.html',
+          themeColor: '#D3F9D8',
+          accentColor: '#2B8A3E',
+          emoji: '🦕',
+          tags: ['OX 퀴즈', '상식', '점수']
+        }
+        */
+      ];
+
+      var CATEGORIES = [
+        '전체',
+        '꾸미기/만들기',
+        '게임/타이쿤',
+        '퀴즈/공부',
+        '키우기/시뮬레이션',
+        '편리한 도구',
+        '이야기/동화'
+      ];
+
+      var activeCategory = '전체';
+      var searchQuery = '';
+      var toastTimer = null;
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPozziPreviewSvg() {
+        return (
+          '<svg viewBox="0 0 220 120" width="190" height="104" aria-hidden="true">' +
+            // Cute Pozzi character on left
+            '<g transform="translate(66, 62)">' +
+              '<path d="M-26,18 L-42,10 M26,18 L42,10" stroke="#3D2B1F" stroke-width="3" stroke-linecap="round"/>' +
+              '<ellipse cx="0" cy="28" rx="26" ry="20" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="3"/>' +
+              '<circle cx="-18" cy="-18" r="7" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
+              '<circle cx="18" cy="-18" r="7" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
+              '<ellipse cx="0" cy="-6" rx="23" ry="20" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="3"/>' +
+              '<circle cx="-7" cy="-8" r="2.5" fill="#3D2B1F"/>' +
+              '<circle cx="7" cy="-8" r="2.5" fill="#3D2B1F"/>' +
+              '<ellipse cx="0" cy="-3" rx="3" ry="2" fill="#3D2B1F"/>' +
+              '<ellipse cx="-12" cy="-2" rx="4" ry="2.2" fill="#FFA8A8"/>' +
+              '<ellipse cx="12" cy="-2" rx="4" ry="2.2" fill="#FFA8A8"/>' +
+              '<path d="M-16,13 Q0,20 16,13" fill="none" stroke="#FCC419" stroke-width="6" stroke-linecap="round"/>' +
+            '</g>' +
+            // Cute Lemonade on right
+            '<g transform="translate(154, 60)">' +
+              '<line x1="12" y1="-10" x2="22" y2="-32" stroke="#3D2B1F" stroke-width="2.5"/>' +
+              '<path d="M10,-35 Q24,-42 34,-28 Z" fill="#FF6B6B" stroke="#3D2B1F" stroke-width="2"/>' +
+              '<path d="M-22,-16 L22,-16 L16,38 L-16,38 Z" fill="#FFF176" stroke="#3D2B1F" stroke-width="3" stroke-linejoin="round"/>' +
+              '<circle cx="-6" cy="18" r="7" fill="#FFD43B" stroke="#3D2B1F" stroke-width="1.8"/>' +
+              '<circle cx="8" cy="24" r="6" fill="#FFD43B" stroke="#3D2B1F" stroke-width="1.8"/>' +
+              '<circle cx="-8" cy="-22" r="10" fill="#FFFFFF" stroke="#3D2B1F" stroke-width="2.5"/>' +
+              '<circle cx="-11" cy="-23" r="1.5" fill="#3D2B1F"/>' +
+              '<circle cx="-5" cy="-23" r="1.5" fill="#3D2B1F"/>' +
+            '</g>' +
+            '<text x="104" y="26" font-size="18">✨</text>' +
+          '</svg>'
+        );
+      }
+
+      function showToast(message) {
+        var toast = $('copy-toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2000);
+      }
+
+      function copyAppLink(appUrl) {
+        var resolvedUrl = appUrl;
+        try {
+          resolvedUrl = new URL(appUrl, window.location.href).href;
+        } catch (e) {}
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(resolvedUrl).then(function () {
+            showToast('앱 주소가 복사되었어요! 🔗');
+          }).catch(function () {
+            fallbackCopy(resolvedUrl);
+          });
+        } else {
+          fallbackCopy(resolvedUrl);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('앱 주소가 복사되었어요! 🔗');
+        } catch (e) {
+          showToast('주소: ' + text);
+        }
+      }
+
+      function renderCategories() {
+        var bar = $('category-bar');
+        bar.innerHTML = '';
+        CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-pill' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', function () {
+            activeCategory = cat;
+            renderCategories();
+            renderGallery();
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderGallery() {
+        var grid = $('gallery-grid');
+        grid.innerHTML = '';
+
+        var q = searchQuery.trim().toLowerCase();
+        var filtered = APPS.filter(function (app) {
+          var matchCat = activeCategory === '전체' || app.category === activeCategory;
+          if (!matchCat) return false;
+          if (!q) return true;
+          var haystack = [
+            app.title,
+            app.author,
+            app.category,
+            app.description,
+            (app.tags || []).join(' ')
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.innerHTML =
+            '<p>조건에 맞는 웹 앱을 찾지 못했어요.</p>' +
+            '<button type="button" class="cat-pill active" id="btn-show-all">전체 작품 보기</button>';
+          grid.appendChild(empty);
+          $('btn-show-all').addEventListener('click', function () {
+            activeCategory = '전체';
+            searchQuery = '';
+            $('search-input').value = '';
+            renderCategories();
+            renderGallery();
+          });
+          return;
+        }
+
+        filtered.forEach(function (app) {
+          var card = document.createElement('article');
+          card.className = 'app-card';
+
+          var visualContent = app.url === './pozzi-cafe/index.html'
+            ? getPozziPreviewSvg()
+            : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>';
+
+          var tagsHtml = (app.tags || []).map(function (t) {
+            return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';
+          }).join('');
+
+          card.innerHTML =
+            '<div class="card-visual" style="background:' + escapeHtml(app.themeColor || '#FFF3BF') + ';">' +
+              '<span class="card-category-badge" style="color:' + escapeHtml(app.accentColor || '#3D2B1F') + ';">' +
+                escapeHtml(app.category) +
+              '</span>' +
+              visualContent +
+            '</div>' +
+            '<div class="card-body">' +
+              '<h2 class="card-title">' + escapeHtml(app.title) + '</h2>' +
+              '<div class="card-author">만든이: ' + escapeHtml(app.author) + '</div>' +
+              '<p class="card-desc">' + escapeHtml(app.description) + '</p>' +
+              '<div class="tag-row">' + tagsHtml + '</div>' +
+              '<div class="card-actions">' +
+                '<a class="btn-launch" href="' + escapeHtml(app.url) + '">▶ 앱 실행하기</a>' +
+                '<button type="button" class="btn-copy">🔗 주소 복사</button>' +
+              '</div>' +
+            '</div>';
+
+          card.querySelector('.btn-copy').addEventListener('click', function () {
+            copyAppLink(app.url);
+          });
+
+          grid.appendChild(card);
+        });
+
+        // Show friendly placeholders when showing all and fewer than 3 apps exist
+        if (activeCategory === '전체' && !q && APPS.length < 3) {
+          var placeholdersNeeded = 3 - APPS.length;
+          for (var i = 0; i < placeholdersNeeded; i++) {
+            var ph = document.createElement('div');
+            ph.className = 'placeholder-card';
+            ph.innerHTML =
+              '<div class="placeholder-icon">🎨</div>' +
+              '<div class="placeholder-title">다음 친구의 웹 앱이 곧 전시돼요!</div>' +
+              '<div class="placeholder-desc">새로운 학습지를 웹 앱으로 만들면 이곳에 멋진 카드가 추가됩니다.</div>';
+            grid.appendChild(ph);
+          }
+        }
+      }
+
+      function init() {
+        $('gallery-badge').textContent = GALLERY_CONFIG.badge;
+        $('gallery-title').textContent = GALLERY_CONFIG.title;
+        $('gallery-subtitle').textContent = GALLERY_CONFIG.subtitle;
+        $('app-count').textContent = '전시 중인 웹 앱 ' + APPS.length + '개';
+
+        renderCategories();
+        renderGallery();
+
+        $('search-input').addEventListener('input', function (e) {
+          searchQuery = e.target.value || '';
+          renderGallery();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
