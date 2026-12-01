@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>물건을 피하기 — 5단계 보스 액션 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: LOBBY ==================== -->
+  <section id="screen-lobby" class="screen active">
+    <div class="paper-grid-bg" aria-hidden="true"></div>
+
+    <header class="lobby-topbar">
+      <button type="button" id="btn-open-chars" class="sketch-btn btn-char-switch">
+        <span id="lobby-char-preview" class="lobby-char-preview"></span>
+        <span>👕 캐릭터 변환</span>
+      </button>
+
+      <div class="lobby-title-group">
+        <h1 class="lobby-title">물건을 피하기</h1>
+        <div class="lobby-status-pills">
+          <span id="lobby-level-badge" class="status-pill lv">Lv.1 / 80</span>
+          <span id="lobby-score-badge" class="status-pill score">0점</span>
+        </div>
+      </div>
+
+      <div class="lobby-top-right">
+        <span class="credit-badge">🎨 4학년 4반 9번 전총명 기획</span>
+        <button type="button" id="btn-open-quests" class="sketch-btn btn-quest">
+          📋 퀘스트 <span id="quest-badge-count" class="quest-badge">0</span>
+        </button>
+        <button type="button" id="btn-sound-lobby" class="sketch-btn icon-btn" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <main class="lobby-center">
+      <div class="roadmap-panel">
+        <div class="roadmap-head">
+          <h2>🗺️ 5단계 보스 도전 지도</h2>
+          <p>플로깅과 물건 피하기로 보스 체력 <strong>45</strong>를 깎아 레벨을 올리고, 최대 <strong>Lv.80</strong>과 최종보스에 도전하세요!</p>
+        </div>
+        <div id="stage-grid" class="stage-grid"></div>
+      </div>
+    </main>
+
+    <footer class="lobby-footer">
+      <button type="button" id="btn-open-ranking" class="sketch-btn btn-ranking">🏆 레벨 랭킹</button>
+      <button type="button" id="btn-open-hint" class="sketch-btn btn-hint">💡 힌트</button>
+      <button type="button" id="btn-start-stage" class="sketch-btn btn-start-big">start!</button>
+    </footer>
+  </section>
+
+  <!-- ==================== SCREEN 2: BATTLE ARENA ==================== -->
+  <section id="screen-battle" class="screen hidden">
+    <header class="battle-hud">
+      <div class="hud-left">
+        <div class="hp-group">
+          <span class="hp-label">❤️ 내 체력</span>
+          <div class="hp-bar-track player">
+            <div id="hud-player-hp-fill" class="hp-bar-fill player" style="width: 100%;"></div>
+            <span id="hud-player-hp-text" class="hp-bar-text">30 / 30</span>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <span id="hud-level" class="mini-pill lv">Lv.1 / 80</span>
+          <span id="hud-score" class="mini-pill score">점수: 0</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="hud-boss-name" class="boss-title">👾 보스: 쓰레기 범인</div>
+        <div class="hp-bar-track boss">
+          <div id="hud-boss-hp-fill" class="hp-bar-fill boss" style="width: 100%;"></div>
+          <span id="hud-boss-hp-text" class="hp-bar-text">보스 체력 45 / 45</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" id="btn-battle-hint" class="hud-btn">💡 힌트</button>
+        <button type="button" id="btn-battle-retry" class="hud-btn">🔄 다시하기</button>
+        <button type="button" id="btn-sound-battle" class="hud-btn icon-btn" aria-label="소리 켜기/끄기">🔊</button>
+        <button type="button" id="btn-battle-lobby" class="hud-btn">🏠 로비</button>
+      </div>
+    </header>
+
+    <div id="battle-tip" class="battle-tip">
+      🧹 [플로깅] 집게를 들고 날아오는 쓰레기(캔·종이·담배)를 받아 주우세요! (주울 때마다 보스 -5!)
+    </div>
+
+    <div class="arena-wrap">
+      <canvas id="battle-canvas" class="battle-canvas" aria-label="물건을 피하기 게임 화면"></canvas>
+
+      <!-- Mobile / Click Arrow Pad -->
+      <div class="touch-dpad" aria-label="이동 방향키">
+        <button type="button" id="pad-up" class="pad-btn up" aria-label="위로">▲</button>
+        <button type="button" id="pad-left" class="pad-btn left" aria-label="왼쪽">◀</button>
+        <button type="button" id="pad-right" class="pad-btn right" aria-label="오른쪽">▶</button>
+        <button type="button" id="pad-down" class="pad-btn down" aria-label="아래로">▼</button>
+      </div>
+    </div>
+
+    <div id="game-toast" class="game-toast hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ==================== MODAL: CHARACTER SWITCH (6) ==================== -->
+  <div id="modal-chars" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="chars-title">
+    <div class="modal-card modal-chars-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="chars-title">👕 캐릭터 변환 (6종)</h2>
+          <p class="modal-sub">함께 모험할 손그림 캐릭터를 골라 보세요!</p>
+        </div>
+        <button type="button" id="btn-chars-close" class="sketch-btn btn-small">닫기 ✕</button>
+      </div>
+      <div id="char-grid" class="char-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUESTS ==================== -->
+  <div id="modal-quests" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quests-title">
+    <div class="modal-card modal-quests-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="quests-title">📋 퀘스트 (깨면 레벨업!)</h2>
+          <p class="modal-sub">퀘스트를 완료하고 보상을 받으면 레벨이 1씩 올라요!</p>
+        </div>
+        <button type="button" id="btn-quests-close" class="sketch-btn btn-small">닫기 ✕</button>
+      </div>
+      <div id="quest-list" class="quest-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEVEL RANKING ==================== -->
+  <div id="modal-ranking" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-card modal-ranking-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="ranking-title">🏆 레벨 랭킹</h2>
+          <p class="modal-sub">현재 나의 레벨과 점수를 랭킹판에 꼭 저장해 보세요!</p>
+        </div>
+        <button type="button" id="btn-ranking-close" class="sketch-btn btn-small">닫기 ✕</button>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-rank-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 전총명)">
+        <button type="button" id="btn-quick-save-rank" class="sketch-btn btn-save">💾 내 레벨 저장</button>
+      </div>
+
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HINT ==================== -->
+  <div id="modal-hint" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="hint-title">
+    <div class="modal-card modal-hint-card">
+      <div class="modal-header">
+        <h2 id="hint-title">💡 게임 방법 &amp; 규칙 힌트</h2>
+        <button type="button" id="btn-hint-close" class="sketch-btn btn-small">닫기 ✕</button>
+      </div>
+      <ul class="hint-list">
+        <li>👾 <strong>보스 체력은 45</strong>예요! 물건을 피하거나(2~5단계) 집게로 쓰레기를 주울(1단계) 때마다 보스에게 <strong>5의 피해</strong>를 입힙니다.</li>
+        <li>❤️ <strong>내 최대 체력은 30</strong>이고, 물건에 맞거나 1단계 쓰레기를 놓치면 <strong>10씩 내려가요</strong>.</li>
+        <li>⭐ 피하거나 주울 때마다 <strong>10점씩 올라</strong>, <strong>50점이 되면 레벨업(+1 Lv)!</strong></li>
+        <li>🏆 <strong>보스를 물리치면 +5 Lv!</strong> 퀘스트를 깨도 레벨업을 해요. 레벨은 최대 <strong>Lv.80</strong>까지 있습니다!</li>
+        <li>⌨️ <strong>조작법</strong>: 키보드 방향키 / WASD, 화면 마우스(터치) 드래그, 또는 화면 아래 화살표 버튼으로 움직이세요!</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESULT ==================== -->
+  <div id="modal-result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card modal-result-card">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 id="result-title">보스 처치! 레벨업!!</h2>
+      <p id="result-desc" class="result-desc">멋지게 물건을 피하고 보스를 물리쳤어요!</p>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span>스테이지 점수</span>
+          <strong id="result-score">90점 / 100점</strong>
+        </div>
+        <div class="rstat">
+          <span>현재 레벨</span>
+          <strong id="result-level">Lv.6 / 80</strong>
+        </div>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-result-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 전총명)">
+        <button type="button" id="btn-result-save-rank" class="sketch-btn btn-save">🏆 레벨 랭킹 저장</button>
+      </div>
+
+      <div class="result-btn-row">
+        <button type="button" id="btn-result-next" class="sketch-btn btn-next">▶ 다음 스테이지</button>
+        <button type="button" id="btn-result-retry" class="sketch-btn btn-retry">🔄 다시 시작</button>
+        <button type="button" id="btn-result-lobby" class="sketch-btn btn-lobby">🏠 로비로</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

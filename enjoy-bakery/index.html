@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>enjoy bakery — 즐거운 빵집</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: START ==================== -->
+  <section id="screen-start" class="screen active">
+    <div class="bakery-dots-bg" aria-hidden="true"></div>
+
+    <header class="start-topbar">
+      <span class="credit-badge">🎨 4학년 4반 21번 한윤아 기획</span>
+      <div class="start-actions">
+        <button type="button" id="btn-ranking-start" class="pill-btn">🏆 랭킹</button>
+        <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <main class="start-hero">
+      <div class="title-sign">
+        <h1 class="start-title">enjoy bakery</h1>
+        <p class="start-kr-sub">🥐 즐거운 빵집</p>
+        <p class="start-desc">빵과 음료를 <strong>재료 꺼내기·자르기·달구기</strong>까지 생생하게 만들고, 메뉴 설명 뒤 퀴즈 3문제를 풀어 인기 카페가 되어 보세요!</p>
+        <button type="button" id="btn-start" class="btn-start-sign">start!</button>
+      </div>
+
+      <div class="mascot-welcome">
+        <div class="hi-bubble">Hi~</div>
+        <div id="start-mascot-art" class="start-mascot-art"></div>
+      </div>
+
+      <div id="start-menu-strip" class="start-menu-strip" aria-label="12가지 베이커리 메뉴 미리보기"></div>
+    </main>
+  </section>
+
+  <!-- ==================== SCREEN 2: BAKERY STUDIO ==================== -->
+  <section id="screen-bakery" class="screen hidden">
+    <header class="bakery-hud">
+      <div class="hud-left">
+        <span class="hud-brand">🥐 enjoy bakery</span>
+        <div class="hud-score-pill">⭐ 점수: <strong id="hud-score">0점</strong> <small>(목표 50점+)</small></div>
+        <div class="hud-round-pill">손님 <strong id="hud-round">1 / 4</strong></div>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" id="btn-open-catalog" class="hud-btn">📖 메뉴 도감 (12종)</button>
+        <button type="button" id="btn-open-hint" class="hud-btn">💡 힌트</button>
+        <button type="button" id="btn-open-ranking" class="hud-btn">🏆 랭킹</button>
+        <button type="button" id="btn-restart-top" class="hud-btn">🔄 다시하기</button>
+        <button type="button" id="btn-sound" class="hud-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <!-- PHASE 1: KITCHEN & CUSTOMER -->
+    <div id="phase-kitchen" class="phase-panel kitchen-layout">
+      <aside id="customer-panel" class="customer-panel">
+        <div class="customer-stage-box">
+          <div id="customer-art" class="customer-art"></div>
+          <div id="customer-name" class="customer-name">나비 (고양이 손님)</div>
+          <div id="customer-bubble" class="customer-bubble">"달콤한 오레오 라떼 주세요~!"</div>
+        </div>
+
+        <div id="order-preview" class="order-preview"></div>
+
+        <div class="recipe-card">
+          <h3>📜 현실 레시피 순서</h3>
+          <ol id="recipe-steps-list" class="recipe-steps-list"></ol>
+        </div>
+      </aside>
+
+      <section id="kitchen-stage" class="kitchen-stage">
+        <div id="cook-stage-box" class="cook-stage-box">
+          <div class="cook-head">
+            <h2 id="cook-step-title">1단계: 재료 꺼내기</h2>
+            <p id="cook-step-desc">냉장고와 선반에서 알맞은 재료를 골라 넣어 보세요! (틀린 재료를 넣으면 -2점!)</p>
+          </div>
+
+          <!-- Mode A: Ingredients -->
+          <div id="kitchen-ingredients" class="kitchen-mode"></div>
+
+          <!-- Mode B: Cut / Mix / Knead -->
+          <div id="kitchen-prep" class="kitchen-mode hidden">
+            <div id="prep-visual" class="prep-visual">🔪</div>
+            <div class="meter-track">
+              <div id="prep-fill" class="meter-fill prep" style="width: 0%;"></div>
+            </div>
+            <button type="button" id="btn-prep-action" class="bakery-btn action-lg">🔪 자르기 / 반죽하기!</button>
+          </div>
+
+          <!-- Mode C: Heat / Oven / Ice Shaker -->
+          <div id="kitchen-heat" class="kitchen-mode hidden">
+            <div class="heat-guide">
+              <span id="heat-zone-label">🌡️ 황금 노릇노릇 구간(55% ~ 85%)에 맞춰 불을 끄세요! (덜 익거나 타면 -2점!)</span>
+            </div>
+            <div class="meter-track heat-track">
+              <div class="golden-band"></div>
+              <div id="heat-fill" class="meter-fill heat" style="width: 0%;"></div>
+            </div>
+            <button type="button" id="btn-heat-toggle" class="bakery-btn heat-btn">🔥 불 켜기 / 달구기 시작!</button>
+          </div>
+
+          <!-- Mode D: Completed Dish & Serve -->
+          <div id="kitchen-serve" class="kitchen-mode hidden">
+            <div id="finished-dish-art" class="finished-dish-art"></div>
+            <p class="serve-ready-msg">✨ 짠! 먹음직스러운 메뉴가 완성되었어요!</p>
+            <div class="serve-btn-row">
+              <button type="button" id="btn-give-service" class="bakery-btn service-btn">🎁 서비스 주기 (+2점)</button>
+              <button type="button" id="btn-serve-dish" class="bakery-btn serve-btn">🍽️ 손님주기 (+10점)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PHASE 2: DINING ON CHAIR -->
+    <div id="phase-dining" class="phase-panel dining-panel hidden">
+      <div class="dining-card">
+        <div class="dining-scene">
+          <div id="dining-customer-art" class="dining-customer-art"></div>
+          <div class="wooden-table">
+            <div id="dining-dish-art" class="dining-dish-art"></div>
+          </div>
+        </div>
+        <h2 class="dining-title">🪑 손님이 의자에 앉아 맛있게 먹고 있어요!</h2>
+        <p id="dining-points-msg" class="dining-points">+10점 획득!</p>
+        <button type="button" id="btn-go-explain" class="bakery-btn serve-btn">📖 메뉴 설명 보고 퀴즈 3문제 도전!</button>
+      </div>
+    </div>
+
+    <!-- PHASE 3: EXPLANATION FIRST -> 3 TRICKY QUIZZES -->
+    <div id="phase-quiz" class="phase-panel quiz-panel hidden">
+      <!-- 3A: Explanation Card -->
+      <div id="explain-card" class="explain-card">
+        <div class="explain-top">
+          <div id="explain-dish-art" class="explain-dish-art"></div>
+          <div>
+            <span class="explain-badge">📖 오늘의 메뉴 비법 설명 (잘 읽어 두세요!)</span>
+            <h2 id="explain-title">오레오 라떼</h2>
+          </div>
+        </div>
+        <div id="explain-body" class="explain-body"></div>
+        <button type="button" id="btn-start-quiz" class="bakery-btn serve-btn">📝 설명 다 읽었어요! 퀴즈 3문제 시작!</button>
+      </div>
+
+      <!-- 3B: Quiz Card -->
+      <div id="quiz-card" class="quiz-card hidden">
+        <div id="quiz-progress" class="quiz-progress">퀴즈 1 / 3 (+5점 · 오답 시 -3점)</div>
+        <h2 id="quiz-question" class="quiz-question">문제 내용</h2>
+        <div id="quiz-choices" class="quiz-choices"></div>
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <button type="button" id="btn-quiz-next" class="bakery-btn serve-btn hidden">다음 문제 →</button>
+      </div>
+    </div>
+
+    <div id="game-toast" class="game-toast hidden" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- ==================== MODAL: INSTAGRAM ENDING ==================== -->
+  <div id="modal-instagram" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="insta-verdict">
+    <div class="modal-card insta-card">
+      <div class="insta-header">
+        <div class="insta-avatar">🥐</div>
+        <div class="insta-user">
+          <strong>enjoy_bakery_official</strong>
+          <span>우리 동네 인기 베이커리</span>
+        </div>
+        <span id="insta-status-badge" class="insta-badge">🌟 인기 카페 등극!</span>
+      </div>
+
+      <div id="insta-photos" class="insta-photos"></div>
+
+      <div class="insta-body">
+        <div id="insta-likes" class="insta-likes">❤️ 좋아요 9,842개</div>
+        <p id="insta-caption" class="insta-caption"></p>
+        <div id="insta-comments" class="insta-comments"></div>
+      </div>
+
+      <div class="insta-score-bar">
+        <span>최종 점수: <strong id="insta-score">65점</strong></span>
+        <strong id="insta-verdict">🎉 50점 이상 달성! 인기 카페 성공!</strong>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-rank-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 한윤아)">
+        <button type="button" id="btn-save-rank" class="bakery-btn save-btn">🏆 랭킹 저장</button>
+      </div>
+
+      <button type="button" id="btn-insta-restart" class="bakery-btn restart-btn">🔄 다시 영업하기</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 12 MENUS CATALOG ==================== -->
+  <div id="modal-catalog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+    <div class="modal-card modal-catalog-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="catalog-title">📖 enjoy bakery 12종 메뉴 도감</h2>
+          <p class="modal-sub">한윤아 학생이 직접 그린 12가지 빵과 음료를 모두 구경해 보세요!</p>
+        </div>
+        <button type="button" id="btn-catalog-close" class="pill-btn">닫기 ✕</button>
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-card modal-ranking-card">
+      <div class="modal-header">
+        <h2 id="ranking-title">🏆 즐거운 빵집 인기 카페 랭킹</h2>
+        <button type="button" id="btn-ranking-close" class="pill-btn">닫기 ✕</button>
+      </div>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HINT ==================== -->
+  <div id="modal-hint" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="hint-title">
+    <div class="modal-card modal-hint-card">
+      <div class="modal-header">
+        <h2 id="hint-title">💡 즐거운 빵집 영업 힌트</h2>
+        <button type="button" id="btn-hint-close" class="pill-btn">닫기 ✕</button>
+      </div>
+      <ul class="hint-list">
+        <li>🧑‍🍳 <strong>현실 레시피 4단계</strong>: 재료 꺼내기 → 자르기/반죽/섞기 → 달구기/굽기(황금 구간 맞추기!) → 손님주기!</li>
+        <li>🎁 <strong>점수 규칙</strong>: 손님주기 <strong>+10점</strong> · 서비스 주기 <strong>+2점</strong> · 요리 실수 시 <strong>-2점</strong>!</li>
+        <li>📖 <strong>설명 먼저 + 퀴즈 3문제</strong>: 메뉴 설명을 꼼꼼히 읽고 조금 어려운 퀴즈를 풀면 정답 <strong>+5점</strong>, 오답 <strong>-3점</strong>!</li>
+        <li>📱 <strong>목표</strong>: 손님 4명을 대접한 뒤 <strong>50점 이상</strong>이면 인스타그램 <strong>인기 카페</strong> 게시물과 함께 대성공! (50점 아래면 실패)</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

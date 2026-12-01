@@ -516,6 +516,39 @@
           accentColor: '#16A34A',
           emoji: '⛏️',
           tags: ['1인칭 땅파기', '동물 구출', '곡괭이 제작대', '24단계 랭킹']
+        },
+        {
+          title: '물건을 피하기',
+          author: '4학년 4반 9번 전총명',
+          category: '게임/타이쿤',
+          description: '6명의 개성 넘치는 캐릭터로 변신해 쓰레기를 줍고 게임기·구름·안아줘요 친구·최종보스의 공격을 피해 레벨 80과 레벨 랭킹에 도전하는 웃긴 액션 웹 앱!',
+          url: './dodge-things/index.html',
+          themeColor: '#FFE4E6',
+          accentColor: '#E11D48',
+          emoji: '🏃',
+          tags: ['물건 피하기', '캐릭터 6종', '보스 5단계', '최대 Lv.80']
+        },
+        {
+          title: '즐거운 빵집 (enjoy bakery)',
+          author: '4학년 4반 21번 한윤아',
+          category: '꾸미기/만들기',
+          description: '12가지 손그림 빵과 음료를 재료 꺼내기·자르기·달구기까지 생생하게 만들고, 메뉴 설명 뒤 퀴즈 3문제를 풀어 인스타 인기 카페에 도전하는 웹 앱!',
+          url: './enjoy-bakery/index.html',
+          themeColor: '#FFF3BF',
+          accentColor: '#8D5524',
+          emoji: '🥐',
+          tags: ['12가지 메뉴', '현실 레시피', '설명+퀴즈', '인스타 엔딩']
+        },
+        {
+          title: '걸으면서 쓰레기 주워요!',
+          author: '4학년 4반 18번 이서현',
+          category: '게임/타이쿤',
+          description: '환경 지킴이 개구리 키니와 함께 길거리를 걸어 다니며 5분 안에 14가지 손그림 쓰레기를 줍고 환경을 지키는 깔끔한 플로깅 웹 앱!',
+          url: './kini-plogging/index.html',
+          themeColor: '#E0F2FE',
+          accentColor: '#0284C7',
+          emoji: '🐸',
+          tags: ['환경 지킴이 키니', '길거리 플로깅', '14종 쓰레기', '5분 도전']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -607,6 +640,18 @@
 
       function getMinecraftPreviewSvg() {
         return buildArtPair('./minecraft-rescue/assets/animal_turtle.png', '거북이', './minecraft-rescue/assets/rank_nemesis.png', '네메시스 등급', '⛏️');
+      }
+
+      function getDodgePreviewSvg() {
+        return buildArtPair('./dodge-things/assets/char_nemo.png', '네모맨', './dodge-things/assets/boss_hug.png', '안아줘요 친구', '🏃');
+      }
+
+      function getBakeryPreviewSvg() {
+        return buildArtPair('./enjoy-bakery/assets/mascot_baker.png', '강아지 파티시에', './enjoy-bakery/assets/menu_heart_muffin.png', '하트 딸기 머핀', '🥐');
+      }
+
+      function getKiniPreviewSvg() {
+        return buildArtPair('./kini-plogging/assets/kini_stand.png', '환경 지킴이 키니', './kini-plogging/assets/trash_milk.png', '터진 우유팩', '🐸');
       }
 
       function showToast(message) {
@@ -719,7 +764,13 @@
                   ? getLemonPreviewSvg()
                   : (app.url === './minecraft-rescue/index.html'
                     ? getMinecraftPreviewSvg()
-                    : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>'))));
+                    : (app.url === './dodge-things/index.html'
+                      ? getDodgePreviewSvg()
+                      : (app.url === './enjoy-bakery/index.html'
+                        ? getBakeryPreviewSvg()
+                        : (app.url === './kini-plogging/index.html'
+                          ? getKiniPreviewSvg()
+                          : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>')))))));
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';

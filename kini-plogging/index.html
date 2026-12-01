@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>걸으면서 쓰레기 주워요! — 환경 지킴이 키니</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SCREEN 1: START ==================== -->
+  <section id="screen-start" class="screen active">
+    <div class="sky-clouds" aria-hidden="true">
+      <span class="cloud c1">☁️</span>
+      <span class="cloud c2">☁️</span>
+      <span class="cloud c3">🌤️</span>
+    </div>
+
+    <header class="start-topbar">
+      <span class="credit-badge">🎨 4학년 4반 18번 이서현 기획</span>
+      <div class="start-actions">
+        <button type="button" id="btn-start-catalog" class="sky-btn">📖 쓰레기 도감 (14종)</button>
+        <button type="button" id="btn-start-ranking" class="sky-btn">🏆 랭킹 보기</button>
+        <button type="button" id="btn-sound-start" class="sky-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+
+    <main class="start-hero">
+      <div class="start-card">
+        <span class="env-pill">🌿 깔끔한 하늘색 길거리 플로깅</span>
+        <h1 class="start-title">길에 보이는<br>쓰레기를 주워요!</h1>
+        <p class="start-sub">화면을 움직이면서 길가에 떨어진 <strong>14가지 쓰레기</strong>를 5분 안에 모두 주워 환경을 지켜요!</p>
+
+        <div class="kini-hero-row">
+          <div id="start-kini-art" class="start-kini-art"></div>
+          <div class="start-btn-col">
+            <span class="kini-nametag">🐸 환경 지킴이 키니</span>
+            <button type="button" id="btn-start" class="btn-start-mint">시작하기</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="start-sidewalk" aria-hidden="true"></div>
+  </section>
+
+  <!-- ==================== POPUP: KINI GREETING & RULES ==================== -->
+  <div id="modal-intro" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="modal-card modal-intro-card">
+      <div id="intro-kini-art" class="intro-kini-art"></div>
+      <h2 id="intro-title" class="intro-hello">"안녕? 난 키니야!"</h2>
+      <p class="intro-desc">
+        <strong>5분 안에</strong> 길거리를 걸어 다니며 <strong>쓰레기를 14개 이상 주우세요!</strong><br>
+        쓰레기를 클릭하거나 <strong>[줍기]</strong>를 누르면 <span class="tag-yay">야호!</span> 하며 신나하고,<br>
+        그냥 지나치거나 <strong>[나두기]</strong>를 누르면 <span class="tag-sad">정말요? 힝...</span> 하며 울어요!
+      </p>
+      <button type="button" id="btn-intro-go" class="btn-start-mint wide">✨ 알겠어요! 3, 2, 1 출발!</button>
+    </div>
+  </div>
+
+  <!-- ==================== COUNTDOWN OVERLAY (3 -> 2 -> 1) ==================== -->
+  <div id="countdown-overlay" class="countdown-overlay hidden" aria-live="assertive">
+    <div class="countdown-card">
+      <div id="countdown-number" class="countdown-number">3</div>
+      <p class="countdown-sub">키니가 길거리로 나가고 있어요!</p>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: SCROLLING STREET PLOGGING ==================== -->
+  <section id="screen-game" class="screen hidden">
+    <header class="game-hud">
+      <div class="hud-left">
+        <div class="hud-pill timer">⏱️ <strong id="hud-timer">05:00</strong></div>
+        <div class="hud-pill count">🗑️ 주운 쓰레기: <strong id="hud-count">0 / 14</strong></div>
+        <span id="hud-level" class="level-badge">Lv.1 새싹 지킴이</span>
+      </div>
+
+      <div class="hud-right">
+        <button type="button" id="btn-game-catalog" class="hud-btn">📖 도감</button>
+        <button type="button" id="btn-game-ranking" class="hud-btn">🏆 랭킹</button>
+        <button type="button" id="btn-sound-game" class="hud-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        <button type="button" id="btn-game-home" class="hud-btn">🏠 처음으로</button>
+      </div>
+    </header>
+
+    <div id="reaction-banner" class="reaction-banner">
+      🌿 길거리를 걸으며 쓰레기를 클릭하거나 [줍기] 버튼을 눌러 보세요!
+    </div>
+
+    <div class="canvas-stage">
+      <canvas id="street-canvas" class="street-canvas" aria-label="길거리 쓰레기 줍기 화면"></canvas>
+    </div>
+
+    <!-- Bottom Action & Progress Dock (Page 1 Screen 2) -->
+    <footer class="control-dock">
+      <div class="dock-left-btns">
+        <button type="button" id="btn-pickup" class="dock-btn pickup">🟢 줍기</button>
+        <button type="button" id="btn-leave" class="dock-btn leave">⚪ 나두기</button>
+      </div>
+
+      <div class="street-map-bar" title="길거리 진행 위치">
+        <div class="street-map-label">🚶 길거리 지도 (클릭하거나 방향키로 이동하세요)</div>
+        <div class="street-track">
+          <div id="street-progress-fill" class="street-progress-fill" style="width: 0%;"></div>
+          <div id="street-dots" class="street-dots"></div>
+        </div>
+      </div>
+
+      <div class="dock-move-pad" aria-label="이동 버튼">
+        <button type="button" id="move-left" class="move-btn" aria-label="왼쪽">◀</button>
+        <button type="button" id="move-up" class="move-btn" aria-label="위쪽">▲</button>
+        <button type="button" id="move-down" class="move-btn" aria-label="아래쪽">▼</button>
+        <button type="button" id="move-right" class="move-btn" aria-label="오른쪽">▶</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== MODAL: RESULT ==================== -->
+  <div id="modal-result" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card modal-result-card">
+      <div id="result-kini-art" class="result-kini-art"></div>
+      <h2 id="result-title">해냈어요! 환경을 지켰어요!</h2>
+      <p id="result-desc" class="result-desc">길에 있던 14개 이상의 쓰레기를 모두 깨끗하게 주웠어요!</p>
+
+      <div class="result-stats">
+        <div class="rstat">
+          <span>주운 쓰레기</span>
+          <strong id="result-count">14개</strong>
+        </div>
+        <div class="rstat">
+          <span>걸린 시간</span>
+          <strong id="result-time">01:30</strong>
+        </div>
+        <div class="rstat">
+          <span>달성 단계</span>
+          <strong id="result-level">Lv.4 환경 히어로!</strong>
+        </div>
+      </div>
+
+      <div class="rank-save-row">
+        <input type="text" id="input-rank-name" class="rank-input" maxlength="12" placeholder="이름 입력 (예: 이서현)">
+        <button type="button" id="btn-save-rank" class="sky-btn save">💾 랭킹 저장</button>
+      </div>
+
+      <div class="result-btn-row">
+        <button type="button" id="btn-result-ranking" class="sky-btn">🏆 랭킹 보기</button>
+        <button type="button" id="btn-result-home" class="btn-start-mint">🏠 처음으로 가기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 14 TRASH CATALOG ==================== -->
+  <div id="modal-catalog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+    <div class="modal-card modal-catalog-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="catalog-title">📖 길거리 쓰레기 도감 (14종)</h2>
+          <p class="modal-sub">이서현 학생이 직접 그린 14가지 쓰레기를 확인해 보세요!</p>
+        </div>
+        <button type="button" id="btn-catalog-close" class="sky-btn">닫기 ✕</button>
+      </div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ranking-title">
+    <div class="modal-card modal-ranking-card">
+      <div class="modal-header">
+        <h2 id="ranking-title">🏆 환경 지킴이 랭킹</h2>
+        <button type="button" id="btn-ranking-close" class="sky-btn">닫기 ✕</button>
+      </div>
+      <div id="ranking-list" class="ranking-list"></div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
