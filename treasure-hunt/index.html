@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보물을 모두 찾아라! — 모험 이야기 RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Game HUD -->
+  <header id="game-hud" class="game-hud hidden">
+    <div class="hud-stats">
+      <div class="stat-pill score-pill">
+        <span>👑</span>
+        <span>점수: <strong id="hud-score">0</strong></span>
+      </div>
+      <div class="stat-pill gem-pill">
+        <span>💎</span>
+        <span>보석: <strong id="hud-gems">0</strong></span>
+      </div>
+      <div class="stat-pill hunt-pill">
+        <span>⚔️</span>
+        <span>몬스터 사냥: <strong id="hud-hunts">0</strong></span>
+      </div>
+      <div class="stat-pill hp-pill">
+        <span>HP</span>
+        <div class="hud-bar">
+          <div id="hud-hp-fill" class="hud-fill hp" style="width: 100%;"></div>
+          <span id="hud-hp-text" class="hud-bar-text">30/30</span>
+        </div>
+      </div>
+      <span id="hud-level" class="level-badge">Lv.1 · 환생 0회</span>
+      <span id="hud-keys" class="keys-badge">🗝️ 구리 1 · 은 0 · 황금 0</span>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="btn-open-map" class="hud-btn">🗺️ 지도</button>
+      <button type="button" id="btn-open-shop" class="hud-btn">🛒 상점</button>
+      <button type="button" id="btn-open-hint" class="hud-btn">💡 힌트</button>
+      <button type="button" id="btn-open-ranking" class="hud-btn">🏆 랭킹</button>
+      <button type="button" id="btn-sound" class="hud-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- ==================== SCREEN 1: START ==================== -->
+    <section id="screen-start" class="screen active">
+      <div class="start-topbar">
+        <span class="credit-badge">🎨 4학년 4반 11번 강서린 기획</span>
+        <div class="start-actions">
+          <button type="button" id="btn-open-ranking-start" class="pill-btn">🏆 랭킹</button>
+          <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+      </div>
+
+      <div class="start-hero">
+        <div class="story-tag">✨ 신비로운 모험 이야기 RPG</div>
+        <h1 class="start-title">보물을 모두 찾아라!</h1>
+        <p class="start-sub">물 마법 친구 <strong>하양이</strong>와 함께 몬스터를 사냥해 보물 열쇠를 모으고, <strong>드레곤 보스</strong>를 물리쳐 모든 보물을 찾아보세요!</p>
+
+        <button type="button" id="btn-start" class="btn-start">시작!</button>
+      </div>
+
+      <div id="start-scene-art" class="start-scene-art"></div>
+    </section>
+
+    <!-- ==================== SCREEN 2: ADVENTURE ==================== -->
+    <section id="screen-game" class="screen hidden">
+      <div id="story-bar" class="story-bar">
+        <span class="story-badge">📖 모험 이야기</span>
+        <p id="story-text" class="story-text">신비로운 숲에 도착했어요! 하양이가 꼬리를 흔들며 앞장섭니다.</p>
+      </div>
+
+      <div id="event-toast" class="event-toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="zone-pills" class="zone-pills">
+        <button type="button" class="zone-pill active" data-zone="forest">🌲 신비의 숲</button>
+        <button type="button" class="zone-pill" data-zone="cave">🪨 수수께끼 동굴</button>
+        <button type="button" class="zone-pill" data-zone="valley">🔥 붉은 늑대 계곡</button>
+        <button type="button" class="zone-pill" data-zone="shrine">🐉 드레곤 보물 신전</button>
+      </div>
+
+      <!-- Interactive Exploration Stage -->
+      <div id="world-stage" class="world-stage zone-forest" tabindex="0">
+        <div id="world-entities" class="world-entities"></div>
+
+        <div id="player-hero" class="player-hero" style="left: 24%; top: 64%;">
+          <div id="player-hero-art" class="player-hero-art"></div>
+          <div id="player-pet-art" class="player-pet-art" title="애완동물 하양이"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Dock (Page 2 Rules) -->
+      <div id="control-dock" class="control-dock">
+        <div class="dock-buttons">
+          <button type="button" id="btn-run" class="dock-btn">🏃 달리기: OFF</button>
+          <button type="button" id="btn-hunt" class="dock-btn hunt-btn">
+            <span id="sword-btn-icon" class="btn-mini-icon"></span>
+            <span>사냥하기</span>
+          </button>
+          <button type="button" id="btn-open-chest" class="dock-btn chest-btn">🔑 열쇠로 상자 열기</button>
+          <button type="button" id="btn-map-dock" class="dock-btn">🗺️ 지도</button>
+        </div>
+
+        <div class="tool-bag-wrap">
+          <span class="bag-label">🎒 상자에서 나온 도구 &amp; 장비 (클릭해 사용/장착):</span>
+          <div id="tool-bag" class="tool-bag"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: BATTLE ==================== -->
+  <div id="modal-battle" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card battle-card">
+      <div class="battle-top">
+        <div>
+          <span id="battle-monster-role" class="role-badge">보물 열쇠 수호자</span>
+          <h2 id="battle-monster-name" class="modal-title">케르</h2>
+        </div>
+        <div class="battle-bars">
+          <div class="bar-label-row">
+            <span>몬스터 HP</span>
+            <span id="battle-monster-hp-text">20/20</span>
+          </div>
+          <div class="hud-bar wide">
+            <div id="battle-monster-hp-fill" class="hud-fill monster" style="width: 100%;"></div>
+          </div>
+          <div class="bar-label-row">
+            <span>주인공 HP</span>
+            <span id="battle-hero-hp-text">30/30</span>
+          </div>
+          <div class="hud-bar wide">
+            <div id="battle-hero-hp-fill" class="hud-fill hp" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="battle-pet-alert" class="pet-alert hidden">
+        💧 하양이의 물 마법 치료! HP가 회복되었어요!
+      </div>
+
+      <div class="warn-wrap">
+        <span class="warn-label">몬스터 공격 게이지</span>
+        <div class="hud-bar thin">
+          <div id="battle-attack-fill" class="hud-fill warn" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <button type="button" id="battle-monster-btn" class="battle-arena" title="칼 버튼이나 몬스터를 눌러 공격!">
+        <div id="battle-monster-art" class="battle-monster-art"></div>
+        <div id="battle-xx-overlay" class="xx-overlay hidden">X &nbsp; _ &nbsp; X</div>
+        <div id="battle-smoke-overlay" class="smoke-overlay hidden">💨 펑!</div>
+        <div id="battle-dmg-layer" class="battle-dmg-layer"></div>
+      </button>
+
+      <div class="battle-actions">
+        <button type="button" id="btn-battle-attack" class="btn-primary">⚔️ 칼로 공격!</button>
+        <button type="button" id="btn-battle-heal" class="dock-btn">🧰 구급상자/물약</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TREASURE CHEST GACHA ==================== -->
+  <div id="modal-chest" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="chest-modal-art" class="dialog-art"></div>
+      <span id="chest-rarity" class="rarity-badge">영웅 등급!</span>
+      <h2 class="modal-title">보물 상자가 열렸어요!</h2>
+      <p id="chest-loot-text" class="dialog-text"></p>
+      <button type="button" id="btn-close-chest" class="btn-primary">가방에 넣기 ✨</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUHO (HEALER) ==================== -->
+  <div id="modal-suho" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="suho-art" class="dialog-art"></div>
+      <h2 class="modal-title">수호 (숲의 치료사)</h2>
+      <p id="suho-speech" class="dialog-text">안녕! 보석을 모아 오면 상처를 치료해 주거나 구급상자와 치료 물약을 줄게!</p>
+      <div class="suho-actions">
+        <button type="button" id="btn-suho-story" class="dock-btn">📖 수호와 모험 이야기 나누기</button>
+        <button type="button" id="btn-suho-heal3" class="btn-primary small">💎 3개 → 상처 전체 치료</button>
+        <button type="button" id="btn-suho-kit6" class="btn-primary small">💎 6개 → 🧰 구급상자 받기</button>
+        <button type="button" id="btn-suho-potion9" class="btn-primary small">💎 9개 → 🧪 치료 물약 받기</button>
+      </div>
+      <button type="button" id="btn-close-suho" class="hud-btn" style="margin-top: 10px;">닫기</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DEVIL BOY QUIZ ==================== -->
+  <div id="modal-devil" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="devil-art" class="dialog-art"></div>
+      <h2 class="modal-title">악마 소년의 수수께끼!</h2>
+      <p id="devil-question" class="dialog-text"></p>
+      <div id="devil-choices" class="devil-choices"></div>
+      <button type="button" id="btn-close-devil" class="hud-btn" style="margin-top: 10px;">나중에 풀기</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: WORLD MAP ==================== -->
+  <div id="modal-map" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🗺️ 모험 세계 지도</h2>
+        <button type="button" id="btn-close-map" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SHOP & UPGRADE ==================== -->
+  <div id="modal-shop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🛒 모험가 상점 &amp; 업그레이드</h2>
+        <button type="button" id="btn-close-shop" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <p id="shop-gems-label" class="shop-gems-label">보유 보석: 💎 0개</p>
+      <div id="shop-list" class="shop-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REINCARNATION ==================== -->
+  <div id="modal-reincarnate" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div class="big-emoji">✨🔄👑</div>
+      <h2 class="modal-title">실패! 하지만 환생할 수 있어요!</h2>
+      <p id="reincarnate-info" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-reincarnate" class="btn-primary">✨ 환생하기 (더 강해져서 부활!)</button>
+        <button type="button" id="btn-reset-fresh" class="hud-btn">처음부터 다시</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BRANCHING STORY ENDING ==================== -->
+  <div id="modal-ending" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="ending-art" class="dialog-art"></div>
+      <h2 class="modal-title">👑 드레곤 격파! 왕관과 신화 무기 획득!</h2>
+      <p id="ending-summary" class="dialog-text"></p>
+      <div id="ending-choices" class="suho-actions"></div>
+      <div id="ending-result-box" class="dialog-text hidden"></div>
+      <div class="dialog-actions" style="margin-top: 10px;">
+        <button type="button" id="btn-ending-ranking" class="btn-primary">🏆 랭킹에 기록 남기기</button>
+        <button type="button" id="btn-ending-continue" class="hud-btn">계속 보물 찾기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HINT ==================== -->
+  <div id="modal-hint" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <h2 class="modal-title">💡 모험 힌트</h2>
+      <p id="hint-text" class="dialog-text"></p>
+      <button type="button" id="btn-close-hint" class="btn-primary">알겠어요!</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 보물 찾기 랭킹</h2>
+        <button type="button" id="btn-close-ranking" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="ranking-summary" class="ranking-summary"></div>
+      <div class="rank-register-box">
+        <input type="text" id="rank-name-input" class="rank-input" maxlength="12" value="강서린" placeholder="이름을 입력하세요">
+        <button type="button" id="btn-save-rank" class="btn-primary small">랭킹에 등록하기</button>
+      </div>
+      <ul id="ranking-list" class="ranking-list"></ul>
+      <div class="modal-footer-actions">
+        <button type="button" id="btn-reset-data" class="btn-text-danger">기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
