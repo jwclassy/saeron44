@@ -479,6 +479,17 @@
           accentColor: '#7C3AED',
           emoji: '🦊',
           tags: ['20미호 진화', '환상의 친구 5명', '몬스터 배틀', '보스전']
+        },
+        {
+          title: '보물을 모두 찾아라!',
+          author: '4학년 4반 11번 강서린',
+          category: '이야기/동화',
+          description: '하양이와 함께 몬스터를 사냥해 보물 열쇠를 모으고, 악마 소년의 퀴즈와 수호의 도움을 거쳐 드레곤 보스에게 도전하는 신비로운 모험 이야기 웹 앱!',
+          url: './treasure-hunt/index.html',
+          themeColor: '#E6FCF5',
+          accentColor: '#0CA678',
+          emoji: '👑',
+          tags: ['모험 이야기', '보물 상자 뽑기', '악마 소년 퀴즈', '드레곤 보스']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -536,6 +547,15 @@
           '<div class="gallery-art-pair">' +
             '<img src="./magic-fox/assets/fox_stand.png" alt="이아호">' +
             '<img src="./magic-fox/assets/monster_star.png" alt="스타 몬스터">' +
+          '</div>'
+        );
+      }
+
+      function getTreasurePreviewSvg() {
+        return (
+          '<div class="gallery-art-pair">' +
+            '<img src="./treasure-hunt/assets/hero_crown.png" alt="보물 왕관 주인공">' +
+            '<img src="./treasure-hunt/assets/char_dragon.png" alt="드레곤">' +
           '</div>'
         );
       }
@@ -644,7 +664,9 @@
             ? getPozziPreviewSvg()
             : (app.url === './magic-fox/index.html'
               ? getMagicFoxPreviewSvg()
-              : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>');
+              : (app.url === './treasure-hunt/index.html'
+                ? getTreasurePreviewSvg()
+                : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>'));
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';
