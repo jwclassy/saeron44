@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해리엇 — 175년의 여정과 나만의 갈라파고스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Chromebook Compact Top Bar (Brand + Tabs + Student Meta + Fullscreen) -->
+    <header class="top-header no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐢</div>
+        <div class="brand-titles">
+          <span class="brand-kicker">《해리엇》 크롬북 독후 체험</span>
+          <h1>해리엇과 나만의 갈라파고스</h1>
+        </div>
+      </div>
+
+      <nav class="tab-nav" aria-label="체험 활동 메뉴">
+        <button class="tab-btn active" data-tab="timeline">
+          <span class="tab-num">1</span>
+          <span class="tab-text">175년의 여정</span>
+          <span class="tab-badge" id="badge-timeline"></span>
+        </button>
+        <button class="tab-btn" data-tab="empathy">
+          <span class="tab-num">2</span>
+          <span class="tab-text">속마음 체험</span>
+          <span class="tab-badge" id="badge-empathy"></span>
+        </button>
+        <button class="tab-btn" data-tab="debate">
+          <span class="tab-num">3</span>
+          <span class="tab-text">생각 저울</span>
+          <span class="tab-badge" id="badge-debate"></span>
+        </button>
+        <button class="tab-btn" data-tab="galapagos">
+          <span class="tab-num">4</span>
+          <span class="tab-text">나만의 갈라파고스</span>
+          <span class="tab-badge" id="badge-galapagos"></span>
+        </button>
+        <button class="tab-btn tab-btn-accent" data-tab="report">
+          <span class="tab-num">★</span>
+          <span class="tab-text">활동지</span>
+        </button>
+      </nav>
+
+      <div class="student-meta">
+        <input id="studentNameInput" class="compact-name-input" type="text" placeholder="탐험가 이름 입력" maxlength="20" aria-label="탐험가 이름" />
+        <div class="progress-pill" title="체험 완료 현황">
+          <strong id="progressCount">0/4</strong>
+          <div class="progress-bar-track">
+            <div id="progressBarFill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button type="button" class="fullscreen-btn" id="fullscreenToggleBtn" title="크롬북 전체화면 전환">⛶ 전체화면</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- TAB 1: 175년의 여정 (크롬북 좌우 분할: 왼쪽 탐험맵 / 오른쪽 스토리·게임·질문) -->
+      <section id="tab-timeline" class="tab-panel active">
+        <div class="cb-split-stage">
+          <!-- 왼쪽: 키보드 탐험 지도 -->
+          <div class="cb-map-col">
+            <div class="cb-col-header">
+              <div>
+                <span class="section-tag">활동 1 · 방향키 탐험</span>
+                <h2>해리엇과 175년의 길 걷기</h2>
+              </div>
+              <div class="era-counter" id="eraCounter">1 / 5 장면</div>
+            </div>
+
+            <div class="world-map" id="worldMap" tabindex="0" aria-label="해리엇 175년 탐험 지도. 방향키로 거북이를 이동하세요.">
+              <svg class="map-path-svg" viewBox="0 0 1000 320" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 90 230 Q 220 70, 320 150 T 530 190 T 740 110 T 910 210" fill="none" stroke="rgba(29, 91, 121, 0.28)" stroke-width="10" stroke-dasharray="14 10" stroke-linecap="round" />
+              </svg>
+              <div class="map-decor decor-1" aria-hidden="true">🌋</div>
+              <div class="map-decor decor-2" aria-hidden="true">🌴</div>
+              <div class="map-decor decor-3" aria-hidden="true">🌊</div>
+              <div class="map-decor decor-4" aria-hidden="true">🌳</div>
+              <div class="map-decor decor-5" aria-hidden="true">✨</div>
+              <div class="map-checkpoints" id="mapCheckpoints"></div>
+              <div class="harriet-player" id="harrietPlayer" aria-label="해리엇">
+                <span class="harriet-sprite">🐢</span>
+                <span class="harriet-shadow"></span>
+              </div>
+              <div class="map-prompt-pill" id="mapPromptPill">
+                ⌨️ 방향키(↑↓←→)로 이동해 각 섹터에 도착해 보세요!
+              </div>
+            </div>
+
+            <div class="map-controls-bar">
+              <div class="kbd-hints">
+                <kbd>↑↓←→</kbd><span>이동</span>
+                <span class="hint-sep">·</span>
+                <kbd>Space</kbd><span>미니게임</span>
+                <span class="hint-sep">·</span>
+                <kbd>1</kbd><kbd>2</kbd><span>질문 답하기</span>
+              </div>
+              <div class="dpad-touch" aria-label="터치/트랙패드 이동 버튼">
+                <button type="button" class="dpad-btn" data-dir="left" aria-label="왼쪽">◀</button>
+                <button type="button" class="dpad-btn" data-dir="up" aria-label="위">▲</button>
+                <button type="button" class="dpad-btn" data-dir="down" aria-label="아래">▼</button>
+                <button type="button" class="dpad-btn" data-dir="right" aria-label="오른쪽">▶</button>
+              </div>
+            </div>
+
+            <div class="timeline-stepper" id="timelineStepper" role="tablist" aria-label="해리엇 생애 단계"></div>
+          </div>
+
+          <!-- 오른쪽: 현재 섹터 이야기 + 미니게임 + 생각 질문 -->
+          <div class="cb-story-col">
+            <div class="story-header-banner">
+              <div class="story-visual-inline" id="storyVisual"></div>
+              <div>
+                <div class="story-year" id="storyYear"></div>
+                <h3 id="storyTitle"></h3>
+              </div>
+            </div>
+
+            <p class="story-desc" id="storyDesc"></p>
+
+            <div class="sector-minigame-card" id="sectorMinigameCard">
+              <div class="mg-card-info">
+                <div class="mg-card-kicker">
+                  <span>🎮 섹터 미니게임</span>
+                  <span class="mg-clear-badge hidden" id="mgClearBadge">🏅 클리어 완료!</span>
+                </div>
+                <strong id="mgCardTitle">미니게임 제목</strong>
+                <p id="mgCardDesc">미니게임 설명</p>
+              </div>
+              <button type="button" class="btn btn-coral" id="openMinigameBtn">게임 시작 (Space)</button>
+            </div>
+
+            <div class="mini-question-box">
+              <div class="mini-q-label">💭 생각 질문 (숫자키 1 · 2 선택 가능)</div>
+              <p class="mini-q-text" id="storyQuestion"></p>
+              <div class="mini-q-options" id="storyOptions"></div>
+              <div class="mini-q-feedback hidden" id="storyFeedback"></div>
+            </div>
+
+            <div class="stage-nav-actions">
+              <button class="btn btn-secondary" id="prevEraBtn">← 이전 섹터</button>
+              <button class="btn btn-primary" id="nextEraBtn">다음 섹터 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 등장인물 속마음 체험 (좌우 분할) -->
+      <section id="tab-empathy" class="tab-panel">
+        <div class="panel-intro compact-intro">
+          <div>
+            <span class="section-tag">활동 2 · 입장 바꿔 생각하기</span>
+            <h2>만약 내가 책 속 주인공이라면?</h2>
+          </div>
+          <div class="scenario-pills" id="scenarioPills"></div>
+        </div>
+
+        <div class="empathy-split">
+          <div class="empathy-left">
+            <div class="character-banner" id="characterBanner"></div>
+            <div class="empathy-situation">
+              <h3 id="empathyTitle"></h3>
+              <p id="empathySituation"></p>
+            </div>
+            <div class="kbd-hints">
+              <kbd>←</kbd><kbd>→</kbd><span>인물 바꾸기</span>
+              <span class="hint-sep">·</span>
+              <kbd>1</kbd><kbd>2</kbd><span>속마음 선택</span>
+            </div>
+          </div>
+
+          <div class="empathy-right">
+            <div class="mini-q-label">💬 어떤 말이나 행동을 선택할까요?</div>
+            <div class="empathy-choices" id="empathyChoices"></div>
+            <div class="empathy-reflection hidden" id="empathyReflection">
+              <div class="reflection-badge">✨ 이야기의 울림</div>
+              <p id="empathyFeedbackText"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 동물원 생각 저울 (좌우 분할: 저울+결론 / 의견 카드) -->
+      <section id="tab-debate" class="tab-panel">
+        <div class="panel-intro compact-intro">
+          <div>
+            <span class="section-tag">활동 3 · 깊이 생각하기</span>
+            <h2>동물원, 우리에게 어떤 곳일까?</h2>
+          </div>
+          <p class="intro-side-note">카드를 눌러 <strong>보호(찬성)</strong> 또는 <strong>자유(반대)</strong> 접시에 올리고 내 생각을 적어 보세요.</p>
+        </div>
+
+        <div class="scale-arena">
+          <div class="debate-left-col">
+            <div class="scale-visual">
+              <div class="scale-beam" id="scaleBeam">
+                <div class="scale-pan left-pan">
+                  <span class="pan-title">🛡️ 보호와 배움</span>
+                  <strong class="pan-score" id="proScore">0개</strong>
+                </div>
+                <div class="scale-pan right-pan">
+                  <span class="pan-title">🌊 야생과 자유</span>
+                  <strong class="pan-score" id="conScore">0개</strong>
+                </div>
+              </div>
+              <div class="scale-pillar"></div>
+              <div class="scale-base"></div>
+              <p class="scale-status" id="scaleStatus">카드를 선택해 양쪽 접시에 올려보세요.</p>
+            </div>
+
+            <div class="debate-conclusion-box">
+              <label for="debateOpinionInput">
+                <strong>✍️ 나의 생각 정리하기</strong>
+                <span>동물과 인간이 함께 행복해질 수 있는 방법을 적어 보세요.</span>
+              </label>
+              <textarea id="debateOpinionInput" rows="2" placeholder="예: 멸종 위기 동물을 보호하되, 최대한 넓은 자연과 가까운 환경에서 살아갈 수 있어야 합니다."></textarea>
+              <div class="conclusion-footer">
+                <button class="btn btn-primary" id="saveDebateBtn">생각 저장하기</button>
+                <span class="save-hint" id="debateSaveHint"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="debate-cards-grid" id="debateCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 나만의 갈라파고스 만들기 -->
+      <section id="tab-galapagos" class="tab-panel">
+        <div class="panel-intro">
+          <div>
+            <span class="section-tag">활동 4 · 나만의 엽서 만들기</span>
+            <h2>나만의 갈라파고스와 해리엇에게 쓰는 편지</h2>
+            <p>해리엇이 평생 그리워한 '갈라파고스'는 가장 나답게 숨 쉴 수 있는 자유의 공간이에요. 나만의 갈라파고스를 꾸미고 해리엇에게 마음을 전해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="galapagos-workspace">
+          <div class="galapagos-form">
+            <div class="form-group">
+              <label>1. 나만의 갈라파고스 풍경 고르기</label>
+              <div class="theme-chips" id="islandThemeChips"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="islandNameInput">2. 내 섬의 이름</label>
+              <input id="islandNameInput" type="text" placeholder="예: 별빛 거북이 섬, 바람이 쉬는 언덕" maxlength="25" />
+            </div>
+
+            <div class="form-group">
+              <label>3. 이곳에서 자유롭게 하고 싶은 것 (최대 3개 선택)</label>
+              <div class="freedom-chips" id="freedomChips"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="letterToHarrietInput">4. 해리엇에게 보내는 한마디</label>
+              <textarea id="letterToHarrietInput" rows="4" placeholder="해리엇, 175년 동안 긴 여행을 견뎌내느라 정말 수고했어. 이제는 마음껏 넓은 바다를 헤엄치길 바랄게!"></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="saveGalapagosBtn">나만의 갈라파고스 완성하기</button>
+          </div>
+
+          <div class="postcard-preview-wrap">
+            <div class="postcard theme-ocean" id="postcardPreview">
+              <div class="postcard-stamp">GALÁPAGOS<br />🐢 175</div>
+              <div class="postcard-art" id="postcardArt">🌊🐢🌴</div>
+              <div class="postcard-label">MY OWN GALÁPAGOS</div>
+              <h3 id="previewIslandName">나만의 갈라파고스</h3>
+              <div class="preview-freedoms" id="previewFreedoms">
+                <span>자유를 선택해 주세요</span>
+              </div>
+              <div class="preview-letter" id="previewLetter">
+                해리엇에게 전하고 싶은 따뜻한 마음을 왼쪽에 적어 보세요.
+              </div>
+              <div class="preview-author" id="previewAuthor">탐험가 드림</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: 나의 독후 활동지 (수료증) -->
+      <section id="tab-report" class="tab-panel">
+        <div class="panel-intro no-print">
+          <div>
+            <span class="section-tag">활동 5 · 모아보기 및 저장</span>
+            <h2>나의 《해리엇》 독후 활동지</h2>
+            <p>지금까지 체험한 내용을 한눈에 모아 보았어요. 인쇄하거나 PDF로 저장해 선생님과 친구들에게 공유해 보세요.</p>
+          </div>
+          <div class="report-actions">
+            <button class="btn btn-secondary" id="copyReportBtn">📋 내용 복사</button>
+            <button class="btn btn-primary" id="printReportBtn">🖨️ 인쇄 / PDF 저장</button>
+          </div>
+        </div>
+
+        <article class="certificate-sheet" id="certificateSheet">
+          <div class="cert-header">
+            <div class="cert-emblem">🐢</div>
+            <div>
+              <p class="cert-sub">한윤섭 장편동화 《해리엇》 독후 체험 포트폴리오</p>
+              <h2>해리엇과 함께한 자유의 여정</h2>
+            </div>
+            <div class="cert-meta">
+              <div>탐험가: <strong id="certStudentName">이름 미입력</strong></div>
+              <div>작성일: <strong id="certDate"></strong></div>
+            </div>
+          </div>
+
+          <div class="cert-stamps-row" id="certStampsRow"></div>
+
+          <div class="cert-grid">
+            <div class="cert-box">
+              <h4>1. 175년의 여정에서 느낀 마음</h4>
+              <p id="certTimelineSummary">아직 타임라인 활동을 완료하지 않았습니다.</p>
+            </div>
+            <div class="cert-box">
+              <h4>2. 등장인물 속마음 체험</h4>
+              <p id="certEmpathySummary">아직 속마음 체험을 완료하지 않았습니다.</p>
+            </div>
+            <div class="cert-box full-width">
+              <h4>3. 동물원에 대한 나의 생각 저울</h4>
+              <div id="certDebateSummary">아직 생각 저울 활동을 완료하지 않았습니다.</div>
+            </div>
+            <div class="cert-box full-width cert-postcard-box">
+              <h4>4. 나만의 갈라파고스 &amp; 해리엇에게 쓰는 편지</h4>
+              <div id="certGalapagosSummary">아직 나만의 갈라파고스를 완성하지 않았습니다.</div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- 섹터별 미니게임 모달 -->
+  <div class="mg-modal-backdrop hidden no-print" id="minigameModal" role="dialog" aria-modal="true" aria-labelledby="mgModalTitle">
+    <div class="mg-modal-box">
+      <div class="mg-modal-header">
+        <div>
+          <span class="section-tag" id="mgModalSectorTag">섹터 1 미니게임</span>
+          <h3 id="mgModalTitle">미니게임 제목</h3>
+        </div>
+        <button type="button" class="mg-close-btn" id="closeMinigameBtn" aria-label="미니게임 닫기">✕ 닫기 (Esc)</button>
+      </div>
+
+      <p class="mg-modal-rule" id="mgModalRule"></p>
+
+      <div class="mg-hud">
+        <div class="mg-hud-pill">🎯 진행: <strong id="mgHudScore">0 / 5</strong></div>
+        <div class="mg-hud-pill">⏱️ 상태: <strong id="mgHudTimer">준비</strong></div>
+      </div>
+
+      <div class="mg-canvas-wrap">
+        <canvas id="minigameCanvas" width="560" height="300"></canvas>
+        <div class="mg-overlay hidden" id="mgResultOverlay">
+          <div class="mg-overlay-emoji" id="mgResultEmoji">🎉</div>
+          <h4 id="mgResultTitle">성공!</h4>
+          <p id="mgResultMessage"></p>
+          <div class="mg-overlay-actions">
+            <button type="button" class="btn btn-secondary" id="retryMinigameBtn">🔄 다시 하기 (R)</button>
+            <button type="button" class="btn btn-primary" id="finishMinigameBtn">확인하고 돌아가기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-modal-footer">
+        <span class="kbd-hints"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 방향키로 조작 · <kbd>Esc</kbd> 닫기</span>
+        <div class="dpad-touch" aria-label="미니게임 터치 이동">
+          <button type="button" class="dpad-btn mg-dpad-btn" data-mgdir="left">◀</button>
+          <button type="button" class="dpad-btn mg-dpad-btn" data-mgdir="up">▲</button>
+          <button type="button" class="dpad-btn mg-dpad-btn" data-mgdir="down">▼</button>
+          <button type="button" class="dpad-btn mg-dpad-btn" data-mgdir="right">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
