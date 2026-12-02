@@ -560,6 +560,17 @@
           accentColor: '#2B8A3E',
           emoji: '🐢',
           tags: ['해리엇', '175년의 여정', '독후 체험', '갈라파고스']
+        },
+        {
+          title: '수학 타워',
+          author: '4학년 4반 2번 김주원',
+          category: '퀴즈/공부',
+          description: '검은 밤하늘 아래 10초 제한 시간 안에 4학년 수학 10문제를 풀고 빨간 계단을 올라 옥상까지 도전하는 긴장감 넘치는 타워 퀴즈 웹 앱!',
+          url: './math-tower/index.html',
+          themeColor: '#1E293B',
+          accentColor: '#EAB308',
+          emoji: '🏰',
+          tags: ['수학 타워', '10초 제한', '4학년 10문제', '옥상 도전']
         }
         /*
         // ▼ 다음 학생 작품 추가 예시 (아래 주석 기호를 지우고 사용하세요)
@@ -663,6 +674,10 @@
 
       function getKiniPreviewSvg() {
         return buildArtPair('./kini-plogging/assets/kini_stand.png', '환경 지킴이 키니', './kini-plogging/assets/trash_milk.png', '터진 우유팩', '🐸');
+      }
+
+      function getMathTowerPreviewSvg() {
+        return buildArtPair('./math-tower/assets/scene_tower.png', '수학 타워', './math-tower/assets/hero_knight.png', '도전자 기사', '🏰');
       }
 
       function showToast(message) {
@@ -781,7 +796,9 @@
                         ? getBakeryPreviewSvg()
                         : (app.url === './kini-plogging/index.html'
                           ? getKiniPreviewSvg()
-                          : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>')))))));
+                          : (app.url === './math-tower/index.html'
+                            ? getMathTowerPreviewSvg()
+                            : '<span class="card-emoji">' + escapeHtml(app.emoji || '✨') + '</span>'))))))));
 
           var tagsHtml = (app.tags || []).map(function (t) {
             return '<span class="tag-chip">#' + escapeHtml(t) + '</span>';

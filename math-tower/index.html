@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수학 타워 — 10초 안에 10층 옥상까지!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Night Sky Decor -->
+  <div class="night-bg-fx" aria-hidden="true">
+    <span class="bg-sym s1">+</span>
+    <span class="bg-sym s2">÷</span>
+    <span class="bg-sym s3">×</span>
+    <span class="bg-sym s4">−</span>
+    <span class="bg-sym s5">°</span>
+    <span class="bg-sym s6">=</span>
+  </div>
+
+  <!-- Top HUD (Visible during Quiz / Climb / Rooftop) -->
+  <header id="tower-hud" class="tower-hud hidden">
+    <div class="hud-left">
+      <div class="hud-brand">🏰 수학 타워</div>
+      <span id="hud-floor" class="hud-pill floor-pill">1층 / 10층</span>
+      <span id="hud-score" class="hud-pill score-pill">⭐ 0점</span>
+      <span id="hud-elapsed" class="hud-pill time-pill">⏱️ 총 0.0초</span>
+    </div>
+    <div class="hud-right">
+      <button type="button" id="btn-hint" class="hud-btn">💡 힌트</button>
+      <button type="button" id="btn-open-ranking" class="hud-btn">🏆 랭킹</button>
+      <button type="button" id="btn-sound" class="hud-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+      <button type="button" id="btn-exit" class="hud-btn exit-btn">🚪 나가기</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- ==================== SCREEN 1: START ==================== -->
+    <section id="screen-start" class="screen active">
+      <div class="start-topbar">
+        <span class="credit-badge">🎨 4학년 4반 2번 김주원 기획</span>
+        <div class="start-actions">
+          <button type="button" id="btn-open-ranking-start" class="pill-btn">🏆 랭킹</button>
+          <button type="button" id="btn-sound-start" class="pill-btn icon-only" aria-label="소리 켜기/끄기">🔊</button>
+        </div>
+      </div>
+
+      <div class="start-hero">
+        <div class="moon-corner" aria-hidden="true">
+          <img src="./assets/moon_sketch.png" alt="손그림 보름달">
+        </div>
+        <span class="tension-badge">⚡ 10초 제한 · 긴장감 100% 4학년 수학 도전!</span>
+        <h1 class="start-title">수학 타워</h1>
+        <p class="start-sub">한 문제당 제한 시간은 단 <strong>10초!</strong> 4학년 수학 10문제를 모두 맞혀 검은 밤하늘 꼭대기 <strong>옥상</strong>까지 올라가세요!</p>
+      </div>
+
+      <div class="tower-showcase">
+        <div id="start-tower-art" class="start-tower-art"></div>
+        <button type="button" id="btn-start" class="btn-start">
+          <span>⚔️ 시작</span>
+        </button>
+      </div>
+
+      <div class="rule-strip">
+        <span>📝 4학년 랜덤 10문제</span>
+        <span>⏱️ 10초 넘으면 1층 처음으로!</span>
+        <span>⬆️ 맞추면 계단 올라가기</span>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: QUIZ ==================== -->
+    <section id="screen-quiz" class="screen hidden">
+      <!-- Floor Progress Strip (1F -> 10F -> Rooftop) -->
+      <div id="floor-track" class="floor-track" aria-label="타워 층 진행도"></div>
+
+      <!-- Top 4 Answer Choices (김주원 화면 2 상단 레이아웃 반영) -->
+      <div class="answers-wrap">
+        <div id="answer-grid" class="answer-grid"></div>
+        <div id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite">
+          10초 안에 정답 버튼을 눌러 타워를 돌파하세요!
+        </div>
+      </div>
+
+      <!-- Center Arena: Knight + Random Question Box -->
+      <div class="quiz-arena">
+        <div class="knight-column">
+          <div id="quiz-knight-art" class="quiz-knight-art"></div>
+          <div class="knight-tag">도전자 기사</div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header">
+            <span id="question-floor-badge" class="q-floor-badge">1층 도전</span>
+            <span id="question-category" class="q-cat-badge">문제 랜덤</span>
+          </div>
+          <div id="question-text" class="question-text">문제를 불러오는 중...</div>
+          <div id="hint-box" class="hint-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- Dramatic 10-Second Countdown Bar -->
+      <div id="timer-panel" class="timer-panel">
+        <div class="timer-top">
+          <span>🔥 남은 제한 시간 (10초 안에 못 풀면 처음부터!)</span>
+          <strong id="timer-text" class="timer-text">10.0초</strong>
+        </div>
+        <div class="timer-track">
+          <div id="timer-fill" class="timer-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: CLIMB STAIRS ==================== -->
+    <section id="screen-climb" class="screen hidden">
+      <div class="climb-card">
+        <div class="climb-badge">✅ 정답 돌파!</div>
+        <h2 id="climb-title" class="climb-title">1층 문제를 풀었어요!</h2>
+        <p id="climb-sub" class="climb-sub">지금 바로 빨간 계단을 밟고 다음 층으로 올라가세요!</p>
+
+        <div class="climb-stage">
+          <div id="climb-stairs-art" class="climb-stairs-art"></div>
+          <div id="climb-knight-runner" class="climb-knight-runner"></div>
+        </div>
+
+        <button type="button" id="btn-climb" class="btn-climb">올라가기 ⬆️</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: ROOFTOP VICTORY ==================== -->
+    <section id="screen-rooftop" class="screen hidden">
+      <div class="rooftop-card">
+        <div class="rooftop-banner">🌕 수학 타워 10층 옥상 도착!</div>
+        <h2 class="rooftop-title">축하합니다! 타워를 완전히 정복했어요!</h2>
+
+        <div class="rooftop-scene-wrap">
+          <div id="rooftop-art" class="rooftop-art"></div>
+          <span class="rooftop-flag">🏆 TOP OF TOWER!</span>
+        </div>
+
+        <div class="rooftop-stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">최종 점수</div>
+            <div id="rooftop-score" class="stat-val gold">0점</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">클리어 시간</div>
+            <div id="rooftop-time" class="stat-val">0.0초</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">오답 횟수</div>
+            <div id="rooftop-wrong" class="stat-val">0번</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">타워 등급</div>
+            <div id="rooftop-grade" class="stat-val">수학 영웅</div>
+          </div>
+        </div>
+
+        <!-- Requested 3 Actions: 다시, 저장, 끝 -->
+        <div class="rooftop-actions">
+          <button type="button" id="btn-rooftop-retry" class="btn-action retry-btn">🔄 다시</button>
+          <button type="button" id="btn-rooftop-save" class="btn-action save-btn">💾 저장</button>
+          <button type="button" id="btn-rooftop-end" class="btn-action end-btn">🏁 끝</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: 10s TIMEOUT ==================== -->
+  <div id="modal-timeout" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card danger-card">
+      <div class="big-emoji">⏰💥🏰</div>
+      <h2 class="modal-title danger-title">10초가 지났어요!</h2>
+      <p id="timeout-desc" class="dialog-text">시간 초과로 수학 타워 1층 처음으로 돌아갑니다. 긴장을 늦추지 말고 다시 도전해요!</p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-timeout-retry" class="btn-action">🔄 1층부터 다시 시작</button>
+        <button type="button" id="btn-timeout-home" class="hud-btn">🏠 시작 화면으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: END SESSION ==================== -->
+  <div id="modal-finish" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div class="big-emoji">🌙🏁✨</div>
+      <h2 class="modal-title">수학 타워 도전을 마쳤어요!</h2>
+      <p class="dialog-text">오늘도 멋진 4학년 수학 실력으로 10층 옥상까지 올랐네요! 정말 수고했어요!</p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-finish-ranking" class="btn-action save-btn">🏆 랭킹 보기</button>
+        <button type="button" id="btn-finish-home" class="hud-btn">🏠 처음 화면으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RANKING ==================== -->
+  <div id="modal-ranking" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🏆 수학 타워 명예의 전당</h2>
+        <button type="button" id="btn-close-ranking" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div id="ranking-summary" class="ranking-summary"></div>
+      <div class="rank-register-box">
+        <input type="text" id="rank-name-input" class="rank-input" maxlength="12" value="김주원" placeholder="이름을 입력하세요">
+        <button type="button" id="btn-save-rank" class="btn-action small">기록 저장하기</button>
+      </div>
+      <ul id="ranking-list" class="ranking-list"></ul>
+      <div class="modal-footer-actions">
+        <button type="button" id="btn-reset-data" class="btn-text-danger">기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
