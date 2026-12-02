@@ -58,7 +58,8 @@
       stone_pulse: { src: './assets/friend_stone_pulse.png', alt: '스톤 펄스 친구' },
       octopus_cat: { src: './assets/friend_octopus_cat.png', alt: '문어 고양이 친구' },
       angel_dragon: { src: './assets/friend_angel_dragon.png', alt: '엔젤 드래곤' },
-      love_dragon: { src: './assets/friend_love_dragon.png', alt: '러브 드래곤' }
+      love_dragon: { src: './assets/friend_love_dragon.png', alt: '러브 드래곤' },
+      love_dragon_adult: { src: './assets/friend_love_dragon_adult.png', alt: '성체 러브 드래곤' }
     };
     var info = map[id] || map.love_dragon;
     var badge = healed ? '<span class="hand-drawn-badge">💖✨</span>' : '';
@@ -70,11 +71,12 @@
     );
   }
 
-  // 3. 4 Monsters — 박지현's hand-drawn PNGs
+  // 3. 5 Monsters — 박지현's hand-drawn PNGs
   function getMonsterSvg(id) {
     var map = {
       ervia_gem: { src: './assets/monster_ervia_gem.png', alt: '에르비아 보석 몬스터' },
       sticker_tape: { src: './assets/monster_sticker_tape.png', alt: '스티커 테이프 몬스터' },
+      starlight_dragon: { src: './assets/monster_starlight_dragon.png', alt: '별빛 드래곤' },
       star_monster: { src: './assets/monster_star.png', alt: '스타 몬스터' },
       boss_angelstar: { src: './assets/monster_boss_angelstar.png', alt: '엔젤스타 몬스터' }
     };

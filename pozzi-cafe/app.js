@@ -9,7 +9,9 @@
     { level: 3, title: '달콤 디저트 셰프', minPoints: 350 },
     { level: 4, title: '무지개 요리사', minPoints: 600 },
     { level: 5, title: '신비의 포찌 마스터', minPoints: 950 },
-    { level: 6, title: '전설의 황금 별 셰프', minPoints: 1400 }
+    { level: 6, title: '전설의 황금 별 셰프', minPoints: 1400 },
+    { level: 7, title: '우주 디저트 마술사', minPoints: 1900 },
+    { level: 8, title: '보스 쿠키 그랜드 마스터', minPoints: 2500 }
   ];
 
   var CUSTOMERS = [
@@ -117,6 +119,186 @@
         { id: 'soda', label: '탄산음료', icon: '🫧' },
         { id: 'choco_cream', label: '초코 크림', icon: '🍮' }
       ]
+    },
+    {
+      id: 'xmas_cake',
+      name: '크리스마스 케이크',
+      tagline: '초록 줄무늬와 루돌프 포찌가 반겨 주는 겨울 케이크!',
+      recipeText: '초록 줄무늬 시트에 빨간 리본 크림을 두르고 루돌프 포찌 얼굴과 사슴 뿔로 장식해요!',
+      steps: [
+        { type: 'click', id: 'green_stripes', label: '초록 줄무늬 시트', icon: '🎄', instruction: '초록 줄무늬가 멋진 케이크 시트를 준비해요!', reaction: '상큼한 초록 줄무늬가 예쁘게 그려졌어요!' },
+        { type: 'click', id: 'red_ribbon', label: '빨간 리본 크림', icon: '🎀', instruction: '케이크 옆면에 빨간 크리스마스 리본을 둘러요!', reaction: '반짝반짝 크리스마스 분위기가 물씬!' },
+        { type: 'click', id: 'pozzi_face', label: '루돌프 포찌 얼굴', icon: '🐶', instruction: '새침한 빨간 코 포찌 얼굴을 중앙에 올려요!', reaction: '귀여운 루돌프 포찌가 쏙!' },
+        { type: 'click', id: 'antlers', label: '사슴 뿔 장식', icon: '🦌', instruction: '마지막으로 갈색 사슴 뿔을 꽂아 완성해요!', reaction: '메리 크리스마스! 특별 케이크 완성!' }
+      ],
+      distractors: [
+        { id: 'lemon', label: '레몬 조각', icon: '🍋' },
+        { id: 'blue_ocean', label: '파란 바다', icon: '🌊' }
+      ]
+    },
+    {
+      id: 'strawberry_mochi',
+      name: '딸기 찹쌀떡',
+      tagline: '쫀득한 분홍 앙금 속에 통통한 생딸기가 쏙!',
+      recipeText: '노란 찹쌀 반죽을 펴고 분홍 딸기 앙금과 생딸기를 넣은 뒤 예쁘게 흔들어 빚어요!',
+      steps: [
+        { type: 'click', id: 'yellow_mochi', label: '노란 찹쌀 반죽', icon: '🍡', instruction: '말랑말랑 노란 찹쌀 반죽을 동그랗게 펴요!', reaction: '쫄깃한 찹쌀 피가 준비됐어요!' },
+        { type: 'click', id: 'pink_paste', label: '딸기 앙금', icon: '🍧', instruction: '예쁜 진분홍 딸기 앙금을 소복이 올려요!', reaction: '달콤한 딸기 향기가 퍼져요!' },
+        { type: 'click', id: 'whole_strawberry', label: '싱싱한 생딸기', icon: '🍓', instruction: '가운데에 통통한 생딸기를 쏙 넣어요!', reaction: '상큼한 생딸기가 쏙 들어갔어요!' },
+        { type: 'shake', id: 'shake_mochi', label: '동글동글 반죽 빚기', icon: '🌀', instruction: '흔들어서 예쁜 반달 딸기 찹쌀떡을 완성해요!', reaction: '반짝! 먹음직스런 딸기 찹쌀떡 완성!' }
+      ],
+      distractors: [
+        { id: 'antlers', label: '사슴 뿔', icon: '🦌' },
+        { id: 'red_line_syrup', label: '빨간 그래프 시럽', icon: '📈' }
+      ]
+    },
+    {
+      id: 'cloud_bread',
+      name: '구름 빵',
+      tagline: '심드렁한 표정이 매력인 폭신폭신 하늘빛 구름 빵!',
+      recipeText: '하얀 머랭을 힘차게 섞고 구름 모양으로 구운 뒤 귀여운 심드렁 표정을 그려요!',
+      steps: [
+        { type: 'click', id: 'egg_white', label: '머랭 거품', icon: '🥚', instruction: '하얗고 가벼운 머랭 거품을 그릇에 담아요!', reaction: '몽글몽글 구름 반죽이 모였어요!' },
+        { type: 'shake', id: 'shake_cloud', label: '폭신 휘핑하기', icon: '🌀', instruction: '구름처럼 폭신해지게 신나게 흔들어 섞어요!', reaction: '우와! 구름처럼 부풀어 올랐어요!' },
+        { type: 'click', id: 'sky_cloud', label: '하늘빛 굽기', icon: '☁️', instruction: '하늘색 오븐에서 포근하게 구워 내요!', reaction: '노릇하지 않고 하늘빛 몽실한 빵이 됐어요!' },
+        { type: 'click', id: 'cloud_face', label: '심드렁 표정', icon: '😐', instruction: '일자로 딱! 귀여운 표정을 그려 완성해요!', reaction: '시크하지만 폭신한 구름 빵 완성!' }
+      ],
+      distractors: [
+        { id: 'choco_chunk', label: '초코 청크', icon: '🍫' },
+        { id: 'grape_berries', label: '포도알', icon: '🍇' }
+      ]
+    },
+    {
+      id: 'cheonggyul_latte',
+      name: '청귤 라떼',
+      tagline: '상큼한 청귤청과 보라빛 미니 우산의 완벽 조화!',
+      recipeText: '달콤 상큼한 청귤청에 시원한 노란 라떼를 붓고 청귤 조각과 보라 우산을 꽂아요!',
+      steps: [
+        { type: 'click', id: 'cheonggyul_syrup', label: '청귤청 시럽', icon: '🍊', instruction: '컵 바닥에 진한 청귤청을 듬뿍 담아요!', reaction: '주황빛 상큼한 청귤청이 깔렸어요!' },
+        { type: 'click', id: 'yellow_milk', label: '노란 에이드 우유', icon: '🥛', instruction: '부드럽고 시원한 노란 음료를 채워요!', reaction: '예쁜 그라데이션이 만들어졌어요!' },
+        { type: 'click', id: 'cheonggyul_slice', label: '청귤 슬라이스', icon: '🍋', instruction: '동그란 청귤 조각을 가운데에 톡 넣어요!', reaction: '상큼함이 두 배가 됐어요!' },
+        { type: 'click', id: 'purple_umbrella', label: '보라 미니 우산', icon: '⛱️', instruction: '귀여운 보라빛 미니 우산을 꽂아 마무리!', reaction: '새콤달콤 시원한 청귤 라떼 완성!' }
+      ],
+      distractors: [
+        { id: 'waffle_cone', label: '와플 콘', icon: '🧇' },
+        { id: 'baguette_dough', label: '바게트 반죽', icon: '🥖' }
+      ]
+    },
+    {
+      id: 'choco_baguette',
+      name: '초코 크림치즈 바게트',
+      tagline: '노란 크림치즈와 진한 초코가 콕콕 박힌 바삭 바게트!',
+      recipeText: '고소한 바게트 반죽 속에 노란 크림치즈를 채우고 초코 청크를 올려 노릇하게 구워요!',
+      steps: [
+        { type: 'click', id: 'baguette_dough', label: '바게트 반죽', icon: '🥖', instruction: '길쭉한 황금 바게트 빵 반죽을 올려요!', reaction: '고소한 빵 반죽이 놓였어요!' },
+        { type: 'click', id: 'cream_cheese', label: '노란 크림치즈', icon: '🧀', instruction: '가운데에 부드러운 노란 크림치즈를 짜 넣어요!', reaction: '진하고 고소한 크림치즈가 가득!' },
+        { type: 'click', id: 'choco_chunk', label: '초코 청크', icon: '🍫', instruction: '네모난 달콤 초코 조각을 양쪽에 콕콕 올려요!', reaction: '초코와 크림치즈의 환상 조합!' },
+        { type: 'click', id: 'bake_baguette', label: '노릇하게 굽기', icon: '🔥', instruction: '따뜻한 오븐에 노릇노릇 구워 완성해요!', reaction: '겉바속촉 초코 크림치즈 바게트 완성!' }
+      ],
+      distractors: [
+        { id: 'purple_umbrella', label: '보라 우산', icon: '⛱️' },
+        { id: 'green_bowl_ice', label: '얼음 그릇', icon: '🍧' }
+      ]
+    },
+    {
+      id: 'sokcho_cookie',
+      name: '속초 바다 쿠키',
+      tagline: '하얀 파도와 푸른 동해 바다를 담은 특별한 속초 쿠키!',
+      recipeText: '바삭한 모래색 쿠키 위에 하얀 파도 크림과 파란 바다 아이싱을 그려 속초 바다를 담아요!',
+      steps: [
+        { type: 'click', id: 'sand_dough', label: '모래 해변 반죽', icon: '🍪', instruction: '동그랗고 고소한 모래색 쿠키 반죽을 놓아요!', reaction: '따뜻한 속초 모래사장이 생겼어요!' },
+        { type: 'click', id: 'wave_cream', label: '하얀 파도 크림', icon: '🌊', instruction: '모래 위로 출렁이는 하얀 파도 크림을 발라요!', reaction: '찰싹찰싹 파도가 부서져요!' },
+        { type: 'click', id: 'blue_ocean', label: '푸른 바다 아이싱', icon: '💙', instruction: '윗부분을 시원한 파란 바다 아이싱으로 채워요!', reaction: '와! 진짜 속초 바다가 쿠키에 들어왔어요!' },
+        { type: 'click', id: 'bake_sokcho', label: '시원바삭 완성', icon: '✨', instruction: '반짝이는 마무리로 속초 바다 쿠키를 완성해요!', reaction: '속초 바다 향기가 나는 특별한 쿠키 완성!' }
+      ],
+      distractors: [
+        { id: 'red_nose', label: '빨간 코', icon: '🔴' },
+        { id: 'egg_white', label: '머랭 거품', icon: '🥚' }
+      ]
+    },
+    {
+      id: 'who_cookie',
+      name: '나 누구게 쿠키',
+      tagline: '내가 누구게? 무뚝뚝하지만 자꾸 손이 가는 황금 쿠키!',
+      recipeText: '황금빛 반죽을 신나게 흔들어 바삭하게 구운 뒤 두 눈과 새침한 입을 콕콕 찍어요!',
+      steps: [
+        { type: 'click', id: 'gold_dough', label: '황금 쿠키 반죽', icon: '🍪', instruction: '동글동글 황금색 버터 쿠키 반죽을 놓아요!', reaction: '고소한 황금 반죽이 둥글게 펼쳐졌어요!' },
+        { type: 'shake', id: 'shake_who', label: '바삭하게 반죽 굽기', icon: '🌀', instruction: '흔들흔들 골고루 바삭해지게 구워 주세요!', reaction: '황금빛으로 노릇노릇 잘 구워졌어요!' },
+        { type: 'click', id: 'choco_eyes', label: '두 눈 초코칩', icon: '🍫', instruction: '까만 초코칩 두 알로 동그란 눈을 콕 찍어요!', reaction: '귀여운 두 눈이 뿅 생겼어요!' },
+        { type: 'click', id: 'mouth_line', label: '나 누구게 표정', icon: '😐', instruction: '무심한 듯 귀여운 입 선을 그려 완성해요!', reaction: '"나 누구게~?" 귀여운 쿠키 완성!' }
+      ],
+      distractors: [
+        { id: 'cheonggyul_syrup', label: '청귤청', icon: '🍊' },
+        { id: 'pink_paste', label: '딸기 앙금', icon: '🍧' }
+      ]
+    },
+    {
+      id: 'grape_cookie',
+      name: '포도 인줄 알았지 쿠키',
+      tagline: '진짜 포도 같지만 알고 보면 바삭달콤 포도 쿠키!',
+      recipeText: '보라빛 쿠키 반죽에 포도알 모양을 송이송이 붙이고 초록 꼭지로 깜쪽같이 꾸며요!',
+      steps: [
+        { type: 'click', id: 'purple_dough', label: '보라 쿠키 반죽', icon: '🍇', instruction: '상큼한 보라색 포도 쿠키 반죽을 놓아요!', reaction: '보라빛 달콤한 반죽이 준비됐어요!' },
+        { type: 'click', id: 'grape_berries', label: '포도알 붙이기', icon: '🟣', instruction: '동글동글 포도알 쿠키를 송이송이 붙여요!', reaction: '포도 송이 모양이 되었어요!' },
+        { type: 'click', id: 'grape_syrup', label: '달콤 포도 시럽', icon: '✨', instruction: '반짝이는 보라 포도 시럽을 고루 발라요!', reaction: '반질반질 진짜 포도처럼 빛나요!' },
+        { type: 'click', id: 'green_stem', label: '초록 꼭지', icon: '🌱', instruction: '맨 위에 초록빛 포도 꼭지 쿠키를 올려 완성!', reaction: '짜잔! 포도 인줄 알았지 쿠키 완성!' }
+      ],
+      distractors: [
+        { id: 'cream_cheese', label: '크림치즈', icon: '🧀' },
+        { id: 'wave_cream', label: '하얀 파도 크림', icon: '🌊' }
+      ]
+    },
+    {
+      id: 'rudolph_icecream',
+      name: '루돌프 모양 아이스크림',
+      tagline: '초코 스쿱과 반짝이는 빨간 코가 매력적인 루돌프 콘!',
+      recipeText: '바삭한 와플 콘 위에 초코 아이스크림을 올리고 반짝 빨간 코와 사슴 뿔을 꽂아요!',
+      steps: [
+        { type: 'click', id: 'waffle_cone', label: '바삭 와플 콘', icon: '🧇', instruction: '체크 무늬가 멋진 바삭한 와플 콘을 준비해요!', reaction: '고소한 와플 콘이 세워졌어요!' },
+        { type: 'click', id: 'choco_scoop', label: '초코 아이스크림', icon: '🍨', instruction: '달콤한 갈색 초코 아이스크림을 동그랗게 올려요!', reaction: '시원한 초코 스쿱이 올라갔어요!' },
+        { type: 'click', id: 'red_nose', label: '반짝 빨간 코', icon: '🔴', instruction: '가운데에 귀여운 빨간 코 사탕을 콕 붙여요!', reaction: '반짝반짝 루돌프 사슴 코가 됐어요!' },
+        { type: 'click', id: 'antlers_ice', label: '사슴 뿔 과자', icon: '🦌', instruction: '양쪽에 바삭한 초코 뿔 과자를 꽂아 완성!', reaction: '귀엽고 시원한 루돌프 아이스크림 완성!' }
+      ],
+      distractors: [
+        { id: 'green_stem', label: '초록 꼭지', icon: '🌱' },
+        { id: 'whole_strawberry', label: '생딸기', icon: '🍓' }
+      ]
+    },
+    {
+      id: 'graph_bingsu',
+      name: '꺾은선 그래프 빙수',
+      tagline: '수학 시간 꺾은선 그래프가 달콤한 빨간 시럽으로 짠!',
+      recipeText: '초록 그릇에 눈꽃 얼음을 담고 빨간 시럽으로 꺾은선 그래프를 그린 뒤 초록 우산을 꽂아요!',
+      steps: [
+        { type: 'click', id: 'green_bowl_ice', label: '초록 그릇 얼음', icon: '🍧', instruction: '연두빛 유리 그릇에 눈꽃 얼음을 가득 담아요!', reaction: '하얀 눈꽃 얼음이 차곡차곡 쌓였어요!' },
+        { type: 'click', id: 'red_line_syrup', label: '빨간 꺾은선 시럽', icon: '📈', instruction: '딸기 시럽으로 오르락내리락 꺾은선을 그려요!', reaction: '우와! 수학 그래프처럼 멋진 선이 쭉!' },
+        { type: 'click', id: 'graph_dots', label: '그래프 점 찍기', icon: '🔴', instruction: '꺾인 부분마다 달콤한 과일 점을 콕 찍어요!', reaction: '완벽한 꺾은선 그래프 모양이 됐어요!' },
+        { type: 'click', id: 'green_umbrella', label: '초록 미니 우산', icon: '⛱️', instruction: '초록 미니 우산을 꽂아 즐겁게 마무리!', reaction: '똑똑하고 맛있는 꺾은선 그래프 빙수 완성!' }
+      ],
+      distractors: [
+        { id: 'purple_dough', label: '보라 반죽', icon: '🍇' },
+        { id: 'antlers_ice', label: '사슴 뿔 과자', icon: '🦌' }
+      ]
+    },
+    {
+      id: 'boss_cookie',
+      isBoss: true,
+      timeLimit: 35,
+      name: '보스 쿠키 (시간제한 보스!)',
+      tagline: '마지막 보스 메뉴! 35초 안에 6겹 신비의 초록 쿠키를 완성하세요!',
+      recipeText: '초록·연두·청록 무지개 층을 시간 안에 빠르게 쌓아 올리면 +150 P 보스 클리어 보너스!',
+      steps: [
+        { type: 'click', id: 'dark_green_dough', label: '진한 초록 반죽', icon: '🟩', instruction: '1층! 가장 진한 말차 숲 반죽을 깔아 주세요!', reaction: '1층 반죽 완료! 서두르세요!' },
+        { type: 'shake', id: 'shake_boss', label: '보스 반죽 섞기', icon: '🌀', instruction: '빠르게 흔들어서 보스 마법 반죽을 섞어요!', reaction: '반죽 완성! 다음 층으로!' },
+        { type: 'click', id: 'lime_cream', label: '연두 크림 층', icon: '💚', instruction: '상큼한 형광 연두 크림을 넓게 발라요!', reaction: '형광 연두 층이 반짝반짝!' },
+        { type: 'click', id: 'teal_magic', label: '청록 마법 층', icon: '🩵', instruction: '신비로운 에메랄드 청록 층을 올려요!', reaction: '보스 쿠키의 색이 살아나요!' },
+        { type: 'click', id: 'stack_layers', label: '겹겹이 쌓기', icon: '✨', instruction: '모든 초록 층을 튼튼하게 꽉 눌러 쌓아요!', reaction: '네모 반듯 완벽한 겹층 완성!' },
+        { type: 'click', id: 'boss_seal', label: '보스 봉인 굽기', icon: '👑', instruction: '마지막 보스 마법 오븐에서 바삭하게 구워 내요!', reaction: '대성공!! 시간 안에 보스 쿠키 클리어!' }
+      ],
+      distractors: [
+        { id: 'waffle_cone', label: '와플 콘', icon: '🧇' },
+        { id: 'red_nose', label: '빨간 코', icon: '🔴' }
+      ]
     }
   ];
 
@@ -216,7 +398,9 @@
     kneadProgress: 0,
     bakeProgress: 0,
     bakeTimer: null,
-    isBaking: false
+    isBaking: false,
+    bossTimerInterval: null,
+    bossDeadline: 0
   };
 
   function $(id) {
@@ -395,7 +579,10 @@
   // ==================== MENU SCREEN ====================
   function pickNewCustomer() {
     state.currentCustomerIdx = Math.floor(Math.random() * CUSTOMERS.length);
-    var randomMenu = MENUS[Math.floor(Math.random() * MENUS.length)];
+    var pool = state.totalMade >= 3
+      ? MENUS
+      : MENUS.filter(function (m) { return !m.isBoss; });
+    var randomMenu = pool[Math.floor(Math.random() * pool.length)] || MENUS[0];
     state.currentOrderMenuId = randomMenu.id;
   }
 
@@ -416,14 +603,15 @@
 
       var card = document.createElement('button');
       card.type = 'button';
-      card.className = 'menu-card' + (isOrdered ? ' ordered' : '');
+      card.className = 'menu-card' + (isOrdered ? ' ordered' : '') + (menu.isBoss ? ' boss-card' : '');
       card.innerHTML =
+        (menu.isBoss ? '<span class="menu-boss-tag">⏱️ 보스 메뉴 (' + menu.timeLimit + '초)</span>' : '') +
         (isOrdered ? '<span class="menu-order-tag">⭐ 손님 주문 (+20 P)</span>' : '') +
         '<div class="menu-art">' + PozziArt.getDessertSvg(menu.id, 'full') + '</div>' +
         '<div class="menu-title">' + menu.name + '</div>' +
         '<div class="menu-tagline">' + menu.tagline + '</div>' +
         '<div class="menu-meta">' +
-          (stats.count > 0 ? '만든 횟수 ' + stats.count + '회 · 최고 ' + stats.bestScore + '/10점' : '아직 안 만들어 봤어요!') +
+          (stats.count > 0 ? '만든 횟수 ' + stats.count + '회 · 최고 ' + stats.bestScore + '/10점' : (menu.isBoss ? '🔥 마지막 시간 제한 보스!' : '아직 안 만들어 봤어요!')) +
         '</div>';
 
       card.addEventListener('click', function () {
@@ -447,7 +635,43 @@
     return copy;
   }
 
+  function stopBossTimer() {
+    if (state.bossTimerInterval) {
+      clearInterval(state.bossTimerInterval);
+      state.bossTimerInterval = null;
+    }
+    $('boss-timer-bar').classList.add('hidden');
+    $('boss-timer-bar').classList.remove('urgent');
+  }
+
+  function startBossTimer(limitSeconds) {
+    stopBossTimer();
+    var totalMs = (limitSeconds || 35) * 1000;
+    state.bossDeadline = Date.now() + totalMs;
+    var bar = $('boss-timer-bar');
+    bar.classList.remove('hidden');
+
+    function updateBossBar() {
+      var leftMs = Math.max(0, state.bossDeadline - Date.now());
+      var leftSec = (leftMs / 1000).toFixed(1);
+      var pct = Math.max(0, Math.min(100, (leftMs / totalMs) * 100));
+      $('boss-timer-text').textContent = '⏱️ 보스 메뉴 제한 시간: ' + leftSec + '초';
+      $('boss-timer-fill').style.width = pct.toFixed(1) + '%';
+      bar.classList.toggle('urgent', leftMs <= 10000);
+
+      if (leftMs <= 0) {
+        stopBossTimer();
+        SoundFX.wrong();
+        $('modal-boss-timeout').classList.remove('hidden');
+      }
+    }
+
+    updateBossBar();
+    state.bossTimerInterval = setInterval(updateBossBar, 100);
+  }
+
   function startMakingMenu(menu) {
+    stopBossTimer();
     state.activeMenu = menu;
     state.stepIdx = 0;
     state.score = 10;
@@ -468,6 +692,9 @@
     $('recipe-menu-name').textContent = menu.name;
     $('recipe-summary').textContent = menu.recipeText;
     showScreen('screen-make');
+    if (menu.isBoss && menu.timeLimit) {
+      startBossTimer(menu.timeLimit);
+    }
     renderMakeScreen();
   }
 
@@ -485,6 +712,7 @@
   }
 
   function renderMakeScreen() {
+    if ($('screen-make').classList.contains('hidden')) return;
     var menu = state.activeMenu;
     var stepsEl = $('recipe-steps');
     stepsEl.innerHTML = '';
@@ -604,13 +832,15 @@
 
   // ==================== RESULT SCREEN ====================
   function serveDessert() {
+    stopBossTimer();
     SoundFX.success();
     var menu = state.activeMenu;
     var score = state.score;
     var isOrdered = menu.id === state.currentOrderMenuId;
     var basePts = score * 10;
     var orderBonus = isOrdered ? 20 : 0;
-    var earned = basePts + orderBonus;
+    var bossBonus = menu.isBoss ? 150 : 0;
+    var earned = basePts + orderBonus + bossBonus;
 
     // Update menu stats
     var prev = state.menuStats[menu.id] || { count: 0, bestScore: 0 };
@@ -630,13 +860,17 @@
     var starCount = score >= 10 ? 5 : (score >= 8 ? 4 : 3);
     $('result-stars').textContent = '⭐'.repeat(starCount);
 
-    $('result-comment').textContent =
-      score === 10
+    $('result-comment').textContent = menu.isBoss
+      ? '와!! 시간 제한 보스 쿠키를 멋지게 클리어했어요!! 👑'
+      : (score === 10
         ? '우와! 레시피 순서 그대로 완벽하게 만들었어요!'
-        : (score >= 8 ? '정말 맛있어 보여요! 정성이 가득해요!' : '달콤하고 귀여운 디저트예요! 다음엔 10점에 도전해요!');
+        : (score >= 8 ? '정말 맛있어 보여요! 정성이 가득해요!' : '달콤하고 귀여운 디저트예요! 다음엔 10점에 도전해요!'));
 
+    var bonusParts = [];
+    if (orderBonus) bonusParts.push('손님 주문 보너스 +20 P');
+    if (bossBonus) bonusParts.push('보스 클리어 보너스 +150 P');
     $('result-points-earned').textContent =
-      '+' + earned + ' P 획득!' + (orderBonus ? ' (손님 주문 보너스 +20 P 포함)' : '');
+      '+' + earned + ' P 획득!' + (bonusParts.length ? ' (' + bonusParts.join(', ') + ')' : '');
 
     if (leveledUp) {
       $('result-levelup-banner').classList.remove('hidden');
@@ -888,7 +1122,22 @@
     $('btn-home').addEventListener('click', function () {
       SoundFX.pop();
       stopBakeTimer();
+      stopBossTimer();
       showScreen('screen-start');
+    });
+
+    $('btn-boss-retry').addEventListener('click', function () {
+      SoundFX.pop();
+      $('modal-boss-timeout').classList.add('hidden');
+      if (state.activeMenu) startMakingMenu(state.activeMenu);
+    });
+    $('btn-boss-back').addEventListener('click', function () {
+      SoundFX.pop();
+      $('modal-boss-timeout').classList.add('hidden');
+      stopBossTimer();
+      pickNewCustomer();
+      renderMenuScreen();
+      showScreen('screen-menu');
     });
 
     $('btn-sound').addEventListener('click', toggleSound);

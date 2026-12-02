@@ -82,6 +82,7 @@
         <button type="button" class="zone-pill active" data-zone="forest">🌲 신비의 숲</button>
         <button type="button" class="zone-pill" data-zone="cave">🪨 수수께끼 동굴</button>
         <button type="button" class="zone-pill" data-zone="valley">🔥 붉은 늑대 계곡</button>
+        <button type="button" class="zone-pill" data-zone="underworld">🌋 저승 봉인의 제단</button>
         <button type="button" class="zone-pill" data-zone="shrine">🐉 드레곤 보물 신전</button>
       </div>
 
@@ -162,6 +163,8 @@
 
       <div class="battle-actions">
         <button type="button" id="btn-battle-attack" class="btn-primary">⚔️ 칼로 공격!</button>
+        <button type="button" id="btn-battle-darkmagic" class="dock-btn magic-btn hidden">🔮 흑마법 발사!</button>
+        <button type="button" id="btn-battle-lightning" class="dock-btn lightning-btn hidden">⚡ 비밀의 칼 번개!</button>
         <button type="button" id="btn-battle-heal" class="dock-btn">🧰 구급상자/물약</button>
       </div>
     </div>
@@ -253,6 +256,16 @@
         <button type="button" id="btn-ending-ranking" class="btn-primary">🏆 랭킹에 기록 남기기</button>
         <button type="button" id="btn-ending-continue" class="hud-btn">계속 보물 찾기</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EYEBALL WISH ==================== -->
+  <div id="modal-wish" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div id="wish-art" class="dialog-art"></div>
+      <h2 class="modal-title">👁️ 눈박이의 소원 들어주기!</h2>
+      <p id="wish-desc" class="dialog-text"></p>
+      <div id="wish-choices" class="suho-actions"></div>
     </div>
   </div>
 

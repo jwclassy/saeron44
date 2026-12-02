@@ -361,6 +361,13 @@ h1, h2, h3, .start-title, .btn-start, .hud-btn, .pill-btn, .zone-pill, .dock-btn
     linear-gradient(180deg, #312e81 0%, #4338ca 55%, #6d28d9 100%);
 }
 
+.world-stage.zone-underworld {
+  background:
+    radial-gradient(circle at 74% 24%, rgba(250, 204, 21, 0.42), transparent 34%),
+    radial-gradient(circle at 26% 70%, rgba(239, 68, 68, 0.35), transparent 40%),
+    linear-gradient(180deg, #1e1b4b 0%, #450a0a 56%, #18181b 100%);
+}
+
 .world-entities {
   position: absolute;
   inset: 0;
@@ -482,6 +489,9 @@ h1, h2, h3, .start-title, .btn-start, .hud-btn, .pill-btn, .zone-pill, .dock-btn
 .dock-btn.active-run { background: #bae6fd; }
 .dock-btn.hunt-btn { background: #ffe4e6; }
 .dock-btn.chest-btn { background: #fef08a; }
+.dock-btn.magic-btn { background: linear-gradient(180deg, #f3e8ff, #d8b4fe); }
+.dock-btn.lightning-btn { background: linear-gradient(180deg, #fef08a, #bae6fd); }
+.dock-btn:disabled { opacity: 0.52; cursor: not-allowed; }
 
 .btn-mini-icon {
   width: 22px;
@@ -523,6 +533,32 @@ h1, h2, h3, .start-title, .btn-start, .hud-btn, .pill-btn, .zone-pill, .dock-btn
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tool-chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.shop-row.locked-row {
+  background: #f1f5f9;
+  color: #475569;
+  border-style: dashed;
+}
+
+.shop-locked-tag {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1.5px solid #fda4af;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .tool-chip.equipped {

@@ -12,7 +12,13 @@
     kera: './assets/char_kera.png',
     hayangi: './assets/char_hayangi.png',
     suho: './assets/char_suho.png',
-    dragon: './assets/char_dragon.png'
+    dragon: './assets/char_dragon.png',
+    dark_mage: './assets/char_dark_mage.png',
+    eyeball: './assets/char_eyeball.png',
+    secret_sword: './assets/item_secret_sword.png',
+    death_scythe: './assets/item_death_scythe.png',
+    kingkong: './assets/char_kingkong.png',
+    kingkong_crown: './assets/item_kingkong_crown.png'
   };
 
   function getAssetPath(key) {

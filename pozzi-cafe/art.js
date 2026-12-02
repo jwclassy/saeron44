@@ -13,7 +13,18 @@
     matcha_latte: './assets/menu_matcha_latte.png',
     baseball_cake: './assets/menu_baseball_cake.png',
     mango_bingsu: './assets/menu_mango_bingsu.png',
-    rainbow_tteok: './assets/menu_rainbow_tteok.png'
+    rainbow_tteok: './assets/menu_rainbow_tteok.png',
+    xmas_cake: './assets/menu_xmas_cake.png',
+    strawberry_mochi: './assets/menu_strawberry_mochi.png',
+    cloud_bread: './assets/menu_cloud_bread.png',
+    cheonggyul_latte: './assets/menu_cheonggyul_latte.png',
+    choco_baguette: './assets/menu_choco_baguette.png',
+    sokcho_cookie: './assets/menu_sokcho_cookie.png',
+    who_cookie: './assets/menu_who_cookie.png',
+    grape_cookie: './assets/menu_grape_cookie.png',
+    rudolph_icecream: './assets/menu_rudolph_icecream.png',
+    graph_bingsu: './assets/menu_graph_bingsu.png',
+    boss_cookie: './assets/menu_boss_cookie.png'
   };
 
   var MAX_STEPS = {
@@ -22,7 +33,18 @@
     matcha_latte: 4,
     baseball_cake: 4,
     mango_bingsu: 4,
-    rainbow_tteok: 4
+    rainbow_tteok: 4,
+    xmas_cake: 4,
+    strawberry_mochi: 4,
+    cloud_bread: 4,
+    cheonggyul_latte: 4,
+    choco_baguette: 4,
+    sokcho_cookie: 4,
+    who_cookie: 4,
+    grape_cookie: 4,
+    rudolph_icecream: 4,
+    graph_bingsu: 4,
+    boss_cookie: 6
   };
 
   var STEP_BADGES = {
@@ -62,6 +84,74 @@
       { emoji: '🌈', alt: '7빛깔 시트' },
       { emoji: '✨', alt: '반짝 가루' },
       { img: './assets/ing_puppy_scoop.png', alt: '강아지 데코' }
+    ],
+    xmas_cake: [
+      { emoji: '🎄', alt: '초록 줄무늬' },
+      { emoji: '🎀', alt: '빨간 리본' },
+      { img: './assets/mascot_pozzi.png', alt: '루돌프 포찌' },
+      { emoji: '🦌', alt: '사슴 뿔' }
+    ],
+    strawberry_mochi: [
+      { emoji: '🍡', alt: '노란 찹쌀 반죽' },
+      { emoji: '🍧', alt: '딸기 앙금' },
+      { emoji: '🍓', alt: '생딸기' },
+      { emoji: '✨', alt: '반달 모양' }
+    ],
+    cloud_bread: [
+      { emoji: '🥚', alt: '머랭 거품' },
+      { emoji: '🌀', alt: '폭신 휘핑' },
+      { emoji: '☁️', alt: '하늘빛 굽기' },
+      { emoji: '😐', alt: '심드렁 표정' }
+    ],
+    cheonggyul_latte: [
+      { emoji: '🍊', alt: '청귤청' },
+      { emoji: '🥛', alt: '노란 에이드' },
+      { emoji: '🍊', alt: '청귤 슬라이스' },
+      { emoji: '⛱️', alt: '보라 우산' }
+    ],
+    choco_baguette: [
+      { emoji: '🥖', alt: '바게트 반죽' },
+      { emoji: '🧀', alt: '노란 크림치즈' },
+      { emoji: '🍫', alt: '초코 청크' },
+      { emoji: '🔥', alt: '노릇 굽기' }
+    ],
+    sokcho_cookie: [
+      { emoji: '🍪', alt: '모래 쿠키' },
+      { emoji: '🌊', alt: '하얀 파도' },
+      { emoji: '💙', alt: '푸른 바다' },
+      { emoji: '✨', alt: '속초 완성' }
+    ],
+    who_cookie: [
+      { emoji: '🍪', alt: '황금 쿠키' },
+      { emoji: '🌀', alt: '바삭 굽기' },
+      { emoji: '🍫', alt: '두 눈 초코칩' },
+      { emoji: '😐', alt: '나 누구게 표정' }
+    ],
+    grape_cookie: [
+      { emoji: '🍇', alt: '보라 반죽' },
+      { emoji: '🟣', alt: '포도알 붙이기' },
+      { emoji: '✨', alt: '달콤 시럽' },
+      { emoji: '🌱', alt: '초록 꼭지' }
+    ],
+    rudolph_icecream: [
+      { emoji: '🧇', alt: '바삭 콘' },
+      { emoji: '🍨', alt: '초코 스쿱' },
+      { emoji: '🔴', alt: '빨간 코' },
+      { emoji: '🦌', alt: '사슴 뿔' }
+    ],
+    graph_bingsu: [
+      { emoji: '🍧', alt: '초록 그릇 얼음' },
+      { emoji: '📈', alt: '빨간 꺾은선 시럽' },
+      { emoji: '🔴', alt: '그래프 점' },
+      { emoji: '⛱️', alt: '초록 우산' }
+    ],
+    boss_cookie: [
+      { emoji: '🟩', alt: '진한 초록 층' },
+      { emoji: '🌀', alt: '힘차게 섞기' },
+      { emoji: '💚', alt: '연두 크림 층' },
+      { emoji: '🩵', alt: '청록 마법 층' },
+      { emoji: '✨', alt: '겹겹이 쌓기' },
+      { emoji: '👑', alt: '보스 봉인 굽기' }
     ]
   };
 

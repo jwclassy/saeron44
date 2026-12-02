@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'magic_fox_v1';
+  var STORAGE_KEY = 'magic_fox_v2';
 
   var FRIENDS = {
     injured_dragon: {
@@ -10,7 +10,7 @@
       zone: 'meadow',
       x: 22,
       y: 34,
-      desc: '에르비아 약초와 테이프 붕대가 필요해요!'
+      desc: '에르비아 약초와 붕대가 필요해요! 치료해 주면 날기 기술을 가르쳐 줘요!'
     },
     stone_pulse: {
       id: 'stone_pulse',
@@ -18,7 +18,7 @@
       zone: 'meadow',
       x: 76,
       y: 68,
-      desc: '경계심이 많지만 친해지면 마법 돌을 줘요!'
+      desc: '산성 용액으로 상반신 돌을 녹여 주면 고맙다며 붕대(+35 HP)와 마법 돌을 줘요!'
     },
     octopus_cat: {
       id: 'octopus_cat',
@@ -26,15 +26,15 @@
       zone: 'starforest',
       x: 22,
       y: 66,
-      desc: '마법 재료 3가지(스티커, 돌, 별)를 모아 주세요!'
+      desc: '마법 재료 3가지(스티커, 돌, 별)를 모아 주면 꼬리 +2개 문어꼬치를 줘요!'
     },
     love_dragon: {
       id: 'love_dragon',
       name: '러브 드래곤',
-      zone: 'starforest',
-      x: 80,
-      y: 28,
-      desc: '몽유병으로 숲을 헤매고 있는 아기 용이에요!'
+      zone: 'secretcave',
+      x: 78,
+      y: 36,
+      desc: '별빛 드래곤이 지키는 비밀 동굴에 갇혀 있는 귀여운 아기 용이에요!'
     },
     angel_dragon: {
       id: 'angel_dragon',
@@ -42,7 +42,7 @@
       zone: 'starforest',
       x: 76,
       y: 70,
-      desc: '러브 드래곤을 찾으면 엄청난 기술을 알려 줘요!'
+      desc: '러브 드래곤을 구해 오면 [엔젤 스타 빔]과 러브 드래곤 동행을 허락해 줘요!'
     }
   };
 
@@ -50,35 +50,51 @@
     ervia_gem: {
       id: 'ervia_gem',
       name: '에르비아 보석 몬스터',
-      role: '보석 몬스터',
+      role: 'HP 250 · 공격 290 · 산성 피해 (+50)',
       zone: 'meadow',
       x: 76,
       y: 32,
-      maxHp: 12,
-      attackMs: 3200,
-      dropLabel: '에르비아 약초 + 고기',
+      maxHp: 250,
+      atk: 290,
+      attackMs: 2900,
+      dropLabel: '에르비아 약초 + 산성 용액 + 고기',
       dropItem: 'ervia_herb'
     },
     sticker_tape: {
       id: 'sticker_tape',
       name: '스티커 테이프 몬스터',
-      role: '장난꾸러기 몬스터',
+      role: 'HP 360 · 공격 156 · 테이프로 3초 속박!',
       zone: 'starforest',
       x: 47,
       y: 30,
-      maxHp: 18,
-      attackMs: 2800,
-      dropLabel: '감정 스티커 + 테이프 붕대',
+      maxHp: 360,
+      atk: 156,
+      attackMs: 2700,
+      dropLabel: '감정 스티커 + 붕대',
       dropItem: 'sticker'
+    },
+    starlight_dragon: {
+      id: 'starlight_dragon',
+      name: '별빛 드래곤',
+      role: 'HP 350 · 공격 110 · 날개 펄럭이기(250 피해)!',
+      zone: 'secretcave',
+      x: 34,
+      y: 44,
+      maxHp: 350,
+      atk: 110,
+      attackMs: 2500,
+      dropLabel: '비밀 동굴 개방 + 붕대 2개',
+      dropItem: 'bandage'
     },
     star_monster: {
       id: 'star_monster',
       name: '스타 몬스터',
-      role: '보스의 왼팔! (달 위에서 잡기 어려움)',
+      role: 'HP 4500 · 공격 150 · 달 조각 낙하(공격력 -15)!',
       zone: 'moonsanctuary',
       x: 28,
       y: 42,
-      maxHp: 38,
+      maxHp: 4500,
+      atk: 150,
       attackMs: 2400,
       dropLabel: '마법 별 + 고기',
       dropItem: 'star'
@@ -86,12 +102,13 @@
     boss_angelstar: {
       id: 'boss_angelstar',
       name: '엔젤스타 몬스터',
-      role: '이 숲의 최종 보스!',
+      role: 'HP 7500 · 공격 360 · 최종 보스(지구 낙하!)',
       zone: 'moonsanctuary',
       x: 74,
       y: 44,
-      maxHp: 85,
-      attackMs: 2200,
+      maxHp: 7500,
+      atk: 360,
+      attackMs: 2300,
       dropLabel: '빛나는 숲의 평화!',
       dropItem: null
     }
@@ -201,26 +218,34 @@
   var state = {
     level: 1,
     evoGauge: 0,
-    hp: 5,
-    maxHp: 5,
+    hp: 5500,
+    maxHp: 5500,
+    baseAtk: 175,
     stamina: 100,
     maxStamina: 100,
     zone: 'home',
     posX: 50,
     posY: 58,
     isRunning: false,
+    isFlying: false,
+    hasFlySkill: false,
     isEating: false,
     eatingTimer: null,
     foods: { apple: 2, meat: 1 },
+    bandages: 0,
+    octoSkewers: 0,
     items: {
       ervia_herb: false,
-      bandage: false,
+      acid: false,
       stone: false,
       sticker: false,
       star: false
     },
-    stoneTrustStep: 0,
     loveDragonFollowing: false,
+    loveDragonAlly: false,
+    loveDragonAdult: false,
+    loveDragonHp: 150,
+    loveDragonMaxHp: 150,
     hasAngelBeam: false,
     helpedFriends: {},
     defeatedMonsters: {},
@@ -229,7 +254,10 @@
     worldFoodNodes: [],
     battle: null,
     attackTimer: null,
+    allyTimer: null,
+    bindTimer: null,
     beamCooldown: false,
+    loveBeamCooldown: false,
     activeDialogFriendId: null,
     leaderboard: DEFAULT_LEADERBOARD.slice()
   };
@@ -248,12 +276,18 @@
       var p = JSON.parse(raw);
       if (typeof p.level === 'number') state.level = Math.max(1, Math.min(20, p.level));
       if (typeof p.evoGauge === 'number') state.evoGauge = p.evoGauge;
-      if (typeof p.hp === 'number') state.hp = Math.max(1, Math.min(5, p.hp));
+      if (typeof p.hp === 'number') state.hp = Math.max(1, Math.min(state.maxHp, p.hp));
       if (typeof p.stamina === 'number') state.stamina = Math.max(0, Math.min(100, p.stamina));
       if (p.foods) state.foods = p.foods;
+      if (typeof p.bandages === 'number') state.bandages = p.bandages;
+      if (typeof p.octoSkewers === 'number') state.octoSkewers = p.octoSkewers;
       if (p.items) state.items = p.items;
-      if (typeof p.stoneTrustStep === 'number') state.stoneTrustStep = p.stoneTrustStep;
+      if (typeof p.hasFlySkill === 'boolean') state.hasFlySkill = p.hasFlySkill;
+      if (typeof p.isFlying === 'boolean') state.isFlying = p.isFlying;
       if (typeof p.loveDragonFollowing === 'boolean') state.loveDragonFollowing = p.loveDragonFollowing;
+      if (typeof p.loveDragonAlly === 'boolean') state.loveDragonAlly = p.loveDragonAlly;
+      if (typeof p.loveDragonAdult === 'boolean') state.loveDragonAdult = p.loveDragonAdult;
+      if (typeof p.loveDragonHp === 'number') state.loveDragonHp = Math.max(0, Math.min(150, p.loveDragonHp));
       if (typeof p.hasAngelBeam === 'boolean') state.hasAngelBeam = p.hasAngelBeam;
       if (p.helpedFriends) state.helpedFriends = p.helpedFriends;
       if (p.defeatedMonsters) state.defeatedMonsters = p.defeatedMonsters;
@@ -271,9 +305,15 @@
         hp: state.hp,
         stamina: state.stamina,
         foods: state.foods,
+        bandages: state.bandages,
+        octoSkewers: state.octoSkewers,
         items: state.items,
-        stoneTrustStep: state.stoneTrustStep,
+        hasFlySkill: state.hasFlySkill,
+        isFlying: state.isFlying,
         loveDragonFollowing: state.loveDragonFollowing,
+        loveDragonAlly: state.loveDragonAlly,
+        loveDragonAdult: state.loveDragonAdult,
+        loveDragonHp: state.loveDragonHp,
         hasAngelBeam: state.hasAngelBeam,
         helpedFriends: state.helpedFriends,
         defeatedMonsters: state.defeatedMonsters,
@@ -282,6 +322,11 @@
         leaderboard: state.leaderboard
       }));
     } catch (e) {}
+  }
+
+  function getPlayerAtk() {
+    var debuff = state.battle ? (state.battle.atkDebuff || 0) : 0;
+    return Math.max(20, state.baseAtk + (state.level - 1) * 18 - debuff);
   }
 
   function getLevelTitle(lvl) {
@@ -313,12 +358,10 @@
   }
 
   function updateHudAndDock() {
-    var hearts = '';
-    for (var i = 0; i < state.maxHp; i++) {
-      hearts += i < state.hp ? '❤️' : '🤍';
-    }
-    $('hud-hp-hearts').textContent = hearts;
+    var hpPct = Math.max(0, Math.min(100, Math.round((state.hp / state.maxHp) * 100)));
+    $('hud-hp-fill').style.width = hpPct + '%';
     $('hud-hp-text').textContent = state.hp + '/' + state.maxHp;
+    $('hud-atk-badge').textContent = '⚔️ 공격 ' + (state.baseAtk + (state.level - 1) * 18);
 
     $('hud-stamina-fill').style.width = Math.round(state.stamina) + '%';
     $('hud-stamina-text').textContent = Math.round(state.stamina) + '/' + state.maxStamina;
@@ -348,34 +391,55 @@
 
     var runBtn = $('btn-run-toggle');
     runBtn.textContent = state.isRunning ? '🏃 뛰기 모드' : '🚶 걷기 모드';
-    if (state.isRunning) runBtn.classList.add('active-run');
-    else runBtn.classList.remove('active-run');
+    runBtn.classList.toggle('active-run', state.isRunning);
+
+    var flyBtn = $('btn-fly-toggle');
+    flyBtn.classList.toggle('hidden', !state.hasFlySkill);
+    flyBtn.textContent = state.isFlying ? '🪽 날기 ON (체력소모X)' : '🪽 날기 OFF';
+    flyBtn.classList.toggle('active-fly', state.isFlying);
+
+    var skBtn = $('btn-skewer');
+    skBtn.classList.toggle('hidden', state.octoSkewers <= 0 || state.level >= 20);
+    $('skewer-count-badge').textContent = state.octoSkewers;
+
+    var growBtn = $('btn-feed-love');
+    growBtn.classList.toggle('hidden', !state.loveDragonAlly || state.loveDragonAdult);
+
+    $('btn-use-bandage').textContent = '🩹 붕대 x' + state.bandages + ' (+35)';
 
     // Bag summary chips
     var bagHtml =
       '<span class="bag-chip">🍎 ' + (state.foods.apple || 0) + '</span>' +
-      '<span class="bag-chip">🍖 ' + (state.foods.meat || 0) + '</span>';
+      '<span class="bag-chip">🍖 ' + (state.foods.meat || 0) + '</span>' +
+      '<span class="bag-chip">🩹 붕대 ' + state.bandages + '</span>';
     if (state.items.ervia_herb) bagHtml += '<span class="bag-chip">🌿 약초</span>';
-    if (state.items.bandage) bagHtml += '<span class="bag-chip">🩹 붕대</span>';
+    if (state.items.acid) bagHtml += '<span class="bag-chip">🧪 산성</span>';
     if (state.items.stone) bagHtml += '<span class="bag-chip">🪨 돌</span>';
     if (state.items.sticker) bagHtml += '<span class="bag-chip">🏷️ 스티커</span>';
     if (state.items.star) bagHtml += '<span class="bag-chip">⭐ 별</span>';
-    if (state.hasAngelBeam) bagHtml += '<span class="bag-chip">🌟 매직 빔</span>';
+    if (state.octoSkewers > 0) bagHtml += '<span class="bag-chip">🍢 문어꼬치 x' + state.octoSkewers + '</span>';
+    if (state.hasFlySkill) bagHtml += '<span class="bag-chip">🪽 날기</span>';
+    if (state.hasAngelBeam) bagHtml += '<span class="bag-chip">🌟 엔젤 스타 빔</span>';
+    if (state.loveDragonAdult) bagHtml += '<span class="bag-chip">💘 성체 러브 드래곤</span>';
     $('bag-summary').innerHTML = bagHtml;
 
     updatePlayerSprite();
   }
 
   function updatePlayerSprite() {
-    var mode = state.isEating ? 'eat' : (state.isRunning ? 'run' : 'walk');
+    var mode = state.isEating ? 'eat' : (state.isRunning || state.isFlying ? 'run' : 'walk');
     $('player-fox-art').innerHTML = MagicArt.getFoxSvg(state.level, mode);
 
     var foxEl = $('player-fox');
-    foxEl.classList.toggle('running', state.isRunning && !state.isEating);
-    foxEl.classList.toggle('walking', !state.isRunning && !state.isEating);
+    foxEl.classList.toggle('running', state.isRunning && !state.isEating && !state.isFlying);
+    foxEl.classList.toggle('walking', !state.isRunning && !state.isEating && !state.isFlying);
+    foxEl.classList.toggle('flying', state.isFlying && !state.isEating);
 
     var follower = $('player-follower');
-    if (state.loveDragonFollowing && !state.helpedFriends.angel_dragon) {
+    if (state.loveDragonAlly) {
+      follower.innerHTML = MagicArt.getFriendSvg(state.loveDragonAdult ? 'love_dragon_adult' : 'love_dragon', true);
+      follower.classList.remove('hidden');
+    } else if (state.loveDragonFollowing && !state.helpedFriends.angel_dragon) {
       follower.innerHTML = MagicArt.getFriendSvg('love_dragon', true);
       follower.classList.remove('hidden');
     } else {
@@ -403,6 +467,13 @@
       state.worldFoodNodes = [
         { uid: 's_a1', type: 'apple', x: 18, y: 30 },
         { uid: 's_m1', type: 'meat', x: 48, y: 80 }
+      ];
+      return;
+    }
+    if (zone === 'secretcave') {
+      state.worldFoodNodes = [
+        { uid: 'c_m1', type: 'meat', x: 24, y: 78 },
+        { uid: 'c_a1', type: 'apple', x: 76, y: 76 }
       ];
       return;
     }
@@ -498,7 +569,7 @@
     Object.keys(FRIENDS).forEach(function (fid) {
       var fr = FRIENDS[fid];
       if (fr.zone !== state.zone) return;
-      if (fid === 'love_dragon' && state.loveDragonFollowing && !state.helpedFriends.angel_dragon) return;
+      if (fid === 'love_dragon' && (state.loveDragonFollowing || state.loveDragonAlly)) return;
 
       var isHelped = !!state.helpedFriends[fid];
       var sizeClass = (fid === 'injured_dragon' || fid === 'angel_dragon')
@@ -528,7 +599,7 @@
       if (mon.zone !== state.zone) return;
       if (mid === 'boss_angelstar' && state.bossDefeated) return;
 
-      var isBossTier = (mid === 'boss_angelstar' || mid === 'star_monster');
+      var isBossTier = (mid === 'boss_angelstar' || mid === 'star_monster' || mid === 'starlight_dragon');
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'entity-node monster-node' + (isBossTier ? ' boss-node' : '');
@@ -536,7 +607,7 @@
       btn.style.top = mon.y + '%';
       btn.innerHTML =
         '<div class="entity-art">' + MagicArt.getMonsterSvg(mid) + '</div>' +
-        '<span class="entity-tag' + (mid === 'boss_angelstar' || mid === 'star_monster' ? ' boss' : '') + '">' +
+        '<span class="entity-tag' + (isBossTier ? ' boss' : '') + '">' +
           mon.name + ' ⚔️' +
         '</span>';
       btn.addEventListener('click', function (e) {
@@ -552,7 +623,7 @@
     var nx = Math.max(8, Math.min(92, xPct));
     var ny = Math.max(16, Math.min(86, yPct));
 
-    if (state.isRunning) {
+    if (state.isRunning && !state.isFlying) {
       if (state.stamina < 6) {
         state.isRunning = false;
         showObtainBanner('체력이 다 떨어져서 걸어야 해요! 🚶');
@@ -564,13 +635,13 @@
     state.posX = nx;
     state.posY = ny;
     var fox = $('player-fox');
-    fox.style.transitionDuration = state.isRunning ? '0.18s' : '0.36s';
+    fox.style.transitionDuration = state.isFlying ? '0.14s' : (state.isRunning ? '0.18s' : '0.36s');
     fox.style.left = nx + '%';
     fox.style.top = ny + '%';
     updateHudAndDock();
   }
 
-  // ==================== EATING (5 SECONDS) & EVOLVING ====================
+  // ==================== EATING (5 SECONDS), SKEWER & EVOLVING ====================
   function startEating() {
     if (state.isEating) return;
     var hasMeat = (state.foods.meat || 0) > 0;
@@ -609,12 +680,68 @@
 
         var evoGain = foodType === 'meat' ? 85 : 60;
         state.stamina = Math.min(state.maxStamina, state.stamina + 45);
-        state.hp = Math.min(state.maxHp, state.hp + 1);
+        state.hp = Math.min(state.maxHp, state.hp + 260);
         addEvoGauge(evoGain);
         MagicAudio.obtain();
-        showObtainBanner((foodType === 'meat' ? '고기' : '사과') + '를 맛있게 먹고 힘이 솟았어요! (+' + evoGain + '%)');
+        showObtainBanner((foodType === 'meat' ? '고기' : '사과') + '를 맛있게 먹고 힘이 솟았어요! (+' + evoGain + '%, HP +260)');
       }
     }, 500);
+  }
+
+  function eatOctoSkewer() {
+    if (state.octoSkewers <= 0) return;
+    if (state.level >= 20) {
+      showObtainBanner('이미 최고 레벨 20미호예요!');
+      return;
+    }
+    state.octoSkewers -= 1;
+    state.level = Math.min(20, state.level + 2);
+    state.hp = state.maxHp;
+    state.stamina = state.maxStamina;
+    MagicAudio.evolve();
+    showObtainBanner('🍢 문어꼬치를 먹고 꼬리가 2개 더 생겼어요! (현재 Lv.' + state.level + ')');
+    updateHudAndDock();
+    saveStorage();
+    checkGrandVictory();
+  }
+
+  function feedLoveDragonToAdult() {
+    if (!state.loveDragonAlly || state.loveDragonAdult) return;
+    if ((state.foods.meat || 0) <= 0) {
+      showObtainBanner('러브 드래곤에게 줄 고기가 1개 필요해요! 🍖');
+      return;
+    }
+    state.foods.meat -= 1;
+    state.loveDragonAdult = true;
+    state.loveDragonHp = state.loveDragonMaxHp;
+    MagicAudio.evolve();
+    showObtainBanner('💘 러브 드래곤이 고기를 먹고 [성체 러브 드래곤]으로 자랐어요! (공격력 35 · 러브러브 빔 해금!)');
+    updateHudAndDock();
+    saveStorage();
+  }
+
+  function useBandageHeal(reviveLove) {
+    if (state.bandages <= 0) {
+      showObtainBanner('붕대가 없어요! 스톤 펄스·스티커 테이프·별빛 드래곤에게 구하세요!');
+      return;
+    }
+    if (reviveLove) {
+      state.bandages -= 1;
+      state.loveDragonHp = state.loveDragonMaxHp;
+      MagicAudio.obtain();
+      showObtainBanner('🩹 붕대로 러브 드래곤을 다시 살렸어요! (HP 150/150)');
+      renderBattleUi();
+      updateHudAndDock();
+      saveStorage();
+      return;
+    }
+    state.bandages -= 1;
+    state.hp = Math.min(state.maxHp, state.hp + 35);
+    MagicAudio.obtain();
+    showObtainBanner('🩹 붕대로 피 +35를 회복했어요!');
+    renderBattleUi();
+    updateHudAndDock();
+    saveStorage();
   }
 
   function handleEvolve() {
@@ -643,61 +770,61 @@
 
     if (fid === 'injured_dragon') {
       if (isHelped) {
-        $('dialog-text').textContent = '네 덕분에 다 나았어! 고마워 이아호!';
-        $('dialog-req').textContent = '도움 완료! ✓';
+        $('dialog-text').textContent = '네 덕분에 다 나았어! 고마워 이아호! 내가 알려 준 [날기 기술]로 신나게 날아다녀 봐!';
+        $('dialog-req').textContent = '🪽 날기 기술 습득 완료! ✓';
         actionBtn.classList.add('hidden');
       } else {
-        $('dialog-text').textContent = '으앙… 몬스터들에게 맞아서 너무 아파. 에르비아 약초랑 테이프 붕대가 있으면 나을 수 있을 텐데!';
-        $('dialog-req').textContent = '필요 재료: 🌿 에르비아 약초 (' + (state.items.ervia_herb ? '보유' : '미보유') + ') + 🩹 테이프 붕대 (' + (state.items.bandage ? '보유' : '미보유') + ')';
-        actionBtn.textContent = '치료해 주기! 🩹';
+        $('dialog-text').textContent = '으앙… 다쳐서 날지를 못하겠어… 약초랑 붕대로 치료해 주면 날기 기술을 가르쳐 줄게!';
+        $('dialog-req').textContent = '필요 재료: 🌿 에르비아 약초 (' + (state.items.ervia_herb ? '보유' : '미보유') + ') + 🩹 붕대 1개 (보유: ' + state.bandages + '개)';
+        actionBtn.textContent = '치료하고 날기 배우기! 🪽';
       }
     } else if (fid === 'stone_pulse') {
       if (isHelped) {
-        $('dialog-text').textContent = '우린 이제 멋진 친구야! 내가 준 마법 돌을 잘 써 줘!';
-        $('dialog-req').textContent = '도움 완료! (마법 돌 획득) ✓';
+        $('dialog-text').textContent = '상반신 돌을 녹여 줘서 정말 고마워! 붕대와 마법 돌을 잘 써 줘!';
+        $('dialog-req').textContent = '도움 완료! (마법 돌 & 붕대 +2 획득) ✓';
         actionBtn.classList.add('hidden');
-      } else if (state.stoneTrustStep === 0) {
-        $('dialog-text').textContent = '크르릉…! 넌 누구야? 난 쉽게 마음을 열지 않는다고! (안 좋은 기억이 있어 경계심을 보인다)';
-        $('dialog-req').textContent = '먼저 다정하게 말을 걸거나 사과를 선물해 볼까요?';
-        actionBtn.textContent = (state.foods.apple || 0) > 0 ? '🍎 사과 선물하며 친해지기' : '💬 다정하게 인사하기';
       } else {
-        $('dialog-text').textContent = '어…? 넌 나쁜 친구가 아니구나! 고마워, 내 소중한 마법 돌을 줄게!';
-        $('dialog-req').textContent = '한 번 더 누르면 친구가 되고 마법 돌을 받아요!';
-        actionBtn.textContent = '🪨 마법 돌 받기!';
+        $('dialog-text').textContent = '으으… 상반신이 돌로 굳어서 답답해! 에르비아 보석 몬스터의 산성 용액으로 녹여 줄 수 있니?';
+        $('dialog-req').textContent = '필요 재료: 🧪 산성 용액 (' + (state.items.acid ? '보유' : '에르비아 보석 몬스터 처치!') + ')';
+        actionBtn.textContent = '🧪 산성으로 돌 녹여주기!';
       }
     } else if (fid === 'octopus_cat') {
       if (isHelped) {
-        $('dialog-text').textContent = '멋진 마법 재료를 모아 줘서 고마워! 너의 진화를 응원해!';
-        $('dialog-req').textContent = '도움 완료! ✓';
+        $('dialog-text').textContent = '부탁을 들어줘서 고마워! 선물한 [문어꼬치]를 먹으면 꼬리가 2개 더 생길 거야!';
+        $('dialog-req').textContent = '🍢 문어꼬치 선물 완료! ✓';
         actionBtn.classList.add('hidden');
       } else {
-        $('dialog-text').textContent = '큰일이야! 인어 마법이 풀리려면 감정 스티커, 마법 돌, 마법 별 3가지가 필요해!';
+        $('dialog-text').textContent = '내 부탁을 들어줘! 감정 스티커, 마법 돌, 마법 별 3가지를 구해 오면 꼬리가 2개 더 생기는 문어꼬치를 줄게!';
         $('dialog-req').textContent =
           '🏷️ 스티커(' + (state.items.sticker ? 'O' : 'X') + ') · 🪨 돌(' + (state.items.stone ? 'O' : 'X') + ') · ⭐ 별(' + (state.items.star ? 'O' : 'X') + ')';
-        actionBtn.textContent = '✨ 마법 재료 3개 건네기!';
+        actionBtn.textContent = '🍢 부탁 들어주고 문어꼬치 받기!';
       }
     } else if (fid === 'love_dragon') {
-      if (isHelped) {
-        $('dialog-text').textContent = '언니랑 다시 만나서 정말 행복해!';
-        $('dialog-req').textContent = '도움 완료! ✓';
+      if (isHelped || state.loveDragonFollowing || state.loveDragonAlly) {
+        $('dialog-text').textContent = '고마워! 어서 엔젤 드래곤 언니에게 돌아가자!';
+        $('dialog-req').textContent = '동행 중! 💕';
+        actionBtn.classList.add('hidden');
+      } else if (!state.defeatedMonsters.starlight_dragon) {
+        $('dialog-text').textContent = '무서워… 비밀 동굴을 지키는 별빛 드래곤 때문에 밖으로 나갈 수가 없어!';
+        $('dialog-req').textContent = '먼저 옆에 있는 🐉 [별빛 드래곤]을 없애 주세요!';
         actionBtn.classList.add('hidden');
       } else {
-        $('dialog-text').textContent = '음냐… 여기가 어디지…? 몽유병으로 아침에 일어났더니 이상한 숲에 와 버렸어…';
-        $('dialog-req').textContent = '엔젤 드래곤 언니에게 데려다 줄까요?';
-        actionBtn.textContent = '💕 함께 데려가기!';
+        $('dialog-text').textContent = '별빛 드래곤을 물리쳐 줬구나! 이제 엔젤 드래곤 언니가 있는 별숲으로 데려가 줘!';
+        $('dialog-req').textContent = '엔젤 드래곤에게 데려갈까요?';
+        actionBtn.textContent = '💕 비밀 동굴에서 구출하기!';
       }
     } else if (fid === 'angel_dragon') {
       if (isHelped) {
-        $('dialog-text').textContent = '러브 드래곤을 찾아 줘서 고마워! 내가 알려 준 [엔젤 매직 빔]으로 보스를 물리쳐 봐!';
-        $('dialog-req').textContent = '🌟 엔젤 매직 빔 습득 완료! ✓';
+        $('dialog-text').textContent = '러브 드래곤이 너를 따라다니며 도울 거야! 고기를 주면 성체로 자라서 [러브러브 빔]도 쏠 수 있어!';
+        $('dialog-req').textContent = '🌟 엔젤 스타 빔(250) & 러브 드래곤 동행 허락! ✓';
         actionBtn.classList.add('hidden');
       } else if (state.loveDragonFollowing) {
-        $('dialog-text').textContent = '앗! 내 동생 러브 드래곤을 데려왔구나! 정말 고마워! 보답으로 엄청난 기술을 알려 줄게!';
-        $('dialog-req').textContent = '보상: 🌟 엔젤 매직 빔 습득!';
-        actionBtn.textContent = '🌟 기술 배우기!';
+        $('dialog-text').textContent = '내 동생 러브 드래곤을 구해 왔구나! 정말 고마워! [엔젤 스타 빔]을 알려 줄게, 그리고 러브 드래곤도 네 모험을 도와줄 거야!';
+        $('dialog-req').textContent = '보상: 🌟 엔젤 스타 빔 (250 피해) + 💕 러브 드래곤 동료 합류!';
+        actionBtn.textContent = '🌟 허락받고 기술 배우기!';
       } else {
-        $('dialog-text').textContent = '흑흑… 내 동생 러브 드래곤이 없어졌어… 보라빛 별숲 어딘가에 있을 텐데 찾아 주면 엄청난 기술을 알려 줄게!';
-        $('dialog-req').textContent = '별숲 위쪽에서 러브 드래곤을 먼저 만나 보세요!';
+        $('dialog-text').textContent = '내 동생 러브 드래곤이 [비밀 동굴]에 갇혀 있어… 그곳을 지키는 [별빛 드래곤]을 없애고 데려와 줘!';
+        $('dialog-req').textContent = '🕳️ [비밀 동굴]에서 별빛 드래곤을 이기고 러브 드래곤을 구해 오세요!';
         actionBtn.classList.add('hidden');
       }
     }
@@ -710,52 +837,55 @@
     if (!fid) return;
 
     if (fid === 'injured_dragon') {
-      if (!state.items.ervia_herb || !state.items.bandage) {
-        showObtainBanner('아직 에르비아 약초와 테이프 붕대가 부족해요!');
+      if (!state.items.ervia_herb || state.bandages <= 0) {
+        showObtainBanner('에르비아 약초와 붕대 1개가 필요해요!');
         return;
       }
+      state.bandages -= 1;
       state.helpedFriends.injured_dragon = true;
+      state.hasFlySkill = true;
+      state.isFlying = true;
       MagicAudio.questClear();
-      addEvoGauge(200);
-      showObtainBanner('신비의 황금 진화 열매 선물을 얻었습니닷! (+200%) 🎁');
+      addEvoGauge(150);
+      showObtainBanner('다친 용 친구를 치료해 [🪽 날기 기술]을 배웠습니닷! ✨');
     } else if (fid === 'stone_pulse') {
-      if (state.stoneTrustStep === 0) {
-        if ((state.foods.apple || 0) > 0) {
-          state.foods.apple -= 1;
-        }
-        state.stoneTrustStep = 1;
-        MagicAudio.obtain();
-        openFriendDialog('stone_pulse');
-        updateHudAndDock();
-        saveStorage();
+      if (!state.items.acid) {
+        showObtainBanner('에르비아 보석 몬스터를 이겨 [🧪 산성 용액]을 먼저 얻어 오세요!');
         return;
       }
       state.helpedFriends.stone_pulse = true;
       state.items.stone = true;
+      state.bandages += 2;
       MagicAudio.questClear();
-      showObtainBanner('마법 돌을 얻었습니닷! 🪨');
+      showObtainBanner('고마운 스톤 펄스 친구가 [🩹 붕대 2개(+35 HP)]와 [🪨 마법 돌]을 주었어요!');
     } else if (fid === 'octopus_cat') {
       if (!state.items.sticker || !state.items.stone || !state.items.star) {
         showObtainBanner('스티커, 마법 돌, 마법 별 3가지가 모두 필요해요!');
         return;
       }
       state.helpedFriends.octopus_cat = true;
+      state.octoSkewers += 1;
       state.hp = state.maxHp;
       state.stamina = state.maxStamina;
-      addEvoGauge(200);
       MagicAudio.questClear();
-      showObtainBanner('문어 고양이의 축복을 얻었습니닷! (+200% 진화 게이지!) 🐙');
+      showObtainBanner('🍢 [문어꼬치]를 얻었어요! 먹으면 꼬리가 2개 더 생겨요!');
     } else if (fid === 'love_dragon') {
+      if (!state.defeatedMonsters.starlight_dragon) {
+        showObtainBanner('먼저 별빛 드래곤을 없애야 구출할 수 있어요!');
+        return;
+      }
       state.loveDragonFollowing = true;
       MagicAudio.obtain();
-      showObtainBanner('러브 드래곤이 이아호를 따라오기 시작했어요! 💕');
+      showObtainBanner('러브 드래곤을 구출해 별숲의 엔젤 드래곤에게 가고 있어요! 💕');
     } else if (fid === 'angel_dragon' && state.loveDragonFollowing) {
       state.helpedFriends.love_dragon = true;
       state.helpedFriends.angel_dragon = true;
+      state.loveDragonAlly = true;
+      state.loveDragonHp = state.loveDragonMaxHp;
       state.hasAngelBeam = true;
       MagicAudio.questClear();
-      addEvoGauge(150);
-      showObtainBanner('엄청난 기술 [엔젤 매직 빔]을 얻었습니닷! 🌟');
+      addEvoGauge(120);
+      showObtainBanner('🌟 [엔젤 스타 빔] 습득 + 💕 러브 드래곤이 정식 동료가 되었어요! 고기를 먹여 키워 보세요!');
     }
 
     $('modal-dialog').classList.add('hidden');
@@ -774,16 +904,23 @@
       role: template.role,
       hp: template.maxHp,
       maxHp: template.maxHp,
+      atk: template.atk,
       attackMs: template.attackMs,
       attackProgress: 0,
+      attackCount: 0,
+      atkDebuff: 0,
+      boundUntil: 0,
+      statusMsg: '',
       minion: null,
-      summoned66: false,
-      summoned33: false
+      summoned75: false,
+      summoned50: false,
+      summoned25: false
     };
 
     $('modal-battle').classList.remove('hidden');
     renderBattleUi();
     startMonsterAttackLoop();
+    startAllyAttackLoop();
   }
 
   function renderBattleUi() {
@@ -797,10 +934,48 @@
 
     var pct = Math.max(0, Math.round((activeTarget.hp / activeTarget.maxHp) * 100));
     $('battle-monster-hp-fill').style.width = pct + '%';
-    $('battle-monster-hp-text').textContent = activeTarget.hp + ' / ' + activeTarget.maxHp;
+    $('battle-monster-hp-text').textContent = Math.max(0, activeTarget.hp) + ' / ' + activeTarget.maxHp;
+
+    $('battle-hero-hp').textContent = state.hp + '/' + state.maxHp;
+    $('battle-hero-atk').textContent = getPlayerAtk();
 
     $('battle-minion-bar').classList.toggle('hidden', !b.minion);
     $('btn-skill-beam').classList.toggle('hidden', !state.hasAngelBeam);
+
+    var now = Date.now();
+    var isBound = b.boundUntil > now;
+    var statusBar = $('battle-status-bar');
+    if (isBound) {
+      var secs = ((b.boundUntil - now) / 1000).toFixed(1);
+      statusBar.textContent = '🩹 스티커 테이프에 묶여 있어요! ' + secs + '초 동안 공격 불가!';
+      statusBar.classList.remove('hidden');
+      $('battle-tap-hint').textContent = '⛓️ 테이프에 묶여서 공격할 수 없어요!';
+    } else if (b.statusMsg) {
+      statusBar.textContent = b.statusMsg;
+      statusBar.classList.remove('hidden');
+      $('battle-tap-hint').textContent = '👆 몬스터를 터치(클릭)해서 공격!';
+    } else {
+      statusBar.classList.add('hidden');
+      $('battle-tap-hint').textContent = '👆 몬스터를 터치(클릭)해서 공격!';
+    }
+
+    var allyBar = $('battle-ally-bar');
+    if (state.loveDragonAlly) {
+      allyBar.classList.remove('hidden');
+      $('battle-ally-art').innerHTML = MagicArt.getFriendSvg(state.loveDragonAdult ? 'love_dragon_adult' : 'love_dragon', true);
+      $('battle-ally-name').textContent = state.loveDragonAdult
+        ? '💘 성체 러브 드래곤 (HP ' + state.loveDragonHp + '/150 · 공격 35)'
+        : '💕 아기 러브 드래곤 (HP ' + state.loveDragonHp + '/150 · 공격 20)';
+      $('battle-ally-hp-fill').style.width = Math.max(0, Math.round((state.loveDragonHp / state.loveDragonMaxHp) * 100)) + '%';
+      $('battle-ally-hp-text').textContent = state.loveDragonHp + '/' + state.loveDragonMaxHp;
+      $('btn-revive-love').classList.toggle('hidden', state.loveDragonHp > 0);
+      $('btn-skill-lovebeam').classList.toggle('hidden', !state.loveDragonAdult || state.loveDragonHp <= 0);
+    } else {
+      allyBar.classList.add('hidden');
+      $('btn-skill-lovebeam').classList.add('hidden');
+    }
+
+    $('btn-battle-bandage').textContent = '🩹 붕대 x' + state.bandages + ' (+35 HP)';
   }
 
   function startMonsterAttackLoop() {
@@ -812,15 +987,49 @@
         return;
       }
       var b = state.battle;
+      if (b.boundUntil > Date.now()) {
+        renderBattleUi();
+      } else if (b.boundUntil > 0 && b.boundUntil <= Date.now()) {
+        b.boundUntil = 0;
+        renderBattleUi();
+      }
+
       var activeAttackMs = b.minion ? 2400 : b.attackMs;
       b.attackProgress += (stepMs / activeAttackMs) * 100;
       $('battle-attack-fill').style.width = Math.min(100, b.attackProgress) + '%';
 
       if (b.attackProgress >= 100) {
         b.attackProgress = 0;
+        b.attackCount += 1;
         MagicAudio.hurt();
-        state.hp = Math.max(0, state.hp - 1);
+
+        var curId = b.minion ? b.minion.id : b.id;
+        var dmg = b.minion ? (b.minion.atk || 150) : b.atk;
+
+        if (curId === 'ervia_gem') {
+          dmg += 50;
+          b.statusMsg = '🧪 에르비아 보석 몬스터가 산성을 뿜어 +50 추가 피해! (총 ' + dmg + ')';
+        } else if (curId === 'sticker_tape') {
+          b.boundUntil = Date.now() + 3000;
+          b.statusMsg = '🩹 테이프로 이미호를 3초 동안 묶었어요!';
+        } else if (curId === 'starlight_dragon' && b.attackCount % 2 === 0) {
+          dmg = 250;
+          b.statusMsg = '🪽 별빛 드래곤이 날개를 펄럭여 250 피해!';
+        } else if (curId === 'star_monster') {
+          b.atkDebuff = Math.min(150, (b.atkDebuff || 0) + 15);
+          b.statusMsg = '🌙 달 조각 낙하! 내 공격력이 -15 낮아졌어요! (총 -' + b.atkDebuff + ')';
+        } else if (curId === 'boss_angelstar' && b.attackCount % 2 === 0) {
+          dmg = 520;
+          b.statusMsg = '🌍 엔젤스타 몬스터가 지구를 떨어뜨려 520 파괴 피해!';
+        }
+
+        state.hp = Math.max(0, state.hp - dmg);
+        if (state.loveDragonAlly && state.loveDragonHp > 0) {
+          state.loveDragonHp = Math.max(0, state.loveDragonHp - 25);
+        }
+
         updateHudAndDock();
+        renderBattleUi();
         saveStorage();
 
         if (state.hp <= 0) {
@@ -831,6 +1040,16 @@
     }, stepMs);
   }
 
+  function startAllyAttackLoop() {
+    stopAllyAttackLoop();
+    if (!state.loveDragonAlly) return;
+    state.allyTimer = setInterval(function () {
+      if (!state.battle || !state.loveDragonAlly || state.loveDragonHp <= 0) return;
+      var atk = state.loveDragonAdult ? 35 : 20;
+      damageActiveMonster(atk, false, state.loveDragonAdult ? '💖 -' : '💕 -');
+    }, 2200);
+  }
+
   function stopMonsterAttackLoop() {
     if (state.attackTimer) {
       clearInterval(state.attackTimer);
@@ -838,17 +1057,25 @@
     }
   }
 
+  function stopAllyAttackLoop() {
+    if (state.allyTimer) {
+      clearInterval(state.allyTimer);
+      state.allyTimer = null;
+    }
+  }
+
   function endBattle() {
     stopMonsterAttackLoop();
+    stopAllyAttackLoop();
     state.battle = null;
     $('modal-battle').classList.add('hidden');
   }
 
-  function spawnDamageNumber(dmg, isBeam) {
+  function spawnDamageNumber(dmg, prefix) {
     var layer = $('battle-dmg-layer');
     var el = document.createElement('span');
     el.className = 'dmg-pop';
-    el.textContent = (isBeam ? '🌟 -' : '-') + dmg + '!';
+    el.textContent = (prefix || '-') + dmg + '!';
     el.style.left = (35 + Math.random() * 30) + '%';
     el.style.top = (25 + Math.random() * 30) + '%';
     layer.appendChild(el);
@@ -857,7 +1084,7 @@
     }, 660);
   }
 
-  function damageActiveMonster(dmg, isBeam) {
+  function damageActiveMonster(dmg, isBeam, customPrefix) {
     var b = state.battle;
     if (!b) return;
 
@@ -865,7 +1092,7 @@
     art.classList.remove('hit');
     void art.offsetWidth;
     art.classList.add('hit');
-    spawnDamageNumber(dmg, isBeam);
+    spawnDamageNumber(dmg, customPrefix || (isBeam ? '🌟 -' : '-'));
 
     if (b.minion) {
       b.minion.hp -= dmg;
@@ -881,12 +1108,15 @@
 
     // Boss summon mechanic (Page 4 #6: "이때까지 온 몬스터를 소환")
     if (b.id === 'boss_angelstar' && b.hp > 0) {
-      if (!b.summoned66 && b.hp <= b.maxHp * 0.66) {
-        b.summoned66 = true;
-        b.minion = { id: 'ervia_gem', name: '소환된 보석 몬스터', hp: 10, maxHp: 10 };
-      } else if (!b.summoned33 && b.hp <= b.maxHp * 0.33) {
-        b.summoned33 = true;
-        b.minion = { id: 'star_monster', name: '소환된 스타 몬스터', hp: 14, maxHp: 14 };
+      if (!b.summoned75 && b.hp <= b.maxHp * 0.75) {
+        b.summoned75 = true;
+        b.minion = { id: 'ervia_gem', name: '소환된 보석 몬스터', hp: 250, maxHp: 250, atk: 240 };
+      } else if (!b.summoned50 && b.hp <= b.maxHp * 0.50) {
+        b.summoned50 = true;
+        b.minion = { id: 'sticker_tape', name: '소환된 스티커 몬스터', hp: 360, maxHp: 360, atk: 156 };
+      } else if (!b.summoned25 && b.hp <= b.maxHp * 0.25) {
+        b.summoned25 = true;
+        b.minion = { id: 'star_monster', name: '소환된 스타 몬스터', hp: 1200, maxHp: 1200, atk: 150 };
       }
     }
 
@@ -899,26 +1129,30 @@
   }
 
   function handleMonsterVictory(mid) {
-    var mon = MONSTERS[mid];
     endBattle();
     MagicAudio.questClear();
     state.defeatedMonsters[mid] = (state.defeatedMonsters[mid] || 0) + 1;
 
     if (mid === 'ervia_gem') {
       state.items.ervia_herb = true;
+      state.items.acid = true;
       state.foods.meat = (state.foods.meat || 0) + 1;
-      addEvoGauge(50);
-      showObtainBanner('에르비아 약초와 고기를 얻었습니닷! 🌿🍖');
+      addEvoGauge(60);
+      showObtainBanner('에르비아 약초, 🧪 산성 용액, 고기를 얻었습니닷! 🌿🍖');
     } else if (mid === 'sticker_tape') {
       state.items.sticker = true;
-      state.items.bandage = true;
+      state.bandages += 1;
       state.foods.apple = (state.foods.apple || 0) + 1;
-      addEvoGauge(60);
-      showObtainBanner('감정 스티커와 테이프 붕대를 얻었습니닷! 🏷️🩹');
+      addEvoGauge(70);
+      showObtainBanner('감정 스티커와 🩹 붕대 1개를 얻었습니닷! 🏷️🩹');
+    } else if (mid === 'starlight_dragon') {
+      state.bandages += 2;
+      addEvoGauge(80);
+      showObtainBanner('별빛 드래곤 격파! 🩹 붕대 2개 획득! 이제 비밀 동굴의 러브 드래곤을 구하세요! 💕');
     } else if (mid === 'star_monster') {
       state.items.star = true;
       state.foods.meat = (state.foods.meat || 0) + 1;
-      addEvoGauge(90);
+      addEvoGauge(110);
       showObtainBanner('마법 별을 얻었습니닷! ⭐');
     } else if (mid === 'boss_angelstar') {
       state.bossDefeated = true;
@@ -936,7 +1170,7 @@
     if (!state.battle) return;
     if (state.stamina < 25) {
       MagicAudio.hurt();
-      showObtainBanner('체력이 없어서 뛰지 못해 도망갈 수 없어요! 💦');
+      showObtainBanner('체력이 없어서 뛰지 못해 도망을 못 가요! 💦');
       return;
     }
     state.stamina -= 25;
@@ -973,11 +1207,13 @@
     Object.keys(FRIENDS).forEach(function (fid) {
       var fr = FRIENDS[fid];
       var done = !!state.helpedFriends[fid];
+      var artKey = (fid === 'love_dragon' && state.loveDragonAdult) ? 'love_dragon_adult' : fid;
+      var title = (fid === 'love_dragon' && state.loveDragonAdult) ? '성체 러브 드래곤' : fr.name;
       var div = document.createElement('div');
       div.className = 'book-item' + (done ? ' cleared' : '');
       div.innerHTML =
-        '<div class="book-art">' + MagicArt.getFriendSvg(fid, done) + '</div>' +
-        '<div><strong>' + fr.name + '</strong></div>' +
+        '<div class="book-art">' + MagicArt.getFriendSvg(artKey, done) + '</div>' +
+        '<div><strong>' + title + '</strong></div>' +
         '<div>' + (done ? '도움 완료 ✓' : fr.desc) + '</div>';
       fGrid.appendChild(div);
     });
@@ -992,6 +1228,7 @@
       div.innerHTML =
         '<div class="book-art">' + MagicArt.getMonsterSvg(mid) + '</div>' +
         '<div><strong>' + mon.name + '</strong></div>' +
+        '<div>HP ' + mon.maxHp + ' · 공격 ' + mon.atk + '</div>' +
         '<div>' + (cnt > 0 ? cnt + '번 승리 ✓' : mon.dropLabel) + '</div>';
       mGrid.appendChild(div);
     });
@@ -1001,24 +1238,26 @@
 
   function openHintModal() {
     var msg = '';
-    if (!state.items.ervia_herb) {
-      msg = '🌸 [햇살 초원]에서 에르비아 보석 몬스터를 터치해 이기면 "에르비아 약초"를 얻을 수 있어요!';
+    if (!state.items.ervia_herb || !state.items.acid) {
+      msg = '🌸 [햇살 초원]에서 에르비아 보석 몬스터(HP 250)를 이기면 "약초"와 "🧪 산성 용액"을 얻어요!';
     } else if (!state.helpedFriends.stone_pulse) {
-      msg = '🌸 [햇살 초원] 아래쪽 "스톤 펄스 친구"에게 사과를 선물하며 친해져 보세요!';
-    } else if (!state.items.sticker || !state.items.bandage) {
-      msg = '🔮 [보라빛 별숲]에서 스티커 테이프 몬스터를 이기면 "감정 스티커"와 "테이프 붕대"를 얻어요!';
+      msg = '🌸 [햇살 초원] 아래쪽 "스톤 펄스 친구"의 상반신 돌을 산성 용액으로 녹여 붕대와 마법 돌을 받으세요!';
     } else if (!state.helpedFriends.injured_dragon) {
-      msg = '🌸 [햇살 초원]의 "다친 용 친구"에게 약초와 붕대로 치료해 주면 엄청난 선물을 받아요!';
-    } else if (!state.helpedFriends.angel_dragon) {
-      msg = '🔮 [보라빛 별숲] 위쪽의 "러브 드래곤"을 데리고 아래쪽 "엔젤 드래곤"에게 가 보세요!';
+      msg = '🌸 [햇살 초원]의 "다친 용 친구"를 약초와 붕대로 치료해 주면 [🪽 날기 기술]을 배워요!';
+    } else if (!state.items.sticker) {
+      msg = '🔮 [보라빛 별숲]에서 스티커 테이프 몬스터를 이기면 "감정 스티커"와 "🩹 붕대"를 얻어요!';
+    } else if (!state.defeatedMonsters.starlight_dragon || !state.helpedFriends.angel_dragon) {
+      msg = '🕳️ [비밀 동굴]의 "별빛 드래곤"을 물리쳐 "러브 드래곤"을 구한 뒤 [엔젤 드래곤]에게 데려가세요!';
+    } else if (!state.loveDragonAdult) {
+      msg = '🍖 아래 도구 창에서 [러브 드래곤 성장]을 눌러 고기를 주면 [성체 러브 드래곤(러브러브 빔)]이 돼요!';
     } else if (!state.items.star) {
-      msg = '🌙 [달빛 성소]의 "스타 몬스터"를 물리쳐서 "마법 별"을 얻어 보세요!';
+      msg = '🌙 [달빛 성소]의 "스타 몬스터(HP 4500)"를 물리쳐서 "마법 별"을 얻어 보세요!';
     } else if (!state.helpedFriends.octopus_cat) {
-      msg = '🔮 [보라빛 별숲]의 "문어 고양이 친구"에게 스티커, 돌, 별 3가지를 전해 주세요!';
+      msg = '🔮 [보라빛 별숲]의 "문어 고양이 친구"에게 3가지를 전해주면 꼬리 +2개 [🍢 문어꼬치]를 줘요!';
     } else if (!state.bossDefeated) {
-      msg = '🌙 [달빛 성소]에서 최종 보스 "엔젤스타 몬스터"에게 엔젤 매직 빔을 쏴 보세요!';
+      msg = '🌙 [달빛 성소]에서 최종 보스 "엔젤스타 몬스터(HP 7500)"에게 빔을 쏴 보세요!';
     } else if (state.level < 20) {
-      msg = '🍎🍖 사과와 고기를 먹고 "✨ 진화하기!"를 눌러 꼬리 20개(20미호)를 완성해 보세요!';
+      msg = '🍎🍖 음식이나 문어꼬치를 먹고 "✨ 진화하기!"를 눌러 20미호를 완성해 보세요!';
     } else {
       msg = '🎉 모든 모험을 완수했어요! 랭킹에 기록을 남겨 친구들과 공유해 보세요!';
     }
@@ -1112,7 +1351,7 @@
     homeHealTimer = setInterval(function () {
       if (!$('screen-game').classList.contains('hidden') && state.zone === 'home' && !state.battle) {
         if (state.hp < state.maxHp || state.stamina < state.maxStamina) {
-          state.hp = Math.min(state.maxHp, state.hp + 1);
+          state.hp = Math.min(state.maxHp, state.hp + 150);
           state.stamina = Math.min(state.maxStamina, state.stamina + 15);
           updateHudAndDock();
         }
@@ -1140,7 +1379,7 @@
 
     document.addEventListener('keydown', function (e) {
       if ($('screen-game').classList.contains('hidden') || state.battle) return;
-      var step = state.isRunning ? 8 : 4.5;
+      var step = state.isFlying ? 9.5 : (state.isRunning ? 8 : 4.5);
       if (e.key === 'ArrowLeft' || e.key === 'a') moveFoxTo(state.posX - step, state.posY);
       else if (e.key === 'ArrowRight' || e.key === 'd') moveFoxTo(state.posX + step, state.posY);
       else if (e.key === 'ArrowUp' || e.key === 'w') moveFoxTo(state.posX, state.posY - step);
@@ -1156,26 +1395,57 @@
       updateHudAndDock();
     });
 
+    $('btn-fly-toggle').addEventListener('click', function () {
+      if (!state.hasFlySkill) return;
+      state.isFlying = !state.isFlying;
+      updateHudAndDock();
+    });
+
     $('btn-eat').addEventListener('click', startEating);
+    $('btn-skewer').addEventListener('click', eatOctoSkewer);
+    $('btn-feed-love').addEventListener('click', feedLoveDragonToAdult);
+    $('btn-use-bandage').addEventListener('click', function () { useBandageHeal(false); });
+    $('btn-battle-bandage').addEventListener('click', function () { useBandageHeal(false); });
+    $('btn-revive-love').addEventListener('click', function () { useBandageHeal(true); });
     $('btn-evolve').addEventListener('click', handleEvolve);
 
     $('battle-monster-btn').addEventListener('click', function () {
       if (!state.battle) return;
+      if (state.battle.boundUntil > Date.now()) {
+        MagicAudio.hurt();
+        showObtainBanner('🩹 테이프에 묶여서 3초 동안 공격할 수 없어요!');
+        return;
+      }
       MagicAudio.hit();
-      var atk = 2 + Math.floor(state.level / 2);
-      damageActiveMonster(atk, false);
+      damageActiveMonster(getPlayerAtk(), false);
     });
 
     $('btn-skill-beam').addEventListener('click', function () {
       if (!state.battle || !state.hasAngelBeam || state.beamCooldown) return;
+      if (state.battle.boundUntil > Date.now()) {
+        MagicAudio.hurt();
+        return;
+      }
       state.beamCooldown = true;
       $('btn-skill-beam').disabled = true;
       MagicAudio.beam();
-      damageActiveMonster(12 + state.level, true);
+      damageActiveMonster(250, true, '🌟 -');
       setTimeout(function () {
         state.beamCooldown = false;
         $('btn-skill-beam').disabled = false;
-      }, 2800);
+      }, 2500);
+    });
+
+    $('btn-skill-lovebeam').addEventListener('click', function () {
+      if (!state.battle || !state.loveDragonAdult || state.loveDragonHp <= 0 || state.loveBeamCooldown) return;
+      state.loveBeamCooldown = true;
+      $('btn-skill-lovebeam').disabled = true;
+      MagicAudio.beam();
+      damageActiveMonster(55, true, '💘 -');
+      setTimeout(function () {
+        state.loveBeamCooldown = false;
+        $('btn-skill-lovebeam').disabled = false;
+      }, 2200);
     });
 
     $('btn-flee').addEventListener('click', handleFlee);

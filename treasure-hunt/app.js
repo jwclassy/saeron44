@@ -23,10 +23,18 @@
     valley: {
       id: 'valley',
       name: '🔥 붉은 늑대 계곡',
-      desc: '강력한 괴물 케르라가 버티고 있지만 좋은 도구를 주는 곳이에요.',
-      story: '으스스한 붉은 늑대 계곡이에요! 케르라를 이기면 멋진 무기와 갑옷을 얻어요!',
+      desc: '강력한 괴물 케르라와 보석을 노리는 흑마법사가 사는 곳이에요.',
+      story: '붉은 늑대 계곡이에요! 케르라와 흑마법사에게 도전해 흑마법을 배워 보세요!',
       monsterId: 'kera',
       chestTier: 'silver'
+    },
+    underworld: {
+      id: 'underworld',
+      name: '🌋 저승 봉인의 제단',
+      desc: '킹콩이 죽음의 낫을 지키는 전설의 제단! 이기면 보석 50개와 왕관을 줘요!',
+      story: '저승 봉인의 제단이에요! 킹콩을 이겨 킹콩의 왕관을 얻고 죽음의 낫 봉인을 푸세요!',
+      monsterId: 'kingkong',
+      chestTier: 'gold'
     },
     shrine: {
       id: 'shrine',
@@ -50,6 +58,17 @@
       keyDrop: 'copper',
       keyName: '구리 열쇠'
     },
+    eyeball: {
+      id: 'eyeball',
+      name: '눈박이',
+      role: '화풀이를 한다! 이기면 소원을 들어준다 (5승 시 비밀의 칼!)',
+      maxHp: 28,
+      atk: 4,
+      attackMs: 2300,
+      gemDrop: 3,
+      keyDrop: 'copper',
+      keyName: '구리 열쇠'
+    },
     kera: {
       id: 'kera',
       name: '케르라',
@@ -60,6 +79,28 @@
       gemDrop: 4,
       keyDrop: 'silver',
       keyName: '은 열쇠'
+    },
+    dark_mage: {
+      id: 'dark_mage',
+      name: '흑마법사',
+      role: '흑마법으로 보석을 가져간다! 이기면 마법을 알려준다!',
+      maxHp: 44,
+      atk: 5,
+      attackMs: 2400,
+      gemDrop: 5,
+      keyDrop: 'silver',
+      keyName: '은 열쇠'
+    },
+    kingkong: {
+      id: 'kingkong',
+      name: '킹콩',
+      role: '봉인된 죽음의 낫을 지킨다! 지면 보석 50개 & 킹콩의 왕관!',
+      maxHp: 68,
+      atk: 6,
+      attackMs: 2100,
+      gemDrop: 50,
+      keyDrop: 'gold',
+      keyName: '황금 열쇠'
     },
     dragon: {
       id: 'dragon',
@@ -82,6 +123,9 @@
     { q: '보물을 모두 찾기 위해 열쇠를 누르면 무엇을 열 수 있나요?', choices: ['보물 상자', '냉장고', '우산'], ans: 0 },
     { q: '신화 등급 무기와 갑옷을 얻을 수 있는 최종 보스 몬스터는?', choices: ['케르', '드레곤', '수호'], ans: 1 },
     { q: '실패해서 HP가 모두 닳았을 때, 더 강해져서 다시 시작하는 기능은?', choices: ['환생', '낮잠', '숨바꼭질'], ans: 0 },
+    { q: '눈박이를 5번 이기면 사용할 수 있는 번개 무기는 무엇일까요?', choices: ['비밀의 칼', '나무 숟가락', '얼음 방패'], ans: 0 },
+    { q: '봉인된 죽음의 낫을 지키며 지면 보석 50개를 주는 몬스터는?', choices: ['킹콩', '케르', '눈박이'], ans: 0 },
+    { q: '흑마법사를 이기면 보상으로 무엇을 얻을 수 있나요?', choices: ['흑마법 기술', '낚시대', '모자'], ans: 0 },
     { q: '7 × 8은 얼마일까요?', choices: ['54', '56', '64'], ans: 1 }
   ];
 
@@ -164,6 +208,13 @@
     consumables: { kit: 1, potion: 0 },
     hasCrown: false,
     bossDefeated: false,
+    eyeballWins: 0,
+    hasDarkMagic: false,
+    hasKingKongCrown: false,
+    hasDeathScythe: false,
+    secretSwordUnlocked: false,
+    darkMagicCd: false,
+    lightningCd: false,
     weaponUpgrade: 0,
     armorUpgrade: 0,
     zoneGems: [],
@@ -196,6 +247,11 @@
       if (p.consumables) state.consumables = p.consumables;
       if (typeof p.hasCrown === 'boolean') state.hasCrown = p.hasCrown;
       if (typeof p.bossDefeated === 'boolean') state.bossDefeated = p.bossDefeated;
+      if (typeof p.eyeballWins === 'number') state.eyeballWins = p.eyeballWins;
+      if (typeof p.hasDarkMagic === 'boolean') state.hasDarkMagic = p.hasDarkMagic;
+      if (typeof p.hasKingKongCrown === 'boolean') state.hasKingKongCrown = p.hasKingKongCrown;
+      if (typeof p.hasDeathScythe === 'boolean') state.hasDeathScythe = p.hasDeathScythe;
+      if (typeof p.secretSwordUnlocked === 'boolean') state.secretSwordUnlocked = p.secretSwordUnlocked;
       if (typeof p.weaponUpgrade === 'number') state.weaponUpgrade = p.weaponUpgrade;
       if (typeof p.armorUpgrade === 'number') state.armorUpgrade = p.armorUpgrade;
       if (Array.isArray(p.leaderboard) && p.leaderboard.length) state.leaderboard = p.leaderboard;
@@ -217,11 +273,24 @@
         consumables: state.consumables,
         hasCrown: state.hasCrown,
         bossDefeated: state.bossDefeated,
+        eyeballWins: state.eyeballWins,
+        hasDarkMagic: state.hasDarkMagic,
+        hasKingKongCrown: state.hasKingKongCrown,
+        hasDeathScythe: state.hasDeathScythe,
+        secretSwordUnlocked: state.secretSwordUnlocked,
         weaponUpgrade: state.weaponUpgrade,
         armorUpgrade: state.armorUpgrade,
         leaderboard: state.leaderboard
       }));
     } catch (e) {}
+  }
+
+  function getEquippedWeapon() {
+    var equipped = null;
+    state.tools.forEach(function (t) {
+      if (t.kind === 'weapon' && t.equipped) equipped = t;
+    });
+    return equipped;
   }
 
   function getAttackPower() {
@@ -300,8 +369,9 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tool-chip' + (t.equipped ? ' equipped' : '');
-      var statTxt = t.kind === 'weapon' ? '공격+' + t.power : (t.kind === 'armor' ? '방어+' + t.def : '보물 왕관');
-      btn.textContent = (t.equipped ? '✓ ' : '') + t.name + ' (' + statTxt + ')';
+      var statTxt = t.kind === 'weapon' ? '공격+' + t.power : (t.kind === 'armor' ? '방어+' + t.def : '봉인 해제/보물 왕관');
+      var artPrefix = t.artKey ? TreasureArt.getImageHtml(t.artKey, t.name) : '';
+      btn.innerHTML = artPrefix + '<span>' + (t.equipped ? '✓ ' : '') + escapeHtml(t.name) + ' (' + statTxt + ')</span>';
       btn.addEventListener('click', function () {
         Sfx.pop();
         if (t.kind === 'weapon' || t.kind === 'armor') {
@@ -349,6 +419,8 @@
       state.zoneGems = [{ uid: 'cg1', x: 24, y: 36 }, { uid: 'cg2', x: 52, y: 76 }];
     } else if (zoneId === 'valley') {
       state.zoneGems = [{ uid: 'vg1', x: 20, y: 74 }, { uid: 'vg2', x: 82, y: 74 }];
+    } else if (zoneId === 'underworld') {
+      state.zoneGems = [{ uid: 'ug1', x: 18, y: 74 }, { uid: 'ug2', x: 52, y: 78 }];
     } else {
       state.zoneGems = [{ uid: 'sg1', x: 22, y: 76 }];
     }
@@ -436,13 +508,49 @@
       addEntity(box, 'npc-node', 'suho', '수호 (치료사 💬)', 34, 34, function () { openSuhoModal(); });
       addEntity(box, 'monster-node', 'ker', '케르 (사냥 ⚔️)', 74, 34, function () { startBattle('ker'); });
     } else if (state.zone === 'cave') {
-      addEntity(box, 'npc-node', 'devil_boy', '악마 소년 (퀴즈 ❓)', 68, 36, function () { openDevilQuiz(); });
-      addEntity(box, 'monster-node', 'ker', '동굴 케르 ⚔️', 34, 58, function () { startBattle('ker'); });
+      addEntity(box, 'npc-node', 'devil_boy', '악마 소년 (퀴즈 ❓)', 68, 34, function () { openDevilQuiz(); });
+      addEntity(box, 'monster-node', 'ker', '동굴 케르 ⚔️', 28, 58, function () { startBattle('ker'); });
+      addEntity(box, 'monster-node', 'eyeball', '눈박이 (' + state.eyeballWins + '/5승 ⚔️)', 50, 32, function () { startBattle('eyeball'); });
     } else if (state.zone === 'valley') {
-      addEntity(box, 'monster-node', 'kera', '케르라 (강한 괴물 ⚔️)', 64, 40, function () { startBattle('kera'); });
+      addEntity(box, 'monster-node', 'kera', '케르라 (강한 괴물 ⚔️)', 34, 38, function () { startBattle('kera'); });
+      addEntity(box, 'monster-node', 'dark_mage', '흑마법사 (마법 도전 🔮)', 74, 38, function () { startBattle('dark_mage'); });
+    } else if (state.zone === 'underworld') {
+      addEntity(box, 'npc-node', 'death_scythe', state.hasDeathScythe ? '죽음의 낫 (봉인 해제됨 ✓)' : (state.hasKingKongCrown ? '죽음의 낫 (봉인 풀기 ✨)' : '죽음의 낫 (봉인 🔒)'), 28, 36, function () { tryUnsealScythe(); });
+      addEntity(box, 'monster-node boss-node', 'kingkong', '킹콩 (보석 50개 & 왕관 👑)', 66, 38, function () { startBattle('kingkong'); }, true);
     } else if (state.zone === 'shrine') {
       addEntity(box, 'monster-node boss-node', 'dragon', '드레곤 (최종 보스 🐉)', 64, 38, function () { startBattle('dragon'); }, true);
     }
+  }
+
+  function tryUnsealScythe() {
+    if (state.hasDeathScythe) {
+      showToast('✨ 이미 [죽음의 낫]을 얻어 가방에 보관 중이에요!');
+      return;
+    }
+    if (!state.hasKingKongCrown) {
+      Sfx.hurt();
+      showToast('🔒 저승에 봉인된 낫이에요! 킹콩을 이겨 [킹콩의 왕관]을 얻어야 봉인을 풀 수 있어요!');
+      setStory('죽음의 낫은 저승에 봉인되어 있어요. 먼저 옆에 있는 킹콩을 물리쳐 보세요!');
+      return;
+    }
+    Sfx.fanfare();
+    state.hasDeathScythe = true;
+    addUniqueTool({
+      rarity: '전설',
+      name: '죽음의 낫',
+      kind: 'weapon',
+      power: 24,
+      score: 10,
+      artKey: 'death_scythe'
+    });
+    state.tools.forEach(function (t) {
+      if (t.kind === 'weapon') t.equipped = (t.name === '죽음의 낫');
+    });
+    showToast('⚡ [킹콩의 왕관]으로 봉인을 풀어 최강 무기 [죽음의 낫](공격+24)을 얻었어요!');
+    setStory('죽음의 낫 봉인을 풀고 장착했어요! 이제 어떤 보스든 맞설 수 있어요!');
+    renderWorldEntities();
+    updateHudAndBag();
+    saveStorage();
   }
 
   function addEntity(parent, cls, artKey, label, x, y, onClick, isBoss) {
@@ -474,9 +582,12 @@
       atk: tmpl.atk,
       attackMs: tmpl.attackMs,
       attackProgress: 0,
+      stolenGems: 0,
       petHealedOnce: false,
       dying: false
     };
+    state.darkMagicCd = false;
+    state.lightningCd = false;
 
     $('battle-monster-name').textContent = tmpl.name;
     $('battle-monster-role').textContent = tmpl.role;
@@ -484,6 +595,8 @@
     $('battle-xx-overlay').classList.add('hidden');
     $('battle-smoke-overlay').classList.add('hidden');
     $('battle-pet-alert').classList.add('hidden');
+    $('btn-battle-darkmagic').disabled = false;
+    $('btn-battle-lightning').disabled = false;
     $('modal-battle').classList.remove('hidden');
     renderBattleHp();
 
@@ -498,6 +611,12 @@
         b.attackProgress = 0;
         var dmg = Math.max(1, b.atk - getDefensePower());
         state.hp = Math.max(0, state.hp - dmg);
+        if (b.id === 'dark_mage' && state.gems > 0) {
+          var take = Math.min(2, state.gems);
+          state.gems -= take;
+          b.stolenGems += take;
+          showToast('🔮 흑마법사가 흑마법으로 보석 ' + take + '개를 가져갔어요! 이기면 되찾아요!');
+        }
         Sfx.hurt();
 
         // Hayangi auto-heal when HP <= 25%
@@ -527,6 +646,11 @@
     $('battle-monster-hp-text').textContent = Math.max(0, b.hp) + '/' + b.maxHp;
     $('battle-hero-hp-fill').style.width = Math.max(0, Math.round((state.hp / state.maxHp) * 100)) + '%';
     $('battle-hero-hp-text').textContent = state.hp + '/' + state.maxHp;
+
+    var eq = getEquippedWeapon();
+    var hasSecretEquipped = !!(eq && eq.lightning);
+    $('btn-battle-darkmagic').classList.toggle('hidden', !state.hasDarkMagic);
+    $('btn-battle-lightning').classList.toggle('hidden', !hasSecretEquipped);
   }
 
   function closeBattle() {
@@ -538,13 +662,16 @@
     $('modal-battle').classList.add('hidden');
   }
 
-  function attackBattleMonster() {
+  function dealMonsterDamage(dmg, tagPrefix, resetGauge) {
     var b = state.battle;
     if (!b || b.dying) return;
 
     Sfx.hit();
-    var dmg = getAttackPower();
     b.hp -= dmg;
+    if (resetGauge) {
+      b.attackProgress = 0;
+      $('battle-attack-fill').style.width = '0%';
+    }
 
     var art = $('battle-monster-art');
     art.classList.remove('hit');
@@ -554,7 +681,7 @@
     var layer = $('battle-dmg-layer');
     var pop = document.createElement('span');
     pop.className = 'dmg-pop';
-    pop.textContent = '-' + dmg + '!';
+    pop.textContent = (tagPrefix || '-') + dmg + '!';
     pop.style.left = (35 + Math.random() * 30) + '%';
     pop.style.top = (25 + Math.random() * 30) + '%';
     layer.appendChild(pop);
@@ -564,15 +691,19 @@
       b.hp = 0;
       b.dying = true;
       renderBattleHp();
-      playDefeatAnimation(b.id);
+      playDefeatAnimation(b.id, b.stolenGems || 0);
       return;
     }
 
     renderBattleHp();
   }
 
+  function attackBattleMonster() {
+    dealMonsterDamage(getAttackPower(), '-', false);
+  }
+
   // Page 2 Doodle Animation: X_X eyes -> Smoke puff!
-  function playDefeatAnimation(monsterId) {
+  function playDefeatAnimation(monsterId, stolenGems) {
     $('battle-xx-overlay').classList.remove('hidden');
     Sfx.poof();
     setTimeout(function () {
@@ -582,14 +713,14 @@
 
     setTimeout(function () {
       closeBattle();
-      handleMonsterDefeated(monsterId);
+      handleMonsterDefeated(monsterId, stolenGems);
     }, 950);
   }
 
-  function handleMonsterDefeated(mid) {
+  function handleMonsterDefeated(mid, stolenGems) {
     var tmpl = MONSTERS[mid];
     state.hunts += 1;
-    state.gems += tmpl.gemDrop;
+    state.gems += tmpl.gemDrop + (stolenGems || 0);
     state.keys[tmpl.keyDrop] = (state.keys[tmpl.keyDrop] || 0) + 1;
     state.level = 1 + Math.floor(state.hunts / 3);
     Sfx.fanfare();
@@ -599,6 +730,48 @@
       addUniqueTool({ rarity: '희귀', name: '케르라의 강철 방패', kind: 'armor', def: 3, score: 3 });
       showToast('케르라 처치! ' + tmpl.keyName + ' + 강철 방패 + 💎' + tmpl.gemDrop + '개!');
       setStory('못된 괴물 케르라를 물리치고 멋진 방패와 열쇠를 얻었어요!');
+    } else if (mid === 'eyeball') {
+      state.eyeballWins += 1;
+      var unlockedSecretNow = false;
+      if (state.eyeballWins >= 5 && !state.secretSwordUnlocked) {
+        state.secretSwordUnlocked = true;
+        unlockedSecretNow = true;
+        addUniqueTool({
+          rarity: '전설',
+          name: '비밀의 칼',
+          kind: 'weapon',
+          power: 15,
+          score: 7,
+          artKey: 'secret_sword',
+          lightning: true
+        });
+        state.tools.forEach(function (t) {
+          if (t.kind === 'weapon') t.equipped = (t.name === '비밀의 칼');
+        });
+      }
+      renderWorldEntities();
+      openWishModal(unlockedSecretNow);
+    } else if (mid === 'dark_mage') {
+      var firstMagic = !state.hasDarkMagic;
+      state.hasDarkMagic = true;
+      var backMsg = stolenGems ? ' (빼앗긴 보석 ' + stolenGems + '개도 되찾음!)' : '';
+      showToast(firstMagic
+        ? '🔮 흑마법사 격파! [흑마법 발사!] 기술을 배웠어요!' + backMsg
+        : '흑마법사 격파! 💎+' + tmpl.gemDrop + '개 + 은 열쇠!' + backMsg);
+      setStory('흑마법사를 이겨 자기의 흑마법을 전수받았어요! 전투에서 [🔮 흑마법 발사!]를 써 보세요!');
+    } else if (mid === 'kingkong') {
+      state.hasKingKongCrown = true;
+      addUniqueTool({
+        rarity: '전설',
+        name: '킹콩의 왕관',
+        kind: 'crown',
+        power: 0,
+        score: 8,
+        artKey: 'kingkong_crown'
+      });
+      renderWorldEntities();
+      showToast('👑 킹콩 격파! 보석 💎50개 + [킹콩의 왕관] 획득! 이제 죽음의 낫 봉인을 풀 수 있어요!');
+      setStory('킹콩을 이겨 보석 50개와 킹콩의 왕관을 얻었어요! 옆에 봉인된 [죽음의 낫]을 터치해 보세요!');
     } else if (mid === 'dragon') {
       state.bossDefeated = true;
       state.hasCrown = true;
@@ -615,6 +788,35 @@
     saveStorage();
   }
 
+  function openWishModal(unlockedSecretNow) {
+    $('wish-art').innerHTML = TreasureArt.getImageHtml('eyeball', '눈박이');
+    $('wish-desc').textContent = unlockedSecretNow
+      ? '👁️ 눈박이를 5번이나 이겼어요! 번개 능력이 담긴 [⚡ 비밀의 칼]을 얻고 소원도 1가지 들어줘요!'
+      : '👁️ 눈박이를 이겼어요! (현재 ' + state.eyeballWins + '/5승 — 5번 이기면 [비밀의 칼] 해금!) 소원 1가지를 골라 보세요!';
+    var box = $('wish-choices');
+    box.innerHTML = '';
+    var wishes = [
+      { label: '💎 보석 +6개 받기', run: function () { state.gems += 6; showToast('💎 소원으로 보석 +6개를 얻었어요!'); } },
+      { label: '🗝️ 은 열쇠 +1개 받기', run: function () { state.keys.silver = (state.keys.silver || 0) + 1; showToast('🗝️ 소원으로 은 열쇠 +1개를 얻었어요!'); } },
+      { label: '❤️ HP 전체 회복 & 최대 HP +4', run: function () { state.maxHp += 4; state.hp = state.maxHp; showToast('❤️ 최대 HP가 +4 늘어나고 모두 회복됐어요!'); } }
+    ];
+    wishes.forEach(function (w) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-primary small';
+      btn.textContent = w.label;
+      btn.addEventListener('click', function () {
+        w.run();
+        Sfx.fanfare();
+        $('modal-wish').classList.add('hidden');
+        updateHudAndBag();
+        saveStorage();
+      });
+      box.appendChild(btn);
+    });
+    $('modal-wish').classList.remove('hidden');
+  }
+
   function addUniqueTool(item) {
     var exists = state.tools.some(function (t) { return t.name === item.name; });
     if (!exists) {
@@ -624,6 +826,8 @@
         kind: item.kind,
         power: item.power || 0,
         def: item.def || 0,
+        artKey: item.artKey || '',
+        lightning: !!item.lightning,
         equipped: false
       });
       if (item.kind === 'crown') state.hasCrown = true;
@@ -771,6 +975,14 @@
       row.appendChild(btn);
       list.appendChild(row);
     });
+
+    var lockedRow = document.createElement('div');
+    lockedRow.className = 'shop-row locked-row';
+    lockedRow.innerHTML =
+      '<span><strong>👑 킹콩의 왕관</strong></span>' +
+      '<span class="shop-locked-tag">살 수 없다! (킹콩을 이겨 획득)</span>';
+    list.appendChild(lockedRow);
+
     $('modal-shop').classList.remove('hidden');
   }
 
@@ -821,10 +1033,12 @@
     var msg = '';
     if ((state.keys.copper || 0) === 0 && state.hunts === 0) {
       msg = '🌲 [신비의 숲]에서 케르를 사냥하면 구리 열쇠와 보석을 얻을 수 있어요!';
-    } else if ((state.keys.copper || 0) > 0 || (state.keys.silver || 0) > 0 || (state.keys.gold || 0) > 0) {
-      msg = '🔑 열쇠를 가지고 있어요! [열쇠로 상자 열기] 버튼을 눌러 보물과 무기를 뽑아 보세요!';
-    } else if (state.hp < 15) {
-      msg = '🩺 숲의 치료사 [수호]에게 보석 3개를 주면 상처를 모두 치료해 줘요!';
+    } else if (!state.secretSwordUnlocked) {
+      msg = '🪨 [수수께끼 동굴]의 눈박이를 5번 이기면 소원과 함께 번개 무기 [비밀의 칼]을 얻어요! (현재 ' + state.eyeballWins + '/5승)';
+    } else if (!state.hasDarkMagic) {
+      msg = '🔥 [붉은 늑대 계곡]에서 흑마법사를 이기면 강력한 [🔮 흑마법 발사!] 기술을 배울 수 있어요!';
+    } else if (!state.hasKingKongCrown || !state.hasDeathScythe) {
+      msg = '🌋 [저승 봉인의 제단]에서 킹콩을 이겨 보석 50개와 [킹콩의 왕관]을 얻은 뒤, [죽음의 낫] 봉인을 풀어 보세요!';
     } else if (!state.bossDefeated) {
       msg = '🐉 [지도]에서 [드레곤 보물 신전]으로 가면 최종 보스 드레곤에게 도전할 수 있어요!';
     } else {
@@ -953,6 +1167,27 @@
 
     $('btn-battle-attack').addEventListener('click', attackBattleMonster);
     $('battle-monster-btn').addEventListener('click', attackBattleMonster);
+    $('btn-battle-darkmagic').addEventListener('click', function () {
+      if (!state.battle || state.battle.dying || !state.hasDarkMagic || state.darkMagicCd) return;
+      state.darkMagicCd = true;
+      $('btn-battle-darkmagic').disabled = true;
+      dealMonsterDamage(getAttackPower() * 2 + 8, '🔮 -', false);
+      setTimeout(function () {
+        state.darkMagicCd = false;
+        if ($('btn-battle-darkmagic')) $('btn-battle-darkmagic').disabled = false;
+      }, 3500);
+    });
+    $('btn-battle-lightning').addEventListener('click', function () {
+      var eq = getEquippedWeapon();
+      if (!state.battle || state.battle.dying || !eq || !eq.lightning || state.lightningCd) return;
+      state.lightningCd = true;
+      $('btn-battle-lightning').disabled = true;
+      dealMonsterDamage(getAttackPower() * 2 + 12, '⚡ -', true);
+      setTimeout(function () {
+        state.lightningCd = false;
+        if ($('btn-battle-lightning')) $('btn-battle-lightning').disabled = false;
+      }, 3000);
+    });
     $('btn-battle-heal').addEventListener('click', function () {
       if (state.consumables.potion > 0) useConsumable('potion');
       else useConsumable('kit');

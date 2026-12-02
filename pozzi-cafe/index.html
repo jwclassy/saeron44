@@ -111,7 +111,7 @@
           <div id="order-speech" class="order-speech">
             "강아지 레몬 에이드를 만들어 주세요! 주문 메뉴를 만들면 +20 P 보너스!"
           </div>
-          <div class="order-note">💡 손님 주문 메뉴를 만들어도 되고, 아래 6가지 중 원하는 메뉴를 자유롭게 골라도 돼요!</div>
+          <div class="order-note">💡 손님 주문 메뉴를 만들어도 되고, 아래 17가지 중 원하는 메뉴를 자유롭게 골라도 돼요! (마지막 <strong>보스 쿠키</strong>는 시간 제한 도전!)</div>
         </div>
       </div>
 
@@ -138,6 +138,15 @@
             <div class="stage-status-bar">
               <span class="making-tag">그 만드는 중-- ✨</span>
               <span id="helper-msg" class="helper-msg">레시피 순서대로 재료를 클릭해 봐요!</span>
+            </div>
+
+            <div id="boss-timer-bar" class="boss-timer-bar hidden">
+              <div class="boss-timer-row">
+                <span id="boss-timer-text">⏱️ 보스 메뉴 제한 시간: 35.0초</span>
+              </div>
+              <div class="progress-track">
+                <div id="boss-timer-fill" class="progress-fill boss-fill" style="width: 100%;"></div>
+              </div>
             </div>
 
             <div class="preview-wrap">
@@ -246,6 +255,19 @@
     </section>
 
   </main>
+
+  <!-- ==================== MODAL: BOSS TIMEOUT ==================== -->
+  <div id="modal-boss-timeout" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card center-card">
+      <div class="big-emoji">⏰💥🍪</div>
+      <h2 class="modal-title">보스 메뉴 제한 시간 종료!</h2>
+      <p class="dialog-text">아쉽지만 제한 시간이 다 지났어요! 다시 도전해서 보스 쿠키를 완성해 볼까요?</p>
+      <div class="result-actions">
+        <button type="button" id="btn-boss-retry" class="btn-action">다시 도전하기 🔄</button>
+        <button type="button" id="btn-boss-back" class="btn-secondary">메뉴판으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL: RECORDS & RANKING ==================== -->
   <div id="modal-ranking" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">

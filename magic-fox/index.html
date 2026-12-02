@@ -14,11 +14,15 @@
   <!-- Top Game HUD (Visible on main game screen) -->
   <header id="game-hud" class="game-hud hidden">
     <div class="hud-stats">
-      <div class="stat-pill hp-pill">
+      <div class="stat-pill bar-pill">
         <span class="stat-tag">HP</span>
-        <span id="hud-hp-hearts" class="hp-hearts">❤️❤️❤️❤️❤️</span>
-        <span id="hud-hp-text" class="stat-num">5/5</span>
+        <div class="hud-bar wide-sm">
+          <div id="hud-hp-fill" class="hud-fill hp" style="width: 100%;"></div>
+          <span id="hud-hp-text" class="hud-bar-text">5500/5500</span>
+        </div>
       </div>
+
+      <span id="hud-atk-badge" class="stat-pill">⚔️ 공격 175</span>
 
       <div class="stat-pill bar-pill">
         <span class="stat-tag">체력</span>
@@ -99,6 +103,7 @@
         <button type="button" class="zone-tab active" data-zone="home">🏠 포근한 집</button>
         <button type="button" class="zone-tab" data-zone="meadow">🌸 햇살 초원</button>
         <button type="button" class="zone-tab" data-zone="starforest">🔮 보라빛 별숲</button>
+        <button type="button" class="zone-tab" data-zone="secretcave">🕳️ 비밀 동굴</button>
         <button type="button" class="zone-tab" data-zone="moonsanctuary">🌙 달빛 성소 (보스)</button>
       </nav>
 
@@ -125,10 +130,17 @@
       <div id="control-dock" class="control-dock">
         <div class="dock-left">
           <button type="button" id="btn-run-toggle" class="dock-btn">🚶 걷기 모드</button>
+          <button type="button" id="btn-fly-toggle" class="dock-btn fly-btn hidden">🪽 날기 모드</button>
           <button type="button" id="btn-eat" class="dock-btn eat-btn">
             <span>🍎🍖 먹기</span>
             <span id="food-count-badge" class="food-badge">0</span>
           </button>
+          <button type="button" id="btn-skewer" class="dock-btn skewer-btn hidden">
+            <span>🍢 문어꼬치 (+2꼬리)</span>
+            <span id="skewer-count-badge" class="food-badge">0</span>
+          </button>
+          <button type="button" id="btn-feed-love" class="dock-btn love-grow-btn hidden">🍖 러브 드래곤 성장</button>
+          <button type="button" id="btn-use-bandage" class="dock-btn bandage-btn">🩹 붕대 x0 (+35)</button>
         </div>
 
         <button type="button" id="btn-evolve" class="btn-evolve" disabled>
@@ -161,8 +173,22 @@
         ⚠️ 보스가 부하 몬스터를 소환했어요! 먼저 부하를 터치해 물리치세요!
       </div>
 
+      <div id="battle-status-bar" class="status-alert-bar hidden"></div>
+
+      <div id="battle-ally-bar" class="ally-bar hidden">
+        <div id="battle-ally-art" class="ally-mini-art"></div>
+        <div class="ally-info">
+          <div id="battle-ally-name" class="ally-name">러브 드래곤 (동료)</div>
+          <div class="hud-bar wide-sm">
+            <div id="battle-ally-hp-fill" class="hud-fill hp" style="width: 100%;"></div>
+            <span id="battle-ally-hp-text" class="hud-bar-text">150/150</span>
+          </div>
+        </div>
+        <button type="button" id="btn-revive-love" class="dock-btn bandage-btn hidden">🩹 붕대로 살리기</button>
+      </div>
+
       <div class="attack-warning-wrap">
-        <span class="attack-warn-label">몬스터 공격 준비</span>
+        <span class="attack-warn-label">몬스터 공격 준비 (내 HP: <strong id="battle-hero-hp">5500</strong> · 공격: <strong id="battle-hero-atk">175</strong>)</span>
         <div class="hud-bar thin">
           <div id="battle-attack-fill" class="hud-fill warn" style="width: 0%;"></div>
         </div>
@@ -171,11 +197,13 @@
       <button type="button" id="battle-monster-btn" class="battle-arena" title="몬스터를 마구 터치해서 공격하세요!">
         <div id="battle-monster-art" class="battle-monster-art"></div>
         <div id="battle-dmg-layer" class="battle-dmg-layer"></div>
-        <span class="tap-hint">👆 몬스터를 터치(클릭)해서 공격!</span>
+        <span id="battle-tap-hint" class="tap-hint">👆 몬스터를 터치(클릭)해서 공격!</span>
       </button>
 
       <div class="battle-actions">
-        <button type="button" id="btn-skill-beam" class="dock-btn beam-btn hidden">🌟 엔젤 매직 빔!</button>
+        <button type="button" id="btn-skill-beam" class="dock-btn beam-btn hidden">🌟 엔젤 스타 빔! (250)</button>
+        <button type="button" id="btn-skill-lovebeam" class="dock-btn love-beam-btn hidden">💘 러브러브 빔! (55)</button>
+        <button type="button" id="btn-battle-bandage" class="dock-btn bandage-btn">🩹 붕대 (+35 HP)</button>
         <button type="button" id="btn-flee" class="dock-btn flee-btn">🏃 도망가기 (체력 25)</button>
       </div>
     </div>

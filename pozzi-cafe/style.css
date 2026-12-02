@@ -505,6 +505,29 @@ h1, h2, h3, .bubble-title, .bubble-subtitle, .btn-start, .hud-brand, .thankyou-b
   border-color: #6741d9;
 }
 
+.menu-card.boss-card {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #059669;
+  box-shadow: 0 6px 0 #065f46, 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+.menu-card.boss-card:hover {
+  background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%);
+}
+
+.menu-boss-tag {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: linear-gradient(90deg, #10b981, #047857);
+  color: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-family: 'Jua', sans-serif;
+  font-size: 12.5px;
+}
+
 .menu-order-tag {
   position: absolute;
   top: -10px;
@@ -816,6 +839,42 @@ h1, h2, h3, .bubble-title, .bubble-subtitle, .btn-start, .hud-brand, .thankyou-b
 
 .progress-fill.warm {
   background: linear-gradient(90deg, #ffd43b, #ff922b);
+}
+
+.progress-fill.boss-fill {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.boss-timer-bar {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #ecfdf5;
+  border: 2.5px solid #059669;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.boss-timer-row {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: #065f46;
+}
+
+.boss-timer-bar.urgent {
+  background: #fff1f2;
+  border-color: #e11d48;
+  animation: wobbleShake 0.45s ease infinite;
+}
+
+.boss-timer-bar.urgent .boss-timer-row {
+  color: #be123c;
+}
+
+.boss-timer-bar.urgent .progress-fill.boss-fill {
+  background: linear-gradient(90deg, #fb7185, #e11d48);
 }
 
 .progress-fill.oven {

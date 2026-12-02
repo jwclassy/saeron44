@@ -105,6 +105,15 @@ h1, h2, h3, .magic-title, .btn-start, .level-badge, .hud-btn, .pill-btn, .zone-t
   transition: width 0.2s ease;
 }
 
+.hud-bar.wide-sm {
+  width: 118px;
+  height: 19px;
+}
+
+.hud-fill.hp {
+  background: linear-gradient(90deg, #4ade80, #10b981);
+}
+
 .hud-fill.stamina {
   background: linear-gradient(90deg, #60a5fa, #38bdf8);
 }
@@ -425,6 +434,13 @@ h1, h2, h3, .magic-title, .btn-start, .level-badge, .hud-btn, .pill-btn, .zone-t
     linear-gradient(180deg, #3b0764 0%, #581c87 55%, #7e22ce 100%);
 }
 
+.world-stage.zone-secretcave {
+  background:
+    radial-gradient(circle at 76% 32%, rgba(244, 114, 182, 0.35), transparent 36%),
+    radial-gradient(circle at 26% 24%, rgba(96, 165, 250, 0.38), transparent 34%),
+    linear-gradient(180deg, #0f172a 0%, #1e1b4b 54%, #312e81 100%);
+}
+
 .teleport-fx {
   position: absolute;
   inset: 0;
@@ -612,6 +628,76 @@ h1, h2, h3, .magic-title, .btn-start, .level-badge, .hud-btn, .pill-btn, .zone-t
 
 .dock-btn.eat-btn {
   background: #fef9c3;
+}
+
+.dock-btn.fly-btn {
+  background: #e0f2fe;
+}
+
+.dock-btn.fly-btn.active-fly {
+  background: linear-gradient(90deg, #bae6fd, #ddd6fe);
+}
+
+.dock-btn.skewer-btn {
+  background: #ffe4e6;
+}
+
+.dock-btn.love-grow-btn {
+  background: #fbcfe8;
+}
+
+.dock-btn.bandage-btn {
+  background: #dcfce7;
+}
+
+.player-fox.flying .player-fox-art {
+  transform: translateY(-10px);
+  animation: foxBob 0.7s ease-in-out infinite;
+}
+
+.status-alert-bar {
+  background: #ffe4e6;
+  border: 2px solid #e11d48;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #be123c;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.ally-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fdf2f8;
+  border: 2px solid #db2777;
+  border-radius: 14px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ally-mini-art {
+  width: 44px;
+  height: 44px;
+}
+
+.ally-info {
+  flex: 1;
+  min-width: 120px;
+}
+
+.ally-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #9d174d;
+  margin-bottom: 3px;
+}
+
+.love-beam-btn {
+  background: linear-gradient(90deg, #fbcfe8, #f472b6);
 }
 
 .food-badge {
